@@ -18,6 +18,7 @@ export const parts: ThemeViews = {
     'dashboard.serverCard': lazyView(() => import('./views/ServerCard')),
     'page.server.console': lazyView(() => import('./views/ConsolePage')),
     'server.stats': lazyView(() => import('./views/ServerNumbers')),
+    'server.graphs': lazyView(() => import('./views/ServerGraphs')),
     'server.power': lazyView(() => import('./views/ServerPower')),
     'app.search': lazyView(() => import('./views/SearchBox')),
     'server.terminal': lazyView(() => import('./views/Terminal')),

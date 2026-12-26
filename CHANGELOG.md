@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.5
+
+- A page of a server that lies open behind another window for hours no longer keeps the processor busy or fills the memory: charts, meters and landscapes wait until they can be seen, then show the newest numbers at once
+
 ## 2.4.4
 
 - Pages answer much sooner on slower computers: the rule that lays messages over the studio no longer makes the browser look through the whole page after every small change

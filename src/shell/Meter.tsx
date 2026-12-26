@@ -2,6 +2,7 @@ import { ProgressBar } from '@pterodactyl/sdk';
 import type { ServerStatMetric } from '@pterodactyl/sdk/theme';
 import { useLook } from '../look';
 import { useHistory } from './history';
+import { useSeen } from './seen';
 
 const tones = { warning: 'text-warning', danger: 'text-destructive' };
 const toneOf = (metric: ServerStatMetric) => (metric.alarm ? tones[metric.alarm] : 'text-primary');
@@ -22,7 +23,8 @@ function Line({ name, metric }: { name: string; metric: ServerStatMetric }) {
 }
 
 /** A ring with the percent in it. Without a limit there is nothing to fill, so it stays away. */
-export function Ring({ label, metric, size = 44 }: { label: string; metric: ServerStatMetric; size?: number }) {
+export function Ring({ label, metric: now, size = 44 }: { label: string; metric: ServerStatMetric; size?: number }) {
+    const metric = useSeen(now);
     if (metric.limit <= 0) return null;
     const share = shareOf(metric);
     return (
@@ -39,7 +41,8 @@ export function Ring({ label, metric, size = 44 }: { label: string; metric: Serv
 /** How full something is, as the owner likes to see it. A limit of 0 means no limit, so there is nothing to fill. A ring stands beside the words, see Fact.tsx. */
 export default function Meter({ label, metric, name }: { label: string; metric: ServerStatMetric; /** Whose number it is, for the line of the last minutes. */ name: string }) {
     const { meters } = useLook();
+    const seen = useSeen(metric);
     if (meters === 'line') return <Line name={name} metric={metric} />;
     if (metric.limit <= 0 || meters === 'none' || meters === 'ring') return null;
-    return <ProgressBar value={shareOf(metric)} label={label} tone={metric.alarm ?? 'accent'} />;
+    return <ProgressBar value={shareOf(seen)} label={label} tone={seen.alarm ?? 'accent'} />;
 }

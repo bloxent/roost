@@ -27,7 +27,12 @@ let timer = 0;
 let turns = 0;
 let moving: Animation[] = [];
 const STEP = 80;
+/** Turns since the last frame. A tab behind another window may get none for hours; then the worlds stand still too. */
+let unseen = 0;
+const frame = () => (unseen = 0);
 function turn() {
+    if (unseen === 0) requestAnimationFrame(frame);
+    if (++unseen > 12) return;
     if (turns++ % 6 === 0)
         moving = [...inView].flatMap((svg) =>
             svg.dataset.mood !== 'night' && ('live' in svg.dataset || svg.closest(".roost-tile:is(:hover, [data-on='true'])")) ? svg.getAnimations({ subtree: true }) : []
