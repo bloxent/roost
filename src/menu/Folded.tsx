@@ -1,12 +1,15 @@
 import { Fragment, useEffect, useRef, useState, type SyntheticEvent, type TouchEvent } from 'react';
-import { ChevronDown, ExternalLink, Star, StarOff } from 'lucide-react';
+import { ChevronDown, ExternalLink, Eye, EyeOff, ListOrdered, Star, StarOff } from 'lucide-react';
 import { ContextDropdownMenu, DropdownMenuItem, cn, usePanelLocation } from '@pterodactyl/sdk';
 import { Navigation, NavigationLink } from '@pterodactyl/sdk/theme';
 import { soon } from '../ahead';
 import { t } from '../lang';
-import { AreaPlaces, areaTitle, useInView } from '../shell/AreaMenu';
+import { AreaPlaces, MenuTitle, areaTitle, useInView } from '../shell/AreaMenu';
 import Icon from '../shell/Icon';
+import { keepMenu, ownMenu } from '../shell/mine';
+import { ordering } from '../shell/state';
 import { byteprint, own, pathOf, type Area } from './entries';
+import { OTHER, fixed } from './personal';
 import { GAME } from './places';
 import { ROW, useFolds, useRow, useStars } from './used';
 import type { Menu } from './useMenu';
@@ -36,7 +39,7 @@ export default function Folded({ area, menu, places, across = false, shape }: { 
     const [shut, setShut] = useState<string | null>(null);
     const [pressed, setPressed] = useState<One | null>(null);
     const { open, game, top, folds } = menu;
-    // A page of an extension is part of Byteprint, so its entry is the open one.
+    // A page of an extension is part of Bloxent, so its entry is the open one.
     const inside = kind === 'admin' && !open && !own.includes(pathname.split('/')[2] ?? 'index');
     const key = (id: string) => `${kind}:${id}`;
     const liked = stars.flatMap((id) => menu.all.find((one) => key(one.id) === id) ?? []);
@@ -110,6 +113,11 @@ export default function Folded({ area, menu, places, across = false, shape }: { 
         if (!open && from) event.target.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: from.x, clientY: from.y }));
     };
     const liking = pressed && stars.includes(key(pressed.id));
+    const mine = ownMenu.use() ?? { order: [], other: [] };
+    const away = pressed !== null && mine.other.includes(pressed.id);
+    // The pages of the game stand together as its tabs, so only the others can go.
+    const goes = kind === 'server' && pressed !== null && !fixed(pressed.id) && !menu.tabs.includes(pressed) && !menu.away.includes(pressed);
+    const put = (one: One) => keepMenu({ ...mine, other: away ? mine.other.filter((id) => id !== one.id) : [...mine.other, one.id].slice(0, 120) });
     const about = pressed && (
         <>
             <DropdownMenuItem icon={liking ? StarOff : Star} onClick={() => star(pressed)}>
@@ -118,6 +126,16 @@ export default function Folded({ area, menu, places, across = false, shape }: { 
             <DropdownMenuItem icon={ExternalLink} onClick={() => window.open(pathOf(pressed.from), '_blank', 'noopener')}>
                 {t('Open in a new tab')}
             </DropdownMenuItem>
+            {goes && (
+                <DropdownMenuItem icon={away ? Eye : EyeOff} onClick={() => put(pressed)}>
+                    {away ? t('Back to its place') : t('Put under Other')}
+                </DropdownMenuItem>
+            )}
+            {kind === 'server' && (
+                <DropdownMenuItem icon={ListOrdered} onClick={() => ordering.set(true)}>
+                    {t('Arrange the menu')}
+                </DropdownMenuItem>
+            )}
         </>
     );
 
@@ -145,7 +163,7 @@ export default function Folded({ area, menu, places, across = false, shape }: { 
 
     return (
         <nav ref={box} aria-label={area.kind === 'server' ? area.name : areaTitle('admin')} className='roost-folds min-w-0' data-across={across ? '' : undefined}>
-            {!across && <p className='roost-title truncate px-1 text-sm font-bold text-foreground'>{area.kind === 'server' ? area.name : areaTitle('admin')}</p>}
+            {!across && <MenuTitle area={area} />}
             <div className='contents' onContextMenuCapture={find} onTouchStartCapture={down} onTouchMoveCapture={move} onTouchEndCapture={lift} onTouchCancelCapture={() => (finger.current = null)}>
                 <ContextDropdownMenu className={across ? 'flex min-w-0 flex-wrap items-center gap-x-1' : shape} items={about}>
                     {places && <AreaPlaces area={area} at='before' />}

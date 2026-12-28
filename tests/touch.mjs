@@ -29,8 +29,10 @@ say('a touch opens a group', await until(`!document.querySelector('#roost-fold-f
 await wait(300);
 // On a slow phone the page hears of the finger long after it is gone. The menu stays, and nothing else happens.
 const entry = '[data-entry=databases]', opened = `!!document.querySelector('[role=menu]')`;
-const slow = (rate) => send('Emulation.setCPUThrottlingRate', { rate });
-for (const rate of [20, 6, 1]) for (const ms of [6000, 2000, 600]) {
+// The browser answers this from the page it slows down: twenty times slower on a busy computer takes longer than the usual half minute.
+const slow = (rate) => send('Emulation.setCPUThrottlingRate', { rate }, 240000);
+// RATES=6,1 leaves out the slowest phone, which a busy computer cannot play.
+for (const rate of (process.env.RATES ?? '20,6,1').split(',').map(Number)) for (const ms of [6000, 2000, 600]) {
     await slow(rate);
     await touch(entry, ms);
     await until(opened, 15000);

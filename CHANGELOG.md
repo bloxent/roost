@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.5.0
+
+- Byteprint is called Bloxent now, and its command `byp` is `blx`. Only the name changes: your settings and your data stay as they are
+- Your own order: press Order above your servers and pull them where you want them, also inside folders, with the arrow keys, and with a finger on a phone. Only you see it, on every device. A new server stands at the end; "As it was" brings back the order of the panel. The list of the API keeps the panel's order
+- Places: give every location a flag and a name in Loupe, Servers. They stand on the cards, in the lists and on the page of a server. Nothing shows until you set one. Countries whose flag bears a cross are drawn as their two letters on their colours
+- Servers say who needs somebody: crashed, disk nearly full, last backup failed, ends soon. And how many people are on. Crashes and people come from Insights and Players, the end from Shop, if you have them, in one question for the whole list
+- Your own menu: put the pages of a server in your order and the ones you rarely need under Other, with the small button above the menu or a right press on a page. Nothing is hidden, and one press brings all back
+- A bar to change between servers, with their state, the pinned ones first. It opens the page you left. Off until you switch it on in Loupe, Tools
+- Blur addresses for a stream: the eye below the menu or the key X. Addresses, names with a port and e-mail are blurred on every page, those of other extensions and the console too. An owner can switch it on for the whole admin area
+- Every page of a server opens as a floating window, those of extensions too. At the edge of the screen a window takes half of it, and windows you put away wait in a dock
+- From one server straight to another no longer ends on "CancelledError" now and then
+- When the menu becomes narrow, the names of its pages no longer fade over the page
+- A name in Arabic letters stands on the same side as the names around it
+- In Arabic every dialog starts on the right, its title too, and the X stands on the left
+- The address of a server is no longer cut off on its page: a long one is a little smaller and goes on in a second line
+- The line "Bloxent by Zrzur" has to stay: without it the extensions of Bloxent stop until it is back. The panel goes on with its own look, and nothing is deleted or sent. A fingerprint shows that Roost is ours
+
 ## 2.4.5
 
 - A page of a server that lies open behind another window for hours no longer keeps the processor busy or fills the memory: charts, meters and landscapes wait until they can be seen, then show the newest numbers at once

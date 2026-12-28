@@ -1,12 +1,12 @@
 import { CopyOnClick, bytesToString, cn, usePanelLocation } from '@pterodactyl/sdk';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { ServerStatMetric, ViewProps } from '@pterodactyl/sdk/theme';
 import { useLook } from '../look';
 import Meter, { Ring } from '../shell/Meter';
 import { amount, since } from '../shell/facts';
 import { t } from '../lang';
 
-function Tile({ label, children, metric, limit, name }: { label: string; children: ReactNode; metric?: ServerStatMetric; limit?: string; /** Whose number it is. */ name?: string }) {
+function Tile({ label, children, metric, limit, whole = false, name }: { label: string; children: ReactNode; metric?: ServerStatMetric; limit?: string; /** It goes on in a second line instead of being cut off. */ whole?: boolean; /** Whose number it is. */ name?: string }) {
     const { meters } = useLook();
     const tone = metric?.alarm === 'danger' ? 'text-destructive' : metric?.alarm === 'warning' ? 'text-warning' : '';
     const ring = meters === 'ring' && metric && metric.limit > 0;
@@ -14,9 +14,9 @@ function Tile({ label, children, metric, limit, name }: { label: string; childre
     return (
         <div className={cn('roost-box roost-stat flex h-full min-w-0 gap-3 overflow-hidden px-4 py-3 *:last:shrink-0', ring ? 'items-center *:last:shrink' : 'flex-col justify-center gap-2')}>
             {ring && <Ring label={label} metric={metric} size={56} />}
-            <div className='min-w-0 space-y-1.5'>
+            <div className={cn('min-w-0 space-y-1.5', whole && '@container')}>
                 <p className='roost-stat-name text-xs text-muted-foreground'>{label}</p>
-                <p className={cn('roost-stat-value text-lg leading-tight font-bold tabular-nums', !limit && 'truncate', tone)}>
+                <p className={cn('roost-stat-value text-lg leading-tight font-bold tabular-nums', !limit && !whole && 'truncate', tone)}>
                     {/* "2.2 GiB of 4.9 GiB" turns round for people who read from the right, each of the two numbers does not. On a phone the second goes below. */}
                     <bdi className={limit && 'rtl:[direction:rtl]'}>
                         {limit ? <bdi className='whitespace-nowrap'>{children}</bdi> : children}
@@ -56,10 +56,14 @@ export default function ServerNumbers({ model, className }: ViewProps<'server.st
             </Tile>
         ),
         address: (
-            <Tile label={t('Address')}>
+            <Tile label={t('Address')} whole>
                 {model.address ? (
                     <CopyOnClick text={model.address}>
-                        <span dir='ltr' className='block cursor-pointer truncate text-base max-sm:text-sm rtl:text-right'>{model.address}</span>
+                        {/* As large as fits on one line, never below 11 px. */}
+                        <span dir='ltr' style={{ '--letters': model.address.length } as CSSProperties} className='block cursor-pointer text-[clamp(0.6875rem,calc(100cqi/var(--letters)/0.59),1rem)] max-sm:text-[clamp(0.6875rem,calc(100cqi/var(--letters)/0.59),0.875rem)] leading-snug wrap-anywhere rtl:text-right'>
+                            {/* One text, never cut into parts: the blur looks for whole addresses. */}
+                            {model.address}
+                        </span>
                     </CopyOnClick>
                 ) : (
                     t('None')

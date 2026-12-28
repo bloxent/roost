@@ -1274,6 +1274,20 @@
     "tab": "Servers",
     "default": false
   },
+  "showNeeds": {
+    "type": "toggle",
+    "label": "Who needs attention",
+    "tab": "Servers",
+    "default": true,
+    "help": "Crashed, disk nearly full, backup failed, ending soon. Crashes come from the extension Insights, the end from Shop."
+  },
+  "showPeople": {
+    "type": "toggle",
+    "label": "How many people are on",
+    "tab": "Servers",
+    "default": true,
+    "help": "With the extension Insights or Players."
+  },
   "rowPicture": {
     "type": "toggle",
     "label": "Small pictures",
@@ -1299,6 +1313,12 @@
       "person": "Everybody makes their own"
     },
     "default": "none"
+  },
+  "serverOrder": {
+    "type": "toggle",
+    "label": "Everybody puts their servers in their own order",
+    "tab": "Servers",
+    "default": true
   },
   "menu": {
     "type": "select",
@@ -2063,6 +2083,13 @@
     "tab": "Pictures",
     "token": "--roost-shot-16"
   },
+  "serverBar": {
+    "type": "toggle",
+    "label": "Bar of servers above every page",
+    "tab": "Tools",
+    "default": false,
+    "help": "Pinned servers first, then those used last, each with its state. A press leads to the page one left."
+  },
   "windows": {
     "type": "toggle",
     "label": "Floating windows",
@@ -2074,5 +2101,12 @@
     "label": "Keyboard shortcuts",
     "tab": "Tools",
     "default": true
+  },
+  "blurAdmin": {
+    "type": "toggle",
+    "label": "Blur addresses in the admin area for everybody",
+    "tab": "Tools",
+    "default": false,
+    "help": "Everybody can blur addresses for themselves too, on all pages."
   }
 }

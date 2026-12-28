@@ -1,6 +1,6 @@
 import { soon } from '../ahead';
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { DoorOpen } from 'lucide-react';
+import { Suspense, lazy, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { ArrowUpDown, DoorOpen } from 'lucide-react';
 import { Button, CopyOnClick, PanelLink, Spinner, Switch, cn } from '@pterodactyl/sdk';
 import { Slot, View, type ServerListItem, type ViewProps } from '@pterodactyl/sdk/theme';
 import Board from '../board/Board';
@@ -8,17 +8,23 @@ import type { Block } from '../board/blocks';
 import { useLook } from '../look';
 import Fact from '../shell/Fact';
 import Power from '../shell/Power';
+import Region from '../shell/Region';
 import State from '../shell/StateSign';
 import { useFacts } from '../shell/facts';
 import { useGlide } from '../shell/glide';
+import { send, sorting, useOrdered } from '../shell/order';
+import { useSignsOf } from '../shell/signs';
 import { totals } from '../shell/state';
 import { useStates } from '../shell/stateOf';
 import { useWide } from '../shell/useMedia';
 import { ServerWorld, World } from '../world/World';
 import { Folder, IntoFolder, NewFolder, useSections } from './list/Folders';
 import Lines, { Names } from './list/Lines';
+import Signs from './list/Signs';
 import Table from './list/Table';
 import { t } from '../lang';
+
+const Arrange = lazy(() => import('../own/Arrange'));
 
 function Pages({ model }: ViewProps<'dashboard.serverList'>) {
     const { pagination, actions } = model;
@@ -57,16 +63,20 @@ function Stage({ item, tall }: { item: ServerListItem; /** As high as its block,
                     <ServerWorld server={one.server} state={wordOf(one)} width={1900} />
                 </div>
             ))}
-            <State state={word} className='absolute start-5 top-5 text-sm' />
+            <div className='absolute start-5 top-5 flex flex-wrap items-center gap-2'>
+                <State state={word} className='text-sm' />
+                <Signs item={item} />
+            </div>
             </div>
             <div className={cn('relative flex items-center gap-x-8 gap-y-4 bg-card px-6 pt-4.5 pb-5', tall === 'beside' ? 'flex-wrap' : '@max-xl:flex-wrap')}>
                 <div className='min-w-0 flex-1 @max-xl:basis-full'>
                     <h2 dir='auto' className='truncate text-3xl leading-tight font-bold'>{item.name}</h2>
                     <p className='mt-1 truncate text-sm text-muted-foreground tabular-nums'>
+                        <Region node={item.server.attributes.node} className='me-4 align-middle text-sm' />
                         {look.showNode && <span className='inline-block pe-4'>{item.server.attributes.node}</span>}
                         {!look.showAddress ? null : address ? (
                             <CopyOnClick text={address}>
-                                <span className='cursor-pointer hover:text-foreground'>{address}</span>
+                                <span data-address='' className='cursor-pointer hover:text-foreground'>{address}</span>
                             </CopyOnClick>
                         ) : (
                             t('No address')
@@ -108,12 +118,18 @@ function walk(event: KeyboardEvent<HTMLUListElement>) {
 
 /** The screen where you choose a world. */
 export default function ServerGrid(props: ViewProps<'dashboard.serverList'>) {
-    const { model } = props;
+    const { model: from } = props;
+    const model = { ...from, servers: useOrdered(from.servers) };
+    useSignsOf(from.servers);
     const look = useLook();
     const wide = useWide();
     const [picked, setPicked] = useState<string | null>(null);
     const timer = useRef(0);
     const others = model.scope === 'others';
+    const pages = (model.pagination?.totalPages ?? 1) > 1;
+    const sortable = look.serverOrder && !others && (model.servers.length > 1 || pages);
+    const sorts = sorting.use() && sortable;
+    useEffect(() => () => sorting.set(false), []);
     const rows = look.servers === 'rows';
     const { servers, runningOnPage } = model.totals;
     // On a phone the large one stands above the list, there the tiles do that better.
@@ -121,7 +137,8 @@ export default function ServerGrid(props: ViewProps<'dashboard.serverList'>) {
     const stage = wide && look.stage && !split;
     const sections = useSections(model.servers);
     const box = useRef<HTMLDivElement>(null);
-    useGlide(box, `${look.servers}${sections?.map((one) => `${one.id}:${one.items.map((item) => item.uuid).join()}`).join() ?? ''}`);
+    // While they are arranged, what is dragged moves the others itself.
+    useGlide(box, sorts ? 'sorting' : `${look.servers}${sections?.map((one) => `${one.id}:${one.items.map((item) => item.uuid).join()}`).join() ?? ''}`);
     useEffect(() => {
         totals.set({ servers, items: model.servers });
         return () => totals.set(null);
@@ -149,7 +166,7 @@ export default function ServerGrid(props: ViewProps<'dashboard.serverList'>) {
                 </div>
             );
         const draw = (items: readonly ServerListItem[]) =>
-            look.servers === 'table' ? <Table items={items} /> : look.servers === 'list' ? <Lines items={items} /> : split ? <Names items={items} chosen={chosen?.uuid} choose={(uuid) => pick(uuid, 0)} /> : tiles(items);
+            sorts ? <Suspense fallback={<Spinner centered />}><Arrange items={items} tiles={look.servers === 'tiles'} pages={pages} /></Suspense> : look.servers === 'table' ? <Table items={items} /> : look.servers === 'list' ? <Lines items={items} /> : split ? <Names items={items} chosen={chosen?.uuid} choose={(uuid) => pick(uuid, 0)} /> : tiles(items);
         const list = sections ? (
             <div className={split ? 'space-y-3' : 'space-y-7'}>
                 {sections.map((section) => (
@@ -212,6 +229,16 @@ export default function ServerGrid(props: ViewProps<'dashboard.serverList'>) {
                     )}
                 </h1>
                 <div className='flex flex-wrap items-center gap-4 empty:hidden'>
+                    {sorts && (
+                        <Button size='small' color='grey' onClick={() => void import('../own/Arrange').then(({ asPanel }) => asPanel())}>
+                            {t('As it was')}
+                        </Button>
+                    )}
+                    {sortable && (
+                        <Button size='small' color={sorts ? undefined : 'grey'} aria-pressed={sorts} onClick={() => (sorts && send(), sorting.set(!sorts))}>
+                            {!sorts && <ArrowUpDown className='size-4' aria-hidden />}{/* As high with its icon as without, so nothing below moves. */}<span className='self-baseline'>{sorts ? t('Done') : t('Order')}</span>
+                        </Button>
+                    )}
                     {model.servers.length > 0 && <NewFolder />}
                     {model.canViewOthers && <Switch checked={others} onChange={() => model.actions.setScope(others ? 'mine' : 'others')} label={t('Other people\'s')} controlPosition='end' />}
                 </div>

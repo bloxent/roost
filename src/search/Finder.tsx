@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Search, Server as ServerIcon } from 'lucide-react';
 import { Dialog, http, resolvePanelDestination, usePanelLocation, usePanelNavigate, type PanelDestination } from '@pterodactyl/sdk';
 import { useNavigation, type AppSearchModel } from '@pterodactyl/sdk/theme';
-import { ahead, soon } from '../ahead';
+import { ahead, hold, soon } from '../ahead';
 import { useContent } from '../content';
 import { t } from '../lang';
 import { english, entriesOf } from '../menu/entries';
@@ -107,6 +107,7 @@ export default function Finder({ model }: { model: AppSearchModel }) {
 
     const go = (one: Found) => {
         model.close();
+        hold(resolvePanelDestination(one.to).pathname);
         void navigate({ ...one.to, ...soon });
     };
     const press = (event: KeyboardEvent) => {

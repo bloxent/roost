@@ -5,6 +5,7 @@ import type { Look } from '../look';
 import { Control, Heading } from './Controls';
 import IconPicker from './IconPicker';
 import { Entry, replace } from './Lists';
+import Regions from './Regions';
 import type { Work } from './work';
 import { t } from '../lang';
 
@@ -50,6 +51,10 @@ export default function Servers({ values, change, lists, edit }: { values: Look 
             <Heading>{t('On each server')}</Heading>
             <div className='space-y-3'>{set(...shown)}</div>
             {set('meters', 'amounts')}
+            <div className='space-y-3'>{set('showNeeds', 'showPeople')}</div>
+            <Regions />
+            <Heading>{t('Order')}</Heading>
+            {set('serverOrder')}
             <Heading>{t('Folders')}</Heading>
             {set('folders')}
             {values.folders === 'person' && <p className='text-xs text-muted-foreground'>{t('Above the list everybody finds a button to make folders. Nobody sees those of others.')}</p>}

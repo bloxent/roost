@@ -152,7 +152,12 @@ export interface Look extends Values {
     showDescription: boolean;
     rowPicture: boolean;
     listColumns: number;
+    showNeeds: boolean;
+    showPeople: boolean;
     folders: 'none' | 'owner' | 'person';
+    serverOrder: boolean;
+    serverBar: boolean;
+    blurAdmin: boolean;
     consoleFont: string;
     card: 'under' | 'poster';
     head: 'plate' | 'bar' | 'slim';

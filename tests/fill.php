@@ -1,15 +1,17 @@
 <?php
 
-// Changes every one of the settings of a panel that still has Roost 2.3.1 (the settings in extension.json), the way the
-// panel's own page does it, and keeps a design. Prints what it saved. Run inside a test panel: php fill.php
+// Changes every one of the settings of a panel that has an older Roost, the way the panel's own page does it, keeps a design,
+// and arranges what an owner arranges in Loupe: moved blocks, own words, links, icons, worlds, folders, a part taken away. Prints what it saved. Run inside a test panel: php fill.php
 require '/app/vendor/autoload.php';
 (require '/app/bootstrap/app.php')->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
 $themes = app(Pterodactyl\Services\Themes\ThemeRepository::class);
 $manifest = $themes->installed()->get('roost');
-$settings = $manifest->theme->settings;
-$definition = $themes->settings($manifest);
-count($settings) === 248 || exit('This panel does not have the Roost with 248 settings.'.PHP_EOL);
+// Until 2.3.1 the settings stood in extension.json, since then Roost keeps them itself.
+$own = count((array) $manifest->theme->settings) === 0;
+$settings = $own ? array_map(fn (array $one): object => (object) ($one + ['maxLength' => 300]), Roost\Look::declared()) : $manifest->theme->settings;
+$definition = $own ? app(Roost\Look::class)->definition() : $themes->settings($manifest);
+count($settings) >= 248 || exit('This panel does not have a Roost with its settings.'.PHP_EOL);
 
 $values = $pictures = [];
 foreach ($settings as $key => $one) {
@@ -52,5 +54,19 @@ foreach ($pictures as $at => $key) {
 }
 
 $plain = array_filter($values, fn (mixed $value): bool => $value !== null);
+$block = fn (string $id, string $kind, int $w, int $h, array $more = []): array => ['id' => $id, 'kind' => $kind, 'w' => $w, 'h' => $h] + $more;
+$content = Roost\Content::check(array_replace(Roost\Content::EMPTY, [
+    'boards' => [
+        'home' => [$block('welcome', 'text', 8, 0, ['title' => 'Hello', 'text' => 'Moved by the owner']), $block('stage', 'stage', 12, 0), $block('ownlink', 'link', 4, 0, ['title' => 'Rules', 'url' => 'https://example.com/rules', 'icon' => 'map']), $block('servers', 'servers', 12, 0)],
+        'server' => [$block('console', 'console', 12, 0), $block('disk', 'disk', 4, 0), $block('processor', 'cpu', 4, 0), $block('address', 'address', 4, 0), $block('scene', 'picture', 12, 8, ['scene' => 'fjord'])],
+    ],
+    'order' => ['server' => ['settings', 'files', 'backups']], 'hidden' => ['server:startup'], 'icons' => ['server:files' => 'map'],
+    'links' => [['label' => 'Our rules', 'url' => 'https://example.com/rules', 'icon' => 'map', 'place' => 'menu']],
+    'rules' => [['target' => "[data-ui='button']", 'name' => 'Buttons', 'where' => 'all', 'state' => 'normal', 'scheme' => 'both', 'page' => null, 'off' => false, 'set' => ['borderColor' => 'primary']]],
+    'worlds' => [['match' => 'Creative', 'scene' => 'city']],
+    'folders' => [['id' => 'survival', 'name' => 'Survival games', 'icon' => 'map', 'match' => 'Survival']],
+]));
+[$people, $guest] = Roost\Content::split($content);
+Pterodactyl\Facades\Extensions::settings('roost')->setMany(['content' => $people, 'guest' => $guest]);
 app(Roost\Versions::class)->add(['name' => 'Before the update', 'settings' => $plain, 'content' => Roost\Content::EMPTY], 'admin');
-echo json_encode(['values' => $values, 'pictures' => $pictures]).PHP_EOL;
+echo json_encode(['content' => $content, 'values' => $values, 'pictures' => $pictures]).PHP_EOL;

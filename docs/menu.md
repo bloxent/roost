@@ -46,7 +46,7 @@ The first one that says something wins:
 1. the owner in the extension Plans, for this server
 2. the order, icons and hidden entries the owner chose in Loupe. An order made by hand gives one list, unless the owner chose "Always in groups"
 3. `group` in your `extension.json`
-4. Roost's own table for the extensions of Byteprint, `src/menu/places.ts`
+4. Roost's own table for the extensions of Bloxent, `src/menu/places.ts`
 5. the words in the name of the page. A page nobody can place stands under More, never nowhere
 
 A game with only one page has no tabs: the page is an entry with its own name. A menu with up to twelve entries is one list.

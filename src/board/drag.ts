@@ -4,9 +4,10 @@ const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || do
 
 /**
  * Things you pick up and put between others, like the icons on a phone. The picked one follows the finger,
- * the others make room at once. `cells` finds them in the box, in the order of `ids`.
+ * the others make room at once. `cells` finds them in the box, in the order of `ids`. With `grips` something is only picked up
+ * at its handle: by a finger, which would scroll the page otherwise, or by a mouse too.
  */
-export function useSort(box: RefObject<HTMLElement | null>, ids: readonly string[], cells: string, onSort: ((ids: string[]) => void) | null) {
+export function useSort(box: RefObject<HTMLElement | null>, ids: readonly string[], cells: string, onSort: ((ids: string[]) => void) | null, grips?: { readonly mouse?: string; readonly touch?: string }) {
     const [order, setOrder] = useState<readonly string[] | null>(null);
     const now = order ?? ids;
     const live = useRef({ now, onSort });
@@ -42,7 +43,10 @@ export function useSort(box: RefObject<HTMLElement | null>, ids: readonly string
         const down = (event: PointerEvent) => {
             const target = event.target as Element;
             const cell = all().find((one) => one.contains(target));
-            if (event.button !== 0 || !cell || target.closest('[data-nodrag]')) return;
+            if (event.button !== 0 || !cell) return;
+            const no = target.closest('[data-nodrag]');
+            const grip = event.pointerType === 'mouse' ? grips?.mouse : grips?.touch;
+            if ((no && (!grips || cell.contains(no))) || (grip && !target.closest(grip))) return;
             const id = live.current.now[all().indexOf(cell)];
             const rect = cell.getBoundingClientRect();
             const [x, y] = [event.clientX, event.clientY];
@@ -135,7 +139,7 @@ export function useSort(box: RefObject<HTMLElement | null>, ids: readonly string
             root.removeEventListener('pointerdown', down);
             root.removeEventListener('dragstart', no);
         };
-    }, [on, key, box, cells]);
+    }, [on, key, box, cells, grips]);
 
     return now;
 }

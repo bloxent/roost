@@ -3,7 +3,7 @@ import { NamedIcon, loadIconNames } from '@pterodactyl/sdk';
 import { useContent } from '../content';
 import { files, lines } from '../drawn';
 
-/** The mark of Byteprint as a line icon: colour, size and line of the icons beside it. */
+/** The mark of Bloxent as a line icon: colour, size and line of the icons beside it. */
 function Mark({ size, className }: { size: number; className: string }) {
     return (
         <svg width={size} height={size} viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round' aria-hidden data-icon='byteprint' className={className}>

@@ -10,7 +10,7 @@ const { designs } = await import('../src/designer/designs.ts');
 const { scenes } = await import('../src/world/draw.ts');
 const { fonts, stack } = await import('../src/type.ts');
 
-const VERSION = '2.4.0';
+const VERSION = '2.5.0';
 const root = new URL('../', import.meta.url);
 const bad = [];
 for (const { id, recipe } of [...presets, ...designs])
@@ -96,9 +96,12 @@ Object.assign(s, {
     showUptime: toggle('Running for', 'Servers', false),
     showNode: toggle('Machine', 'Servers', false),
     showDescription: toggle('Description', 'Servers', false),
+    showNeeds: toggle('Who needs attention', 'Servers', true, { help: 'Crashed, disk nearly full, backup failed, ending soon. Crashes come from the extension Insights, the end from Shop.' }),
+    showPeople: toggle('How many people are on', 'Servers', true, { help: 'With the extension Insights or Players.' }),
     rowPicture: toggle('Small pictures', 'Servers', true),
     listColumns: number('Beside each other', 'Servers', 2, [1, 4, 1]),
     folders: select('Who makes them', 'Servers', { none: 'None', owner: 'Yours, for everybody', person: 'Everybody makes their own' }),
+    serverOrder: toggle('Everybody puts their servers in their own order', 'Servers', true),
     menu: select('Menu', 'Menu', { rail: 'Icons only', tiles: 'Tiles, two beside each other', stack: 'Tiles, one below the other', wide: 'List', top: 'On top' }),
     focus: toggle('On a server, in the account and in the admin area, show only what belongs there', 'Menu', true, { help: 'An arrow leads back to all servers.' }),
     menuKey: number('Size of the entries', 'Menu', 3, [2.25, 4.5, 0.25], 'rem', { token: '--roost-menu-key' }),
@@ -155,8 +158,10 @@ Object.assign(s, {
     signinButton: text('Word on the button', 'Sign-in', 30, { help: 'Empty shows "Sign in".' }),
     signinPicture: image('Own picture instead of the world', 'Sign-in', '--roost-signin-picture'),
     ...Object.fromEntries(Array.from({ length: 16 }, (_, i) => String(i + 1).padStart(2, '0')).map((n) => [`shot${n}`, image(`Picture ${n}`, 'Pictures', `--roost-shot-${n}`)])),
+    serverBar: toggle('Bar of servers above every page', 'Tools', false, { help: 'Pinned servers first, then those used last, each with its state. A press leads to the page one left.' }),
     windows: toggle('Floating windows', 'Tools', true),
     shortcuts: toggle('Keyboard shortcuts', 'Tools', true),
+    blurAdmin: toggle('Blur addresses in the admin area for everybody', 'Tools', false, { help: 'Everybody can blur addresses for themselves too, on all pages.' }),
 });
 // Every design only uses settings and values there are.
 const wrong = designs.flatMap(({ id, settings }) =>

@@ -2,7 +2,9 @@
 
 namespace Roost;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Pterodactyl\Models\User;
 use Pterodactyl\Services\Extensions\ExtensionRepository;
 use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
 use Pterodactyl\Services\Themes\ThemeDocument;
@@ -59,7 +61,12 @@ final class Look
 
         $theme = $this->painted[$theme] ??= $this->document($theme);
         $view->with('theme', $theme);
-        $view->with('siteConfiguration', array_replace((array) ($view->getData()['siteConfiguration'] ?? []), ['theme' => $theme->bootstrap()]));
+        $more = ['theme' => $theme->bootstrap()];
+        // What this person arranged for themselves comes with the page: nothing has to ask for it, and nothing moves when it arrives.
+        if (($user = Auth::user()) instanceof User && ($mine = rescue(fn (): array => app(Mine::class)->page($user), [])) !== []) {
+            $more['roost'] = $mine;
+        }
+        $view->with('siteConfiguration', array_replace((array) ($view->getData()['siteConfiguration'] ?? []), $more));
     }
 
     private function document(ThemeDocument $theme): ThemeDocument

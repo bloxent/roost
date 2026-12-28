@@ -1,6 +1,6 @@
 import { soon } from '../ahead';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ArrowLeft, Keyboard, Layers, LogOut, Menu, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun, UserRound, X } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Keyboard, Layers, ListOrdered, LogOut, Menu, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun, UserRound, X } from 'lucide-react';
 import { Avatar, DropdownMenu, DropdownMenuItem, PanelLink, SpinnerOverlay, cn, usePanelLocation, usePanelNavigate } from '@pterodactyl/sdk';
 import { Main, Slot, View, type ViewProps } from '@pterodactyl/sdk/theme';
 import { preview, useLook } from '../look';
@@ -23,12 +23,16 @@ import KeyList from '../shell/KeyList';
 import Links from '../shell/Links';
 import { useKept } from '../shell/kept';
 import { useKeys, ways } from '../shell/keys';
-import { arranger, designer, isPopup, openWindow, search } from '../shell/state';
+import { blurred, keepBlur } from '../shell/mine';
+import { arranger, designer, isFramed, isPopup, openWindow, ordering, search } from '../shell/state';
 import { useWide } from '../shell/useMedia';
+import { useVeil } from '../shell/veil';
 import { late, t } from '../lang';
 
 const Studio = lazy(() => import('../designer/Studio'));
 const Preview = lazy(() => import('../designer/Preview'));
+const ServerMenu = lazy(() => import('../own/ServerMenu'));
+const ServerBar = lazy(() => import('../own/ServerBar'));
 
 /** Everything around the page. */
 export default function Frame(props: ViewProps<'layout.app'>) {
@@ -63,6 +67,10 @@ export default function Frame(props: ViewProps<'layout.app'>) {
 
     useEffect(() => setOpen(false), [pathname]);
     useLayoutEffect(() => markPage(pathname), [pathname]);
+    useVeil(pathname, look.blurAdmin);
+    const hides = blurred.use();
+    const sorts = ordering.use();
+    useEffect(() => ordering.set(false), [pathname]);
     useKeys(
         look.shortcuts,
         {
@@ -70,6 +78,7 @@ export default function Frame(props: ViewProps<'layout.app'>) {
             '/': () => find?.(),
             ...(top ? {} : { m: () => (wide ? setNarrow(rail ? 'wide' : 'rail') : setOpen(!open)) }),
             ...(switchScheme ? { l: switchScheme } : {}),
+            x: () => keepBlur(!hides),
             ...(area.kind === 'server' && look.windows && wide ? { w: () => openWindow('console') } : {}),
         },
         (letter) => {
@@ -111,6 +120,8 @@ export default function Frame(props: ViewProps<'layout.app'>) {
     const tools = (
         <>
             {switchScheme && tool(scheme === 'dark' ? t('Light look') : t('Dark look'), Scheme, switchScheme)}
+            {tool(hides ? t('Show addresses') : t('Blur addresses'), hides ? EyeOff : Eye, () => keepBlur(!hides), { 'aria-pressed': hides })}
+            {top && area.kind === 'server' && tool(t('Arrange the menu'), ListOrdered, () => ordering.set(true))}
             {wide && look.shortcuts && tool(t('Shortcuts'), Keyboard, () => setKeys(true))}
             {tool(t('Sign out'), LogOut, model.signOut)}
             {wide && !top && tool(t('Icons only'), PanelLeftClose, () => setNarrow('rail'), { 'aria-expanded': true, 'aria-controls': 'roost-menu' })}
@@ -134,6 +145,14 @@ export default function Frame(props: ViewProps<'layout.app'>) {
             {switchScheme && (
                 <DropdownMenuItem icon={Scheme} onClick={switchScheme}>
                     {scheme === 'dark' ? t('Light look') : t('Dark look')}
+                </DropdownMenuItem>
+            )}
+            <DropdownMenuItem icon={hides ? EyeOff : Eye} onClick={() => keepBlur(!hides)}>
+                {hides ? t('Show addresses') : t('Blur addresses')}
+            </DropdownMenuItem>
+            {area.kind === 'server' && (
+                <DropdownMenuItem icon={ListOrdered} onClick={() => ordering.set(true)}>
+                    {t('Arrange the menu')}
                 </DropdownMenuItem>
             )}
             {look.shortcuts && (
@@ -217,6 +236,8 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                                     <Slot name='nav.items.after' compact={rail} />
                                 </nav>
                                 {groups && (area.kind === 'server' || area.kind === 'admin') ? <Folded area={area} menu={groups} places={!rail} shape={shape} /> : area.kind !== 'dashboard' && <AreaMenu area={area} places={!rail} shape={shape} />}
+                                {/* An addition to a server's menu that can do with an icon alone may stand here (Quick commands does); the others stand above the page. */}
+                                {rail && area.kind === 'server' && <div className='roost-rail-seat contents' />}
                                 </div>
                                 <div className='mt-auto flex shrink-0 flex-col gap-0.5 border-t border-border pt-3'>
                                     <Links place='menu' />
@@ -245,17 +266,26 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                 </>
             )}
             <div className={cn('min-w-0 flex-1', !wide && !popup && 'pb-16')}>
+                {!popup && look.serverBar && area.kind !== 'dashboard' && (
+                    <div className='page-width'>
+                        <div className='roost-bar-room'>
+                            <Suspense>
+                                <ServerBar />
+                            </Suspense>
+                        </div>
+                    </div>
+                )}
                 {!popup && <Above rail={rail} area={area} />}
                 {!popup && area.kind !== 'server' && area.kind !== 'dashboard' && <Back area={area} />}
                 <Main>{area.kind === 'dashboard' ? <PageBoard>{children}</PageBoard> : children}</Main>
-                {look.footer && <p className='page-width pb-6 text-center text-xs text-muted-foreground'>{look.footer}</p>}
-                <p className='page-width pb-6 text-center text-xs text-muted-foreground' dir='ltr'>
-                    Byteprint by{' '}
+                {look.footer && !isFramed() && <p className='page-width pb-6 text-center text-xs text-muted-foreground'>{look.footer}</p>}
+                {!isFramed() && <p className='page-width pb-6 text-center text-xs text-muted-foreground' dir='ltr'>
+                    Bloxent by{' '}
                     <a href='https://zrzur.com' target='_blank' rel='noopener noreferrer' className='underline-offset-4 hover:text-foreground hover:underline'>
                         Zrzur
                     </a>{' '}
                     &copy; 2026
-                </p>
+                </p>}
             </div>
             {!wide && !popup && (
                 <nav aria-label={t('Quick')} className='fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-4 border-t border-border bg-sidebar text-xs'>
@@ -274,6 +304,11 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                 </nav>
             )}
             <Drawn />
+            {sorts && area.kind === 'server' && !popup && (
+                <Suspense>
+                    <ServerMenu area={area} menu={groups} onClose={() => ordering.set(false)} />
+                </Suspense>
+            )}
             <KeyList
                 open={keys}
                 onClose={() => setKeys(false)}
@@ -283,6 +318,7 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                     ['Shift F10', t('On an entry of the menu: favourites')],
                     ...(top ? [] : ([['M', t('Menu')]] as const)),
                     ...(switchScheme ? ([['L', t('Light or dark')]] as const) : []),
+                    ['X', t('Blur addresses')],
                     ...(look.windows ? ([['W', t('Console window, on a server')]] as const) : []),
                     ['?', t('This list')],
                 ]}

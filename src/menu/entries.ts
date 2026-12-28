@@ -12,7 +12,7 @@ export const entryId = (item: NavItem) =>
 export const own = ['index', 'activity', 'settings', 'users', 'locations', 'nodes', 'servers', 'databases', 'mounts', 'eggs', 'tags', 'api'];
 export const pathOf = (item: NavItem) => resolvePanelDestination(item.destination).pathname;
 export const byteprint = (item: NavItem) => pathOf(item) === '/panel/byteprint';
-/** Byteprint has extensions, themes and the pages they bring in one place. Without it they stay in the menu. */
+/** Bloxent has extensions, themes and the pages they bring in one place. Without it they stay in the menu. */
 function gathered(items: readonly NavItem[]): readonly NavItem[] {
     return items.some(byteprint) ? items.filter((item) => own.includes(entryId(item)) || byteprint(item)) : items;
 }

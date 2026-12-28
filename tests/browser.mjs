@@ -20,6 +20,8 @@ const language = (lang) => {
 const page = await browser();
 const { send, run, go } = page;
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+// HIDE: a selector of what is new, so that everything else can be compared picture by picture.
+if (process.env.HIDE) await send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { const style = document.createElement('style'); style.textContent = ${JSON.stringify(`${process.env.HIDE} { display: none !important; }`)}; const put = () => document.documentElement ? document.documentElement.append(style) : setTimeout(put); put(); })()` });
 const state = () => run(`(() => { const root = document.documentElement, css = getComputedStyle(root);
     return { tokens: Object.fromEntries(${JSON.stringify(tokens)}.map((t) => [t, css.getPropertyValue(t).trim()])),
         attributes: Object.fromEntries(${JSON.stringify(attributes)}.map((a) => [a, root.getAttribute(a)])),

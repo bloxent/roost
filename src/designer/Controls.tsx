@@ -160,7 +160,13 @@ export function Control({ name, values, change, label: other }: { name: string; 
 
     if (type === 'color') return <Color label={label} value={String(value)} onChange={set} />;
     if (type === 'image') return <Picture name={name} label={label} value={value ? String(value) : null} />;
-    if (type === 'toggle') return <Switch checked={value === true} onChange={set} label={label} controlPosition='end' />;
+    if (type === 'toggle')
+        return (
+            <div>
+                <Switch checked={value === true} onChange={set} label={label} controlPosition='end' />
+                {hint}
+            </div>
+        );
     if (type === 'select') {
         if (options?.tl) return <Places turned label={label} value={String(value)} options={options} onChange={set} />;
         return (

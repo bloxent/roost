@@ -8,14 +8,17 @@ import { showWords } from './said';
 import { parts } from './parts';
 import { markPage, showRules } from './rules';
 import { designer } from './shell/state';
+import { startVeil } from './shell/veil';
+import { named } from './named';
 
 export default defineTheme({
     views: parts,
     setup({ config, screens }) {
         readFiles(config.files);
         setContent(config.content, config.guest);
-        screens.register('designer', () => ready.then(() => import('./designer/Page')));
+        screens.register('designer', named(() => ready.then(() => import('./designer/Page'))));
         markPage(location.pathname);
+        startVeil();
         watchLinks();
         // The studio itself stays as it is, whatever somebody does to the parts of the panel in it.
         const show = () => {

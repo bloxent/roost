@@ -1,18 +1,25 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { AppWindow } from 'lucide-react';
 import { DropdownMenu, DropdownMenuItem, usePanelLocation } from '@pterodactyl/sdk';
 import { Main, Slot, View, type ViewProps } from '@pterodactyl/sdk/theme';
 import { PageBoard } from '../board/Board';
+import { useContent } from '../content';
 import { useLook } from '../look';
+import { shown } from '../menu/shown';
 import Tabs from '../menu/Tabs';
 import Back from '../shell/Back';
 import State from '../shell/StateSign';
-import Windows, { kinds, kindsFor } from '../shell/Windows';
-import { isPopup, openWindow, serverHere, serverPlaces } from '../shell/state';
+import Region from '../shell/Region';
+import { placeOf } from '../shell/mine';
+import { isFramed, isPopup, openWindow, serverHere, serverPlaces, visit, windows as open } from '../shell/state';
+import { veilOn } from '../shell/veil';
+import { windowsFor } from '../shell/windowKinds';
 import { useWide } from '../shell/useMedia';
 import { ServerWorld } from '../world/World';
 import { late, t } from '../lang';
+
+const Windows = lazy(() => import('../own/Windows'));
 
 /** Above every page of a server: its world, its name and the power keys. Large where you land, low on the other pages. */
 export default function ServerFrame({ model, children }: ViewProps<'layout.server'>) {
@@ -22,11 +29,29 @@ export default function ServerFrame({ model, children }: ViewProps<'layout.serve
     const { pathname } = usePanelLocation();
     const home = pathname.replace(/\/+$/, '').endsWith(model.identifier);
     const state = model.conflict ?? model.state;
-    const { uuid, limits } = model.server.attributes;
+    const { uuid, limits, node } = model.server.attributes;
+    const content = useContent();
+    const seen = shown.use();
+    const choices = windows ? windowsFor(model, content, seen.ids) : [];
+    const some = open.use().length > 0;
     useEffect(() => {
         serverHere.set({ uuid, cpu: limits.cpu ?? 0, memory: limits.memory ?? 0, disk: limits.disk ?? 0 });
         return () => serverHere.set(null);
     }, [uuid, limits.cpu, limits.memory, limits.disk]);
+
+    useEffect(() => {
+        visit.set({ uuid, id: model.identifier, name: model.name });
+        return () => visit.set(null);
+    }, [uuid, model.identifier, model.name]);
+    // The names of this server's machines are addresses without a port beside them too.
+    const veiled = veilOn.use();
+    useEffect(() => {
+        if (!veiled) return;
+        const { sftp_details: sftp, relationships } = model.server.attributes;
+        const { allocations } = relationships ?? {};
+        const list = allocations && 'data' in allocations ? allocations.data : [];
+        void import('../own/blur').then(({ know }) => know([sftp?.ip, ...list.flatMap(({ attributes: one }) => [one.ip_alias, one.ip])]));
+    }, [veiled, model.server]);
 
     const [before, after] = [serverPlaces.before.use(), serverPlaces.after.use()];
     const world = <ServerWorld server={model.server} state={state} width={1900} className='absolute inset-0' />;
@@ -42,9 +67,9 @@ export default function ServerFrame({ model, children }: ViewProps<'layout.serve
                         </>
                     }
                 >
-                    {kindsFor(model).map((kind) => (
-                        <DropdownMenuItem key={kind} onClick={() => openWindow(kind)}>
-                            {kinds[kind].title}
+                    {choices.map(({ id, title }) => (
+                        <DropdownMenuItem key={id} onClick={() => openWindow(id)}>
+                            {title}
                         </DropdownMenuItem>
                     ))}
                 </DropdownMenu>
@@ -56,11 +81,14 @@ export default function ServerFrame({ model, children }: ViewProps<'layout.serve
 
     return (
         <Main>
-            <header className='page-width mt-4 sm:mt-6'>
+            {!isFramed() && <header className='page-width mt-4 sm:mt-6'>
                 {look.head === 'plate' ? (
                     <div className='roost-head flex flex-col justify-end p-3 sm:p-4' data-small={!home}>
                         {world}
-                        <State state={state} className='absolute start-4 top-4 sm:start-5 sm:top-5' />
+                        <div className='absolute start-4 top-4 flex flex-wrap items-center gap-2 sm:start-5 sm:top-5'>
+                            <State state={state} />
+                            <Region node={node} className='roost-plate px-2.5 py-1 font-medium text-foreground empty:hidden' />
+                        </div>
                         <div className='relative mt-14 flex flex-wrap items-end justify-between gap-3 sm:mt-0'>
                             <h1 dir='auto' className={`roost-plate max-w-full min-w-0 truncate px-5 font-bold ${home ? 'py-3 text-2xl sm:text-3xl' : 'mt-10 py-2.5 text-xl'}`}>{model.name}</h1>
                             {keys}
@@ -74,18 +102,26 @@ export default function ServerFrame({ model, children }: ViewProps<'layout.serve
                                 {look.head === 'slim' && <span className='roost-picture relative size-14 shrink-0 overflow-hidden'>{world}</span>}
                                 <div className='min-w-0'>
                                     <h1 dir='auto' className={`truncate leading-tight font-bold ${home ? 'text-2xl' : 'text-xl'}`}>{model.name}</h1>
-                                    <State state={state} className='px-0' />
+                                    {/* Without a place the state stands alone, exactly as high as it always was. */}
+                                    {placeOf(node) ? (
+                                        <div className='flex flex-wrap items-center gap-x-4'>
+                                            <State state={state} className='px-0' />
+                                            <Region node={node} />
+                                        </div>
+                                    ) : (
+                                        <State state={state} className='px-0' />
+                                    )}
                                 </div>
                             </div>
                             {keys}
                         </div>
                     </div>
                 )}
-            </header>
+            </header>}
             {!isPopup() && <Tabs model={model} />}
-            {!isPopup() && <Back area={{ ...model, kind: 'server' }} />}
+            {(!isPopup() || isFramed()) && <Back area={{ ...model, kind: 'server' }} />}
             <PageBoard>{children}</PageBoard>
-            {windows && <Windows server={model} />}
+            {windows && some && <Suspense><Windows server={model} choices={choices} /></Suspense>}
             {before && createPortal(<Slot name='server.navigation.before' data={model.server} />, before)}
             {after && createPortal(<Slot name='server.navigation.after' data={model.server} />, after)}
         </Main>

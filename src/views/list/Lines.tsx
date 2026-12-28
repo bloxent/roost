@@ -8,8 +8,10 @@ import { stateWord } from '../../shell/StateSign';
 import { useFacts } from '../../shell/facts';
 import { useStates } from '../../shell/stateOf';
 import Fact from '../../shell/Fact';
+import Region from '../../shell/Region';
 import { ServerWorld } from '../../world/World';
 import { IntoFolder } from './Folders';
+import Signs from './Signs';
 import { t } from '../../lang';
 
 
@@ -37,11 +39,13 @@ function Line({ item }: { item: ServerListItem }) {
                 <PanelLink {...soon} dir='auto' destination={{ to: '/server/$id', params: { id: item.identifier } }} className='roost-row-link block truncate font-bold text-foreground no-underline'>
                     {item.name}
                 </PanelLink>
-                {look.showAddress && <span className='block truncate text-xs text-muted-foreground tabular-nums'>{item.address ?? t('No address')}</span>}
+                {look.showAddress && <span data-address='' className='block truncate text-xs text-muted-foreground tabular-nums'>{item.address ?? t('No address')}</span>}
+                <Region node={item.server.attributes.node} className='flex' />
                 {look.showNode && <span className='block truncate text-xs text-muted-foreground'>{item.server.attributes.node}</span>}
                 {look.showDescription && item.description && <span dir='auto' className='block truncate text-xs text-muted-foreground'>{item.description}</span>}
             </span>
             <Slot name='dashboard.serverRow.name.after' data={item.server} />
+            <span className='flex flex-wrap items-center gap-x-3 gap-y-1 empty:hidden'><Signs item={item} plain /></span>
             {facts.length > 0 && (
                 <span className='flex min-w-0 flex-[2_1_14rem] gap-4 *:flex-1'>
                     {facts.map((fact) => (
@@ -89,8 +93,9 @@ export function Names({ items, chosen, choose }: { items: readonly ServerListIte
                         )}
                         <span className='min-w-0 flex-1'>
                             <span dir='auto' className='block truncate text-sm font-bold'>{item.name}</span>
-                            {look.showAddress && <span className='block truncate text-xs text-muted-foreground tabular-nums'>{item.address ?? t('No address')}</span>}
+                            {look.showAddress && <span data-address='' className='block truncate text-xs text-muted-foreground tabular-nums'>{item.address ?? t('No address')}</span>}
                         </span>
+                        <span className='flex shrink-0 flex-col items-end gap-0.5 empty:hidden'><Signs item={item} plain /></span>
                         <span className={cn('size-2.5 shrink-0 rounded-[3px]', dot(wordOf(item)))} role='img' aria-label={stateWord(wordOf(item)) ?? wordOf(item)} />
                     </button>
                 </li>

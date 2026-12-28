@@ -723,14 +723,15 @@ img.roost-world:is([data-mood='dawn'], [data-mood='dusk']) {
             line-height: 1.2;
             white-space: nowrap;
             pointer-events: none;
+            /* Gone at once: with a way out, every name of the menu would fade over the page when the menu becomes narrow. */
             opacity: 0;
-            transition: opacity var(--roost-move) ease-out;
         }
         [data-roost-side='right'] .roost-rail :is(.roost-item, .roost-fold) .roost-name {
             translate: calc((-50% - var(--roost-rail) / 2 - 0.4rem) * var(--roost-way, 1));
         }
         .roost-rail :is(.roost-item, .roost-fold):is(:hover, :focus-visible) .roost-name {
             opacity: 1;
+            transition: opacity var(--roost-move) ease-out;
         }
         .roost-rail .roost-fold.roost-fold.roost-fold {
             flex-direction: row;
@@ -884,6 +885,9 @@ img.roost-world:is([data-mood='dawn'], [data-mood='dusk']) {
         direction: ltr;
     }
     /* The page decides on which side text lies; a name in other letters still keeps its beginning when it is cut. */
+    .truncate[dir='auto'] {
+        text-align: left;
+    }
     [dir='rtl'] .truncate[dir='auto'] {
         text-align: right;
     }
@@ -1034,6 +1038,96 @@ img.roost-world:is([data-mood='dawn'], [data-mood='dusk']) {
         touch-action: none;
         outline: 1px dashed var(--muted-foreground);
         outline-offset: -1px;
+    }
+
+    /* ---------- What everybody arranges for themselves ---------- */
+    .roost-order > li {
+        cursor: grab;
+        user-select: none;
+    }
+    [data-dragging].roost-order > li {
+        cursor: grabbing;
+    }
+    .roost-order > .roost-tile {
+        outline: 1px dashed var(--muted-foreground);
+        outline-offset: 2px;
+    }
+    /* The bar keeps its place from the first moment, so the page under it never moves. */
+    .roost-bar-room {
+        height: 3.25rem;
+        padding-top: 0.75rem;
+    }
+    .roost-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: 2.5rem;
+    }
+    .roost-bar > ul {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .roost-bar-one {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.25rem;
+        padding-inline: 0.75rem;
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        color: var(--muted-foreground);
+        font-size: 0.8125rem;
+        text-decoration: none;
+        transition:
+            background-color var(--roost-move) ease-out,
+            color var(--roost-move) ease-out,
+            scale var(--roost-move) var(--roost-ease);
+    }
+    .roost-bar-one:hover {
+        background: var(--card);
+        color: var(--foreground);
+    }
+    .roost-bar-one:active {
+        scale: 0.97;
+    }
+    .roost-bar-one[data-here] {
+        border-color: var(--border);
+        background: var(--card);
+        color: var(--foreground);
+        font-weight: 500;
+    }
+    .roost-flag {
+        display: inline-block;
+        width: 1.35em;
+        height: 0.9em;
+        flex-shrink: 0;
+        overflow: hidden;
+        border-radius: 0.2em;
+        background: var(--border);
+        /* A white flag on a white card still has an edge. */
+        box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 14%, transparent);
+    }
+    .roost-dock {
+        position: fixed;
+        /* Above every window: what was put away must stay in reach. */
+        z-index: 45;
+        inset-inline: 1rem;
+        bottom: 0.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        pointer-events: none;
+    }
+    .roost-dock > * {
+        pointer-events: auto;
+        box-shadow: 0 6px 18px rgb(0 0 0 / 0.28);
+    }
+    .roost-snap {
+        z-index: 29;
+        border: 2px solid var(--ring);
+        border-radius: calc(var(--radius) * 1.6);
+        background: color-mix(in oklab, var(--ring) 14%, transparent);
     }
 
     /* ---------- Sign-in ---------- */
@@ -1430,6 +1524,18 @@ a[data-ui='list-row'][data-part='root']:hover,
 }
 [data-ui='dialog'][data-part='backdrop'] {
     background: color-mix(in oklab, var(--c-menu) 72%, transparent);
+}
+/* The panel writes its dialogs from the left in every language. Where the page starts on the right they do too, and the way out stands at the other end. */
+[dir='rtl'] [data-ui='dialog'][data-part='root'] {
+    text-align: start;
+}
+[dir='rtl'] [data-ui='dialog'][data-part='close'] {
+    right: auto;
+    left: 0;
+}
+[dir='rtl'] [data-ui='dialog'][data-part='title'] {
+    padding-right: 0;
+    padding-left: 2rem;
 }
 /* The sign that closes stands alone: no key under it. */
 [data-ui='dialog'][data-part='close'] :is(button, [data-ui='button'][data-part='root']) {
@@ -1839,4 +1945,24 @@ body[data-roost-studio] > div {
 }
 :root[data-theme='roost'] {
     view-transition-name: none;
+}
+
+/* ---------- Blurred addresses, see src/own/blur.ts ---------- */
+::highlight(roost-address) {
+    color: transparent;
+    text-shadow: 0 0 0.62em color-mix(in oklab, var(--foreground) 82%, transparent);
+}
+/* Not every browser draws a shadow here. There a plain bar stands for the letters. */
+@supports (-moz-appearance: none) {
+    ::highlight(roost-address) {
+        background-color: color-mix(in oklab, var(--foreground) 28%, transparent);
+    }
+}
+[data-roost-veil],
+[data-roost-blur='part'] [data-address] {
+    filter: blur(0.42em);
+}
+/* A moment, until the code for it is here. */
+[data-roost-blur='wait'] body {
+    opacity: 0;
 }

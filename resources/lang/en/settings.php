@@ -1,6 +1,6 @@
 <?php
 
-// The settings on the page Byteprint: ext-roost::settings.<key>.label and .help.
+// The settings on the page Bloxent: ext-roost::settings.<key>.label and .help.
 return [
     'content' => [
         'label' => 'Lists from the studio',

@@ -14,6 +14,7 @@ use Pterodactyl\Services\Themes\ThemeSetting;
 use Roost\Content;
 use Roost\Files;
 use Roost\Look;
+use Roost\Places;
 use Roost\Versions;
 
 // /api/admin/extensions/roost. The panel lets only root administrators in.
@@ -72,3 +73,17 @@ Route::post('/versions', fn (Request $request, Versions $versions) => ['versions
 Route::patch('/versions/{id}', fn (Request $request, Versions $versions, string $id) => ['versions' => $versions->rename($id, $request->validate(['name' => ['required', 'string', 'max:60']])['name'])])
     ->where('id', '[0-9a-z]{26}')->name('versions.rename');
 Route::delete('/versions/{id}', fn (Versions $versions, string $id) => ['versions' => $versions->drop($id)])->where('id', '[0-9a-z]{26}')->name('versions.drop');
+
+// Where the locations of the panel are. Not a part of the design, so neither a file of a design nor a kept one changes them.
+Route::get('/places', fn () => ['places' => Places::all()])->name('places');
+Route::put('/places', function (Request $request) {
+    Places::keep($request->validate([
+        'places' => ['present', 'array', 'list', 'max:500'],
+        'places.*' => ['array:id,flag,name'],
+        'places.*.id' => ['required', 'integer:strict', 'distinct:strict'],
+        'places.*.flag' => ['nullable', 'string', 'regex:/^[a-z]{2}$/D'],
+        'places.*.name' => ['nullable', 'string', 'max:40'],
+    ])['places']);
+
+    return ['places' => Places::all()];
+})->name('places.keep');

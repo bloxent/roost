@@ -1,3 +1,5 @@
+import { QueryObserver } from '@tanstack/react-query';
+import { queryClient, serverQueryOptions } from '@pterodactyl/sdk';
 import { fileOf } from './chunk';
 import { installed } from './menu/entries';
 
@@ -30,6 +32,19 @@ export function ahead(pathname: string): void {
         .catch(() => done.delete(entry + screen));
 }
 
+/**
+ * From one server straight to another the panel sometimes drops its own question for the new one while the page of the old one goes, and shows
+ * "CancelledError" instead of the server. A question somebody listens to is not dropped, so this listens for a while. It asks nothing itself.
+ */
+export function hold(pathname: string): void {
+    const id = /^\/server\/([^/]+)/.exec(pathname)?.[1];
+    if (id && id !== /^\/server\/([^/]+)/.exec(location.pathname)?.[1]) setTimeout(new QueryObserver(queryClient, { ...serverQueryOptions(id), enabled: false }).subscribe(() => undefined), 15_000);
+}
+const pressed = (event: Event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (link instanceof HTMLAnchorElement && link.origin === location.origin) hold(link.pathname);
+};
+
 const near = (event: Event) => {
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
     if (link instanceof HTMLAnchorElement && link.origin === location.origin) ahead(link.pathname);
@@ -37,6 +52,7 @@ const near = (event: Event) => {
 /** Every link of the panel, wherever it stands. */
 export function watchLinks(): void {
     for (const kind of ['pointerover', 'focusin', 'touchstart']) document.addEventListener(kind, near, { passive: true, capture: true });
+    document.addEventListener('click', pressed, true);
 }
 
 /**

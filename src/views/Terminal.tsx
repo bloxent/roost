@@ -3,6 +3,7 @@ import { ArrowDown } from 'lucide-react';
 import { Button, Spinner, cn } from '@pterodactyl/sdk';
 import type { ServerConsoleCommand, ViewProps } from '@pterodactyl/sdk/theme';
 import { useLook } from '../look';
+import { veilOn } from '../shell/veil';
 import { t } from '../lang';
 
 function press(command: ServerConsoleCommand, event: KeyboardEvent) {
@@ -16,6 +17,7 @@ function press(command: ServerConsoleCommand, event: KeyboardEvent) {
 export default function Terminal({ model, className }: ViewProps<'server.terminal'>) {
     const { command } = model;
     const { consoleFont } = useLook();
+    const veiled = veilOn.use();
     // The console measures its letters once, so it waits a moment for a font that is on its way, and starts again with another one.
     const [font, setFont] = useState(consoleFont === 'usual' ? consoleFont : null);
     useEffect(() => {
@@ -38,7 +40,7 @@ export default function Terminal({ model, className }: ViewProps<'server.termina
             className={cn('roost-console roost-box flex h-[32rem] max-h-[75dvh] min-w-0 flex-col overflow-hidden', className)}
         >
             <div className='relative min-h-0 flex-1 bg-terminal p-3 font-mono text-sm'>
-                {font && <model.Terminal key={font} />}
+                {font && <model.Terminal key={`${font}${veiled}`} />}
                 {model.loading && (
                     <div className='absolute inset-0 grid place-items-center'>
                         <Spinner size='large' />

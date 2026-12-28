@@ -25,7 +25,7 @@ const plain = new Set(['a', 'button', 'svg', 'img', 'input', 'textarea', 'table'
 const holders = /^roost-(?:cell|board|around|inside|folder|worlds|lines|split.*|within|space)$/;
 const quote = (value: string) => `'${value}'`;
 /** The last one says it best: "roost-item roost-person". */
-const classOf = (el: Element) => [...el.classList].reverse().find((one) => /^(?:roost|byp)-[a-z-]+$/.test(one) && !helpers.test(one) && !holders.test(one));
+const classOf = (el: Element) => [...el.classList].reverse().find((one) => /^(?:roost|blx)-[a-z-]+$/.test(one) && !helpers.test(one) && !holders.test(one));
 /** What an element is, by a name that stays the same: the panel's mark, a class of ours, or an id somebody wrote. */
 function hook(el: Element): string | null {
     const { ui, part, entry, id } = (el as HTMLElement).dataset;
@@ -85,7 +85,7 @@ export function nameOf(el: Element): string {
     if (kind && Object.hasOwn(kinds, kind) && el.localName !== 'svg') return t(kinds[kind as keyof typeof kinds].name);
     if (ui) return t(big(words(ui))) + (part && part !== 'root' ? `, ${t(big(words(part)))}` : '');
     const own = classOf(el);
-    if (own) return named[own] ?? big(words(own.replace(/^(?:roost|byp)-/, '')));
+    if (own) return named[own] ?? big(words(own.replace(/^(?:roost|blx)-/, '')));
     return tags[el.localName] ?? t('Box');
 }
 

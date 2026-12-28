@@ -6,6 +6,7 @@ import { Slot, type ServerListItem } from '@pterodactyl/sdk/theme';
 import { useLook } from '../../look';
 import Meter, { Ring } from '../../shell/Meter';
 import Power from '../../shell/Power';
+import Region from '../../shell/Region';
 import State from '../../shell/StateSign';
 import { useFacts, type Fact } from '../../shell/facts';
 import { useGlide } from '../../shell/glide';
@@ -13,6 +14,7 @@ import { useKept } from '../../shell/kept';
 import { useStates } from '../../shell/stateOf';
 import { ServerWorld } from '../../world/World';
 import { IntoFolder } from './Folders';
+import Signs from './Signs';
 import { t } from '../../lang';
 
 type Numbers = Readonly<Record<string, Fact>>;
@@ -91,7 +93,13 @@ function Row({ item, heads, word, tell }: { item: ServerListItem; heads: readonl
         queueMicrotask(() => tell(facts));
     }
     const cell = (id: string) => {
-        if (id === 'state') return <State state={word} className='bg-transparent! px-0!' />;
+        if (id === 'state')
+            return (
+                <span className='flex flex-col items-start'>
+                    <State state={word} className='bg-transparent! px-0!' />
+                    <Signs item={item} plain />
+                </span>
+            );
         if (id === 'node') return <span className='text-muted-foreground'>{item.server.attributes.node}</span>;
         const fact = facts[id];
         if (!fact) return <span className='text-muted-foreground'>–</span>;
@@ -122,7 +130,8 @@ function Row({ item, heads, word, tell }: { item: ServerListItem; heads: readonl
                                 <PanelLink {...soon} dir='auto' destination={{ to: '/server/$id', params: { id: item.identifier } }} className='roost-row-link block truncate font-bold text-foreground no-underline'>
                                     {item.name}
                                 </PanelLink>
-                                {look.showAddress && <span className='block truncate text-xs text-muted-foreground tabular-nums'>{item.address ?? t('No address')}</span>}
+                                {look.showAddress && <span data-address='' className='block truncate text-xs text-muted-foreground tabular-nums'>{item.address ?? t('No address')}</span>}
+                                <Region node={item.server.attributes.node} className='flex' />
                                 {look.showDescription && item.description && <span dir='auto' className='block truncate text-xs text-muted-foreground'>{item.description}</span>}
                             </span>
                             <Slot name='dashboard.serverRow.name.after' data={item.server} />

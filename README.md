@@ -2,7 +2,7 @@
 
 A game look for the whole Pterodactyl v2 panel. Every server is a world of its own, every page is made of tiles, and every colour is yours.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The servers, each with a landscape of its own](art/page.webp)
 
@@ -10,22 +10,27 @@ Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/bytep
 - **Arrange.** Move the blocks of the server list and of a server page like the icons on a phone. Pull a corner to change the size, take one away, add your own pictures, texts and buttons. With the keyboard too.
 - **Worlds.** Each server gets a landscape that fits its game: 23 kinds, drawn by Roost itself, different for every server, with a little slow life in the large ones. The sun is up while the server runs, rises while it starts, and it is night when it is off. Choose the world for a name or a game yourself, or use your own picture.
 - **Tiles.** Servers, menu, numbers and tools are tiles you can walk through with the arrow keys. The chosen server is shown large, with start, stop and restart beside it. Rows are there too.
-- **Colours.** Eight palettes made for long evenings, each for the dark and the light look. A mixer that builds a whole palette from three sliders, a button that surprises you, and every single colour on its own, those of the worlds included. It tells you when text gets hard to read.
-- **Loupe, the studio.** Open it from Admin, Byteprint. The real panel is in the middle, as a computer, a tablet, a phone, or computer and phone at once, dark or light, on any page. Whatever you change shows there at once, and nowhere else until you save. Undo and redo, discard, save as a file, open a file, back to the start.
+- **Colours.** Eight palettes made for long evenings, each for the dark and the light look. A mixer that builds a whole palette from four sliders, a button that surprises you, and every single colour on its own, those of the worlds included. It tells you when text gets hard to read.
+- **Loupe, the studio.** Open it from Admin, Bloxent. The real panel is in the middle, as a computer, a tablet, a phone, or computer and phone at once, dark or light, on any page. Whatever you change shows there at once, and nowhere else until you save. Undo and redo, discard, save as a file, open a file, back to the start.
 - **Every part.** Press anything in Loupe: a button, a title, a tile, a menu entry, a single number, also of any extension. Give it your own words, another icon, other colours, a border, a shape, a place. Pull it, or pull its handles; lines show when it meets what is beside it. With Shift you choose several and change them together. For this one, for all of its kind, for one page, for phones only, for the dark look only, or for when the mouse is on it.
 - **Take anything away.** One press on Remove, or the Delete key. What you took away is listed and comes back with one press.
 - **Add what is missing.** On every page: a text, a picture, a button, a number of the server, a clock, a line, a space.
 - **Servers your way.** Tiles, posters, wide rows, one large with a list, a table you can sort, or short lines. You choose what stands on each and how a number looks: blocks, a bar, a ring, the last minutes, or only words. In folders you make for everybody, or that everybody makes for themselves.
+- **Your own order.** Everybody pulls their servers into their own order, in folders too, with the mouse, the arrow keys or a finger.
+- **Places.** A flag and a name for every location, on the cards and on the page of a server.
+- **Who needs you.** A card says when its server crashed, its disk is nearly full, its last backup failed or it ends soon, and how many people are on.
+- **From server to server.** A bar with your servers and their state, pinned ones first. It opens the page you left. Switch it on in Loupe, Tools.
+- **Blurred addresses.** For streams and screenshots: the eye below the menu or the key X blurs every address, in the console and on pages of other extensions too. An owner can blur the whole admin area.
 - **Icons.** Any icon of the set, or your own SVG or PNG. Extensions that bring no icon get one that fits their name, and never the same as another one.
 - **Type.** Fonts for text, headlines, numbers and the console, their size, weight and spacing, and up to four fonts of your own. The browser only loads the ones you use.
 - **Languages.** Roost and Loupe speak English, Arabic, German, French, Spanish, Russian and Simplified Chinese, in the language each person chose in their account. In Arabic everything stands from right to left, and what you moved to the side moves to the other side. Names of designs and fonts stay names.
 - **Versions.** Keep up to 30 designs under a name and go back to any of the last 15 saves. Hold B to see the panel as it was before.
-- **Menu and layout.** Icons below each other, icons with names, tiles, a list, or on top; left or right; standing free. On a server, in the account and in the admin area it only shows what belongs there. Extensions, themes and the pages they bring open from Byteprint, not from the menu. Pull entries to another place, leave some out, choose their size; your logo; corners, spacing, page width, font, depth and movement.
-- **Everything close.** On a server, the pages of its game are tabs behind one entry; the rest lies in groups that fold, with favourites and what you used last on top. One search finds every page, tab and server, also with small mistakes. A way back above every lower page. Makers of extensions say where their page stands: [docs/menu.md](docs/menu.md).
+- **Menu and layout.** Icons below each other, icons with names, tiles, a list, or on top; left or right; standing free. On a server, in the account and in the admin area it only shows what belongs there. Extensions, themes and the pages they bring open from Bloxent, not from the menu. Pull entries to another place, leave some out, choose their size; your logo; corners, spacing, page width, font, depth and movement.
+- **Everything close.** On a server, the pages of its game are tabs behind one entry; the rest lies in groups that fold, with favourites and what you used last on top. Everybody puts them in their own order and what they rarely need under Other. One search finds every page, tab and server, also with small mistakes. A way back above every lower page. Makers of extensions say where their page stands: [docs/menu.md](docs/menu.md).
 - **Backdrop and sign-in.** Patterns or your own picture; a world or your picture, and the form and your words in nine places: pull them where you want them.
 - **Your pictures.** Up to 16 on the panel, for a game, a server or a block of a page.
 - **Alerts and links.** For every page, the server list or the sign-in page; from and until a date.
-- **Floating windows.** Console, numbers, files, databases, backups, schedules, people and startup, over any page of a server.
+- **Floating windows.** The console, the numbers and every page of a server, those of extensions too, over any other page. Pull one to the edge for half the screen, put it away into the dock.
 - **Keyboard.** Press `?` for the list. `G` and a letter opens a page.
 - **Phones.** A bar at the bottom and a full menu.
 
@@ -71,6 +76,28 @@ Eight palettes, a mixer, and every colour on its own.
 
 ![Pictures, texts, buttons, numbers, a clock, lines and spaces to add](art/add.webp)
 
+### Your servers, your order
+
+Pull a server, move it with the arrow keys, or put it in front of all. It stays so on every device, only for you.
+
+![Servers being put in order, with their places and what they need](art/order.webp)
+
+### Your own menu
+
+![The dialog that puts the pages of a server in order, with a group Other](art/menu.webp)
+
+### Pages as windows, a bar of servers
+
+![Two pages in windows over the console, one more in the dock, the bar with the servers above](art/windows.webp)
+
+### Ready for a stream
+
+![A server with its address blurred, in the numbers and in the console](art/blur.webp)
+
+### Places
+
+![Locations with their flags and names in Loupe](art/places.webp)
+
 ### Arrange the page
 
 Hold a block and put it where you like it, or pull its corner.
@@ -95,18 +122,18 @@ Seven languages: English, Arabic, German, French, Spanish, Russian, Chinese. Ara
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/roost/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/roost/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. Then open **Themes** and activate Roost. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/roost
-    byp theme roost
+    blx install https://github.com/bloxent/roost
+    blx theme roost
 
-`byp undo roost` goes back to before.
+`blx undo roost` goes back to before.
 
 ## What leaves your panel
 
@@ -119,7 +146,10 @@ Nothing. The fonts, the pictures and the icons come from your own panel.
 - Alerts and links for the sign-in page can be read by anybody.
 - Your icons and fonts go to the panel as soon as you choose them, too. An SVG is written anew there from a short list of shapes: no scripts, no styles, nothing from outside. A font has to be a whole WOFF2 file, and its licence must allow you to use it on a website.
 - The line of the last minutes starts when you open the page. The panel keeps no history of its own.
-- Pterodactyl does not know how many players are online, so Roost does not show it.
+- Pterodactyl does not know how many people are on a server or that it crashed. Roost shows both when Insights or Players is installed, and when a server ends when Shop is.
+- The blur covers what stands on the page. It does not cover the address line of the browser, pictures, or a port that stands alone. In browsers that cannot blur single words, the whole line around an address is blurred.
+- The bar asks each machine once for all its servers, at most every 25 seconds, and only while somebody looks at it.
+- A page in a window is the panel once more. Six of them open at once need as much memory as six tabs.
 - One console is open at a time: when it is in a window, the page shows a button to bring it back.
 
 - Loupe shows the panel inside itself. Only pages of your own panel can do that, and only for an administrator. If your web server sends its own `X-Frame-Options` without `frame-ancestors`, that still works: the panel sends the newer header along.
@@ -134,14 +164,14 @@ Nothing. The fonts, the pictures and the icons come from your own panel.
 
 ## Remove it
 
-    byp remove roost
+    blx remove roost
 
 The panel then shows its own look again. Save your design as a file in Loupe first if you may want it back.
 
 ## Build
 
-    byp validate
-    byp package
+    blx validate
+    blx package
 
 `src/palette.ts` holds every colour. After a change run `node --experimental-strip-types scripts/manifest.mjs`: it writes the settings in `php/settings.json`, `extension.json` and `src/colors.css`, and stops when a palette is hard to read. It also stops when a design in `src/designer/designs.ts` uses a value the panel would refuse. `scripts/check.mjs`, run the same way, goes through thousands of mixed palettes, every world, which world a game gets, and stops when two designs are built alike. Texts stand in English in the code, inside `t('…')`; the other languages are in `resources/lang`. After a change of a text run `scripts/words.mjs`, the same way: it writes the English file and says what is missing in the others. What can be changed about a part stands in `php/details.json`, for the page and for the check on the panel. The look is described in `DESIGN.md`. The settings are not in `theme.settings` of `extension.json` on purpose: the panel checks every entry there on every request, and these made each page wait up to half a second. `php/Look.php` does for them what the panel would.
 
@@ -151,7 +181,7 @@ Some views started from the classic theme of the Pterodactyl panel, see `LICENSE
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -165,3 +195,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.

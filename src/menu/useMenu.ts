@@ -2,12 +2,14 @@ import { useMemo } from 'react';
 import { usePanelLocation } from '@pterodactyl/sdk';
 import type { ServerLayoutModel } from '@pterodactyl/sdk/theme';
 import { useContent } from '../content';
-import { late, t } from '../lang';
-import { useLook } from '../look';
+import { late, t, w } from '../lang';
+import { preview, useLook } from '../look';
 import { fitting } from '../shell/fitting';
+import { ownMenu } from '../shell/mine';
 import { arranger } from '../shell/state';
 import { areaItems, english, installed, pathOf, type Area, type Entry } from './entries';
 import { GAME, gameOf, layout, modsAre, type Game, type Layout, type Page } from './places';
+import { personal } from './personal';
 import { NONE, plansOf } from './plans';
 import { shown } from './shown';
 import { isOld } from './tools';
@@ -19,6 +21,8 @@ export interface Menu extends Layout<One> {
     readonly game: (Game & { readonly opens: Layout<One>['top'][number]; readonly here: boolean }) | null;
     /** The page that is open. */
     readonly open: Layout<One>['top'][number] | null;
+    /** As it is before this person arranged it, with English names of groups. */
+    readonly base: Layout<One>;
     /** All entries, wherever they stand. */
     readonly all: Layout<One>['top'];
 }
@@ -43,9 +47,11 @@ export function useMenu(area: Area | null): Menu | null {
     const edit = arranger.use();
     const seen = shown.use();
     const words = late.use();
+    const mineNow = ownMenu.use();
     const pathname = usePanelLocation().pathname.replace(/(.)\/+$/, '$1');
     const kind = area?.kind === 'server' || area?.kind === 'admin' ? area.kind : null;
     const server = area?.kind === 'server' ? area.server : null;
+    const own = kind === 'server' && !preview ? mineNow : null;
     const id = area?.kind === 'server' ? area.identifier : null;
     const items = area?.nav.items;
     const adminLink = area?.kind === 'server' ? area.adminLink : null;
@@ -62,13 +68,14 @@ export function useMenu(area: Area | null): Menu | null {
         // Older tools of a game are an entry beside it: among its tabs there would be two rows, one above the other.
         const old = pages.flatMap(({ extensionId }) => (extensionId && isOld(extensionId, installed().find(({ id }) => id === extensionId)?.version) ? [extensionId] : []));
         const beside = Object.fromEntries(old.filter((one) => !(plans.said[one]?.at && 'search' in plans.said[one].at)).map((one) => [one, { ...plans.said[one], at: { entry: true } as const }]));
-        const plan = layout(kind, pages, { order: mine, plans: { ...plans.said, ...beside }, mods: t(modsAre(texts)) });
+        const base = layout(kind, pages, { order: mine, plans: { ...plans.said, ...beside }, mods: t(modsAre(texts)) });
+        const plan = personal(base, own, w('Other'));
         // Names of the table are English; those of the pages have been translated already.
         const said = <T extends One & { name: string }>(one: T): T => ({ ...one, name: one.name === one.label ? one.name : t(one.name) });
         const [top, tabs, away] = [plan.top.map(said), plan.tabs.map(said), plan.away.map(said)];
         const folds = plan.folds.map((fold) => ({ ...fold, title: t(fold.title), items: fold.items.map(said) }));
-        return { area: kind, top, tabs, folds, away, all: [...top, ...tabs, ...folds.flatMap((fold) => fold.items), ...away], game: tabs.length ? named(plans.title, gameOf([...old, ...tabs.flatMap(({ extensionId }) => extensionId ?? [])], texts) ?? { name: t('Game'), icon: 'gamepad-2' }) : null };
-    }, [kind, id, items, adminLink, server, seen, order, hidden, icons, menuAs, edit, words]);
+        return { base, area: kind, top, tabs, folds, away, all: [...top, ...tabs, ...folds.flatMap((fold) => fold.items), ...away], game: tabs.length ? named(plans.title, gameOf([...old, ...tabs.flatMap(({ extensionId }) => extensionId ?? [])], texts) ?? { name: t('Game'), icon: 'gamepad-2' }) : null };
+    }, [kind, id, items, adminLink, server, seen, order, hidden, icons, menuAs, edit, words, own]);
 
     return useMemo(() => {
         if (!made) return null;
