@@ -82,7 +82,7 @@ export default function Handles({ targets, edit, pull }: { targets: readonly str
         const down = (event: PointerEvent) => {
             const el = first();
             if (!edit || event.button !== 0 || event.altKey || event.shiftKey || !el || !(event.target instanceof Element)) return;
-            const side = event.target.closest<HTMLElement>('[data-side]')?.dataset.side ?? '';
+            const side = event.target.closest<HTMLElement>('.roost-chosen > [data-side]')?.dataset.side ?? '';
             if (!side && !all.some((one) => one.contains(event.target as Element))) return;
             pulling = { id: Date.now(), x: event.clientX, y: event.clientY, held: event.target, side, box: el.getBoundingClientRect(), lines: linesAround(el, all), far: side !== '' };
         };

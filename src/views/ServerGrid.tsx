@@ -19,6 +19,7 @@ import { useStates } from '../shell/stateOf';
 import { useWide } from '../shell/useMedia';
 import { ServerWorld, World } from '../world/World';
 import { Folder, IntoFolder, NewFolder, useSections } from './list/Folders';
+import { Bag, Cinema, Column, Covers, Lanes, Rooms, Slices, Wall } from './list/Kinds';
 import Lines, { Names } from './list/Lines';
 import Signs from './list/Signs';
 import Table from './list/Table';
@@ -166,7 +167,7 @@ export default function ServerGrid(props: ViewProps<'dashboard.serverList'>) {
                 </div>
             );
         const draw = (items: readonly ServerListItem[]) =>
-            sorts ? <Suspense fallback={<Spinner centered />}><Arrange items={items} tiles={look.servers === 'tiles'} pages={pages} /></Suspense> : look.servers === 'table' ? <Table items={items} /> : look.servers === 'list' ? <Lines items={items} /> : split ? <Names items={items} chosen={chosen?.uuid} choose={(uuid) => pick(uuid, 0)} /> : tiles(items);
+            sorts ? <Suspense fallback={<Spinner centered />}><Arrange items={items} tiles={look.servers === 'tiles'} pages={pages} /></Suspense> : look.servers === 'table' ? <Table items={items} /> : look.servers === 'list' ? <Lines items={items} /> : look.servers === 'covers' ? <Covers items={items} chosen={chosen?.uuid} choose={pick} /> : look.servers === 'bag' ? <Bag items={items} chosen={chosen?.uuid} choose={pick} /> : look.servers === 'rooms' ? <Rooms items={items} /> : look.servers === 'slices' ? <Slices items={items} chosen={chosen?.uuid} choose={pick} /> : look.servers === 'cinema' ? <Cinema items={items} chosen={chosen?.uuid} choose={pick} /> : look.servers === 'wall' ? <Wall items={items} /> : look.servers === 'lanes' ? <Lanes items={items} /> : look.servers === 'column' ? <Column items={items} /> : split ? <Names items={items} chosen={chosen?.uuid} choose={(uuid) => pick(uuid, 0)} /> : tiles(items);
         const list = sections ? (
             <div className={split ? 'space-y-3' : 'space-y-7'}>
                 {sections.map((section) => (
@@ -243,7 +244,10 @@ export default function ServerGrid(props: ViewProps<'dashboard.serverList'>) {
                     {model.canViewOthers && <Switch checked={others} onChange={() => model.actions.setScope(others ? 'mine' : 'others')} label={t('Other people\'s')} controlPosition='end' />}
                 </div>
             </div>
-            <Slot name='dashboard.before' />
+            {/* A design that pulls its picture up under the heading leaves it down when something stands in between. */}
+            <div className='roost-before contents'>
+                <Slot name='dashboard.before' />
+            </div>
             {model.loading && <Spinner size='large' centered />}
             {(model.servers.length > 0 || !model.loading) && <Board name='home' page={page} />}
             <Pages {...props} />

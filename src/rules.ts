@@ -3,6 +3,7 @@ import { drawing, iconName } from './drawn';
 import { placed } from './placed';
 import { fonts, stack } from './type';
 import { w } from './key';
+import { inShop } from './side';
 
 /** One thing that can be changed about a part of the panel. php/details.json is the list for this file and for php/Content.php. */
 export interface Detail {
@@ -215,10 +216,13 @@ export function showRules(rules: readonly Rule[]): void {
     }
 }
 
+const alike = ['products', 'blog', 'help', 'try'];
 /** The name of a page for rules: "/server/8dab20f5/files" is "server/files", numbers do not count. */
 export function pageOf(pathname: string): string {
     const parts = pathname.toLowerCase().split('/').filter(Boolean);
     if (parts[0] === 'server') parts.splice(1, 1);
+    // In the shop every product looks like every other one, and so does every article. The same in shop/Roost/Own.php.
+    if (inShop && alike.includes(parts[0])) parts.forEach((part, at) => at > 0 && part !== 'checkout' && (parts[at] = 'one'));
     const name = parts
         .slice(0, 6)
         .map((part) => (/^\d+$/.test(part) ? 'one' : part.replace(/[^a-z0-9_-]/g, '-').slice(0, 40)))

@@ -1,0 +1,88 @@
+/* The admin area of the shop (Filament) in the colours, letters and corners of the design. Its structure stays as Paymenter made it.
+   ./tokens.css is written by build.mjs from ../../src, so a colour or a letter has one place only. */
+@import '../../src/fonts.css';
+@import '../../src/type.css';
+@import './tokens.css';
+
+/* The owner's colours under the names Filament asks for: its greys, and its main colour. */
+html.fi:not(.dark) {
+    --color-white: var(--card);
+    --gray-950: var(--foreground); --gray-900: var(--foreground); --gray-800: var(--foreground); --gray-700: var(--foreground);
+    --gray-600: var(--muted-foreground); --gray-500: var(--muted-foreground); --gray-400: var(--muted-foreground);
+    --gray-300: var(--border); --gray-200: var(--border); --gray-100: var(--popover); --gray-50: color-mix(in oklab, var(--popover) 45%, var(--card));
+}
+html.fi.dark {
+    --color-white: var(--foreground);
+    --gray-950: var(--background); --gray-900: var(--card); --gray-800: var(--popover); --gray-700: var(--border); --gray-600: var(--border);
+    --gray-500: var(--muted-foreground); --gray-400: var(--muted-foreground);
+    --gray-300: var(--foreground); --gray-200: var(--foreground); --gray-100: var(--foreground); --gray-50: var(--foreground);
+}
+html.fi {
+    --primary-300: var(--accent); --primary-400: var(--accent); --primary-500: var(--accent); --primary-600: var(--accent); --primary-700: var(--accent);
+    --primary-50: color-mix(in oklab, var(--primary) 12%, var(--card)); --primary-100: color-mix(in oklab, var(--primary) 20%, var(--card)); --primary-200: color-mix(in oklab, var(--primary) 35%, var(--card));
+    --primary-800: var(--accent); --primary-900: color-mix(in oklab, var(--primary) 25%, var(--card)); --primary-950: color-mix(in oklab, var(--primary) 16%, var(--card));
+    --radius-sm: calc(var(--radius) * 0.5); --radius-md: calc(var(--radius) * 0.75); --radius-lg: var(--radius); --radius-xl: calc(var(--radius) * 1.4); --radius-2xl: calc(var(--radius) * 1.6);
+    --font-family: var(--font-sans); color-scheme: light;
+}
+html.fi.dark { color-scheme: dark; }
+/* The small words of a state take the design's own colours, so that they can be read on every ground. */
+html.fi { --success-ink: var(--success); --danger-ink: var(--destructive); --warning-ink: var(--warning); --info-ink: var(--accent); }
+
+.fi-body, .fi-simple-layout { background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-weight: var(--roost-weight, 400); letter-spacing: var(--roost-letters, normal); }
+.fi-sidebar, .fi-topbar, .fi-sidebar-header { background: var(--sidebar) !important; box-shadow: none !important; }
+.fi-topbar { border-bottom: 1px solid var(--border); }
+.fi-sidebar { border-inline-end: 1px solid var(--border); }
+.fi-header-heading, .fi-logo, .fi-simple-header-heading { font-family: var(--font-header); font-weight: var(--roost-headweight, 700); text-transform: var(--head-case, none); letter-spacing: normal; }
+.fi-ta-ctn, .fi-section:not(.fi-section-not-contained):not(.fi-aside), .fi-wi-stats-overview-stat, .fi-widget-wrapper, .fi-tabs:not(.fi-contained), .fi-simple-main, .fi-section-has-header, .fi-sc-tabs.fi-contained { background: var(--card) !important; border-color: var(--border); box-shadow: inset 0 0 0 1px var(--border) !important; }
+.fi-ta-header-cell, .fi-ta-table > thead, .fi-ta-table > thead > tr { background: var(--card); }
+.fi-ta-record:hover, .fi-ta-row:hover { background: color-mix(in oklab, var(--popover) 55%, var(--card)); }
+.fi-modal-window, .fi-dropdown-panel, .fi-global-search-results-ctn, .fi-no-notification { background: var(--card) !important; color: var(--foreground); }
+.fi-dropdown-panel, .fi-modal-window, .fi-no-notification, .fi-global-search-results-ctn { box-shadow: 0 0 0 1px var(--border), 0 0.75rem 2rem rgb(0 0 0 / 0.25) !important; }
+.fi-input-wrp { background: color-mix(in oklab, var(--input) 28%, var(--card)) !important; box-shadow: inset 0 0 0 1px var(--border) !important; }
+.fi-input-wrp:focus-within { box-shadow: inset 0 0 0 2px var(--accent) !important; }
+.fi-input, .fi-select-input, .fi-input-wrp :is(input, select, textarea) { color: var(--foreground); }
+.fi-input-wrp :is(input, textarea)::placeholder { color: var(--muted-foreground); }
+
+.fi-sc-tabs.fi-contained { border-radius: var(--radius-xl); overflow: clip; }
+
+/* The way: chosen as in the shop, a filled line. */
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn { background: var(--primary) !important; }
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn :is(.fi-sidebar-item-label, .fi-icon, .fi-sidebar-item-icon) { color: var(--primary-foreground) !important; }
+.fi-sidebar-item:not(.fi-active) > .fi-sidebar-item-btn:hover { background: var(--popover) !important; }
+
+/* Buttons that are filled, by what they mean. */
+.fi-btn:not(.fi-outlined):is(.fi-color-primary, .fi-color-info) { background: var(--primary) !important; color: var(--primary-foreground) !important; }
+.fi-btn:not(.fi-outlined).fi-color-danger { background: var(--destructive) !important; color: var(--destructive-foreground) !important; }
+.fi-btn:not(.fi-outlined).fi-color-success { background: var(--success) !important; color: var(--success-foreground) !important; }
+.fi-btn:not(.fi-outlined).fi-color-warning { background: var(--warning) !important; color: var(--warning-foreground) !important; }
+.fi-btn:not(.fi-outlined).fi-color:not([disabled]):hover { filter: brightness(1.08); }
+.fi-btn:not(.fi-outlined).fi-color > .fi-icon { color: inherit !important; }
+.fi-btn:not(.fi-outlined):not(.fi-color) { background: var(--popover) !important; color: var(--foreground) !important; box-shadow: inset 0 0 0 1px var(--border) !important; }
+.fi-btn, .fi-link, .fi-sidebar-item-btn, .fi-icon-btn { transition-duration: var(--roost-move); }
+
+/* The sign that a field must be filled. */
+.fi-fo-field-label-required-mark, .fi-fo-field-label sup { color: inherit !important; }
+
+/* Links, small states and signs. */
+.fi-link:is(.fi-color-primary, .fi-color-info), .fi-ta-text-item:is(.fi-color-primary, .fi-color-info), .fi-icon-btn.fi-color-primary { color: var(--accent) !important; }
+.fi-link.fi-color-danger, .fi-ta-text-item.fi-color-danger, .fi-icon-btn.fi-color-danger, .fi-fo-field-wrp-error-message { color: var(--danger-ink) !important; }
+.fi-link.fi-color-success, .fi-ta-text-item.fi-color-success, .fi-icon-btn.fi-color-success { color: var(--success-ink) !important; }
+.fi-link.fi-color-warning, .fi-ta-text-item.fi-color-warning, .fi-icon-btn.fi-color-warning { color: var(--warning-ink) !important; }
+.fi-link.fi-color > .fi-icon, .fi-ta-text-item.fi-color > .fi-icon { color: inherit !important; }
+.fi-badge { background: var(--popover) !important; color: var(--foreground) !important; box-shadow: none !important; border-radius: var(--radius-md); }
+.fi-badge.fi-color-danger { background: var(--destructive) !important; color: var(--destructive-foreground) !important; }
+.fi-badge.fi-color-warning { background: var(--warning) !important; color: var(--warning-foreground) !important; }
+.fi-badge.fi-color-success { background: var(--success) !important; color: var(--success-foreground) !important; }
+.fi-badge.fi-color-primary, .fi-badge.fi-color-info { background: var(--primary) !important; color: var(--primary-foreground) !important; }
+.fi-badge > :is(.fi-icon, .fi-badge-label) { color: inherit !important; }
+.fi-toggle.fi-toggle-on, .fi-toggle.fi-color { background: var(--primary) !important; }
+.fi-toggle.fi-toggle-off { background: var(--border) !important; }
+.fi-checkbox-input:checked, .fi-radio-input:checked { background-color: var(--primary) !important; }
+.fi-tabs-item.fi-active { background: var(--popover) !important; } .fi-tabs-item.fi-active .fi-tabs-item-label { color: var(--accent) !important; }
+.fi-empty-state-icon-bg, .fi-ta-empty-state-icon-bg, .fi-modal-icon-bg { background: none !important; }
+.fi-footer, .fi-breadcrumbs-item-label { color: var(--muted-foreground); }
+/* Paymenter's own lines with a fixed green or red. */
+.fi :is(.text-emerald-600, .text-green-600, .text-green-500) { color: var(--success) !important; } .fi :is(.text-red-600, .text-red-500) { color: var(--destructive) !important; }
+/* Our own pages in here ask for these by their own names. */
+.fi .bxa { --box: var(--card); --line: var(--border); --ink: var(--foreground); --soft: var(--muted-foreground); --go: var(--accent); --good: var(--success); --bad: var(--destructive); --wait: var(--warning); }
+@media (prefers-reduced-motion: reduce) { .fi *, .fi *::before { transition-duration: 0ms !important; } }

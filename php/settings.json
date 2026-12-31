@@ -1125,7 +1125,15 @@
       "rows": "Wide rows",
       "split": "One large, a list beside it",
       "table": "Table",
-      "list": "List without pictures"
+      "list": "List without pictures",
+      "covers": "Covers beside each other, the chosen one below",
+      "bag": "Slots like in a bag, the chosen one beside them",
+      "rooms": "Rooms, who is there comes first",
+      "column": "One calm column",
+      "slices": "Tall slices over the whole height",
+      "cinema": "One picture over the whole window, the others below",
+      "wall": "A wall of pictures without gaps",
+      "lanes": "Lanes like on a race track"
     },
     "default": "tiles"
   },
@@ -1197,7 +1205,14 @@
     "options": {
       "plate": "Name on the picture",
       "bar": "Bar under the picture",
-      "slim": "Low, without a picture"
+      "slim": "Low, without a picture",
+      "line": "A large name without a box",
+      "half": "Half the window, it stands still",
+      "beside": "Picture and name beside each other",
+      "sheet": "Slots, picture and name",
+      "band": "A narrow picture, start and stop at the bottom",
+      "middle": "In the middle",
+      "wide": "A picture from edge to edge"
     },
     "default": "plate"
   },
@@ -1329,7 +1344,8 @@
       "tiles": "Tiles, two beside each other",
       "stack": "Tiles, one below the other",
       "wide": "List",
-      "top": "On top"
+      "top": "On top",
+      "dock": "On top, with the pages in a bar at the bottom"
     },
     "default": "rail"
   },
@@ -1550,6 +1566,9 @@
       "exo": "Exo 2",
       "space": "Space Grotesk",
       "archivo": "Archivo",
+      "bricolage": "Bricolage Grotesque",
+      "figtree": "Figtree",
+      "barlow": "Barlow",
       "own1": "Your font 1",
       "own2": "Your font 2",
       "own3": "Your font 3",
@@ -1583,6 +1602,9 @@
       "pixelify": "Pixelify Sans",
       "press": "Press Start 2P",
       "jetbrains": "JetBrains Mono",
+      "bricolage": "Bricolage Grotesque",
+      "figtree": "Figtree",
+      "barlow": "Barlow",
       "own1": "Your font 1",
       "own2": "Your font 2",
       "own3": "Your font 3",
@@ -1614,6 +1636,9 @@
       "press": "Press Start 2P",
       "jetbrains": "JetBrains Mono",
       "spacemono": "Space Mono",
+      "bricolage": "Bricolage Grotesque",
+      "figtree": "Figtree",
+      "barlow": "Barlow",
       "own1": "Your font 1",
       "own2": "Your font 2",
       "own3": "Your font 3",
@@ -2108,5 +2133,66 @@
     "tab": "Tools",
     "default": false,
     "help": "Everybody can blur addresses for themselves too, on all pages."
+  },
+  "style": {
+    "type": "select",
+    "label": "Design",
+    "tab": "Layout",
+    "default": "roost",
+    "attribute": "data-roost-style",
+    "options": {
+      "roost": "Roost",
+      "premiere": "Premiere",
+      "parade": "Parade",
+      "mosaic": "Mosaic",
+      "departures": "Departures",
+      "address": "Address",
+      "vista": "Vista",
+      "shelf": "Shelf",
+      "satchel": "Satchel",
+      "lobby": "Lobby",
+      "inkline": "Inkline",
+      "quickslot": "Quickslot",
+      "homestead": "Homestead",
+      "cobble": "Cobble",
+      "scrapland": "Scrapland",
+      "arena": "Arena",
+      "coinop": "Coin-op",
+      "saga": "Saga",
+      "party": "Party",
+      "overtake": "Overtake",
+      "orbit": "Orbit"
+    }
+  },
+  "firstLook": {
+    "type": "select",
+    "label": "First look",
+    "tab": "Layout",
+    "default": "dark",
+    "options": {
+      "dark": "Dark",
+      "light": "Light"
+    },
+    "help": "What somebody sees who has not chosen between light and dark yet."
+  },
+  "gameArt": {
+    "type": "toggle",
+    "label": "Real pictures of the games",
+    "tab": "Worlds",
+    "default": false,
+    "help": "Your server gets them from Steam when they are first needed and keeps them. They belong to the makers of the games."
+  },
+  "shopTitle": {
+    "type": "text",
+    "label": "Headline of the shop",
+    "tab": "Shop",
+    "maxLength": 80,
+    "help": ":name becomes the name of what is chosen."
+  },
+  "shopText": {
+    "type": "text",
+    "label": "Text under it",
+    "tab": "Shop",
+    "maxLength": 200
   }
 }

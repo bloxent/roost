@@ -1,0 +1,21 @@
+/* Inkline: a page of a comic. Panels of every width with thick ink, one colour for all of them, read in order. */
+[data-roost-style='inkline'] {
+    --box: 0.5rem;
+    --ink: 2.5px solid var(--foreground);
+    & .roost-worlds { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    & .roost-worlds > * { grid-column: span 4; }
+    @media (width >= 64rem) {
+        & .roost-worlds > :nth-child(5n + 1) { grid-column: span 7; }
+        & .roost-worlds > :nth-child(5n + 2) { grid-column: span 5; }
+        & .roost-worlds .roost-scene { aspect-ratio: auto; min-height: 13rem; }
+    }
+    @media (width < 64rem) { & .roost-worlds > * { grid-column: 1 / -1; } }
+}
+:root:root[data-roost-style='inkline'][data-roost-style][data-roost-style] {
+    --box-line: var(--foreground);
+    & :is(.roost-tile, .roost-price-card, .roost-line, .roost-none, .roost-panel, .roost-beside > .roost-picture, .roost-room, .roost-entry, .roost-cell > :not(:empty, :has(.roost-worlds, .roost-tile, .roost-room, .roost-entry)), [data-ui='card'][data-part='root'], [data-ui='chart-card'][data-part='root'], [data-ui='table'][data-part='root'], .roost-key, [data-ui='button'][data-part='root']) { border: var(--ink); }
+    & :is(.roost-cell > *, [data-ui='card']) [data-ui='card'][data-part='root'] { border: 0; }
+    & .roost-tile .roost-scene { border-bottom: var(--ink); }
+    & h1 { text-wrap: balance; letter-spacing: -0.02em; }
+}
+.ink-first { flex-direction: row; flex-wrap: wrap; align-items: end; padding: clamp(1.5rem, 4vw, 3rem); & h1 { flex: 2 1 24rem; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; font-weight: 900; } & p { flex: 1 1 16rem; font-size: 1.125rem; font-weight: 500; } }

@@ -1,0 +1,6 @@
+/* Homestead: one calm column, as on a note on the kitchen door. */
+[data-roost-style='homestead'] {
+    --box: 1.25rem;
+    & .page-width:has(.roost-column) { max-width: 50rem; margin-inline: auto; }
+    & .roost-board[data-board='server'], & header[data-head='middle'] { max-width: 64rem; margin-inline: auto; }
+}

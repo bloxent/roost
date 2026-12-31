@@ -4,3 +4,13 @@ node_modules
 *.byp
 *.pteroext
 dist/
+# Made by shop/build/build.mjs
+shop/Roost/data/
+shop/Roost/GamePictures.php
+shop/build/signs.css
+shop/build/tokens.css
+shop/Roost/loupe/
+shop/Roost/Content.php
+shop/Roost/Versions.php
+shop/Roost/details.json
+shop/Roost/scenes.json

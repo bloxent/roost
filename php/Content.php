@@ -10,6 +10,9 @@ final class Content
 {
     public const array EMPTY = ['alerts' => [], 'links' => [], 'icons' => [], 'worlds' => [], 'boards' => ['home' => [], 'server' => []], 'order' => [], 'hidden' => [], 'rules' => [], 'words' => [], 'folders' => []];
 
+    /** The shop has a copy of this file (shop/build/build.mjs) in which this is true: there every page is one of its own. */
+    private const bool SHOP = false;
+
     /** What the owner fills can stand on every page. What else src/board/blocks.ts knows belongs to one. */
     private const array OWN = ['picture', 'text', 'link', 'clock', 'divider', 'space'];
 
@@ -52,6 +55,7 @@ final class Content
         $pages = array_filter(array_keys(is_array($data['boards'] ?? null) ? $data['boards'] : []), self::page(...));
         foreach ($pages as $page) {
             $kinds = self::BLOCKS[match (true) {
+                self::SHOP => 'else',
                 $page === 'home', $page === 'server' => $page,
                 str_starts_with($page, 'server/') => 'inside',
                 default => 'else',

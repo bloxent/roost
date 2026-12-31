@@ -3,9 +3,12 @@
 namespace Roost;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Http\Events\RequestHandled;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Events\RouteMatched;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\View\View as Page;
 use Pterodactyl\Extensions\ExtensionProvider;
@@ -46,6 +49,9 @@ class RoostProvider extends ExtensionProvider
         $this->loadExtensionTranslations();
         // Only for our own addresses: routes nobody asks for make every page of the panel slower.
         if (OwnRoutes::needed($this->id())) {
+            RateLimiter::for('roost-pictures', fn (Request $request): Limit => Limit::perMinute(600)->by('roost-pictures|'.$request->ip()));
+            RateLimiter::for('roost-shop', fn (Request $request): Limit => Limit::perMinute(30)->by('roost-shop|'.$request->ip()));
+            $this->registerWebRoutes($this->extensionPath('routes', 'guest.php'));
             $this->registerApiRoutes();
         }
 

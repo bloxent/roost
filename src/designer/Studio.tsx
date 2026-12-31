@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { Bell, FileDown, Gamepad2, Globe, Hand, Image, LayoutDashboard, LayoutTemplate, LogIn, Monitor, MonitorSmartphone, Moon, MousePointerClick, Move, Palette, PanelLeft, Plus, Redo2, RotateCw, ScanSearch, Smartphone, SquareSplitHorizontal, Sun, Tablet, Type as Letters, Undo2, Wrench, X } from 'lucide-react';
+import { Bell, FileDown, Gamepad2, Globe, Hand, Image, LayoutDashboard, LayoutTemplate, LogIn, Monitor, MonitorSmartphone, Moon, MousePointerClick, Move, Palette, PanelLeft, Plus, Redo2, RotateCw, ScanSearch, ShoppingBag, Smartphone, SquareSplitHorizontal, Sun, Tablet, Type as Letters, Undo2, Wrench, X } from 'lucide-react';
 import { Button, cn, http, resolvePanelDestination, toast, usePanelNavigate } from '@pterodactyl/sdk';
 import type { ViewProps } from '@pterodactyl/sdk/theme';
 import { useContent } from '../content';
@@ -10,6 +10,7 @@ import { placed } from '../placed';
 import { pageOf, type Rule } from '../rules';
 import { byteprint } from '../menu/entries';
 import { board, picked } from '../shell/state';
+import { inShop, shopPages } from '../side';
 import { useWide } from '../shell/useMedia';
 import Arrange from './Arrange';
 import Colors from './Colors';
@@ -18,6 +19,7 @@ import Designs from './DesignPicker';
 import { AlertsEditor, EntriesEditor, LinksEditor, unfinished } from './Lists';
 import PartEditor from './PartEditor';
 import Servers from './Servers';
+import Shop from './Shop';
 import Type from './Fonts';
 import Versions, { keepVersion } from './Versions';
 import { aimAt, aimMore, removed, rulesOf, setOn, stays, without, type Aim } from './aim';
@@ -40,9 +42,12 @@ const sections = [
     { id: 'Layout', label: t('Layout'), icon: LayoutDashboard },
     { id: 'Background', label: t('Backdrop'), icon: Image },
     { id: 'Sign-in', label: t('Sign-in'), icon: LogIn },
+    { id: 'Shop', label: t('Shop'), icon: ShoppingBag },
     { id: 'alerts', label: t('Alerts'), icon: Bell },
     { id: 'Tools', label: t('Tools'), icon: Wrench },
 ] as const;
+/** What the shop has no use for: its servers are the panel's, its notices Paymenter's own. */
+const notInShop: readonly string[] = ['Servers', 'Shop', 'alerts'];
 type Section = (typeof sections)[number]['id'];
 
 const onPage = marks('data-roost-studio', 'body');
@@ -121,6 +126,8 @@ export default function Studio({ model }: ViewProps<'layout.app'>) {
     const [walk, setWalk] = useState<{ to: readonly string[]; all: number; back: string; show: Screen | 'both' } | null>(null);
     /** The change that goes to the next part somebody presses. */
     const [placing, setPlacing] = useState<Lost | null>(null);
+    /** The page somebody chose, until a frame says it is there. */
+    const wanted = useRef<{ to: string; from: string } | null>(null);
     const pull = useRef<{ id: number; rules: readonly Rule[] } | null>(null);
 
     useEffect(() => {
@@ -128,7 +135,7 @@ export default function Studio({ model }: ViewProps<'layout.app'>) {
         restoreLists();
         const { style } = document.body;
         style.overflow = 'hidden';
-        http.get('/api/client').then(
+        if (!inShop) http.get('/api/client').then(
             ({ data }) => setServers((data.data as { attributes: { identifier: string; name: string } }[]).map(({ attributes }) => ({ id: attributes.identifier, name: attributes.name }))),
             () => undefined
         );
@@ -163,7 +170,7 @@ export default function Studio({ model }: ViewProps<'layout.app'>) {
         else toast.success(t('Saved. Everybody sees it from their next page on.'));
     };
     const admin = model.area.kind === 'admin' ? model.area.nav.items : [];
-    const close = () => void navigate(admin.find(byteprint)?.destination ?? { to: '/panel' });
+    const close = () => (inShop ? location.assign(shopPages().back ?? '/') : void navigate(admin.find(byteprint)?.destination ?? { to: '/panel' }));
     const remove = () => {
         if (!aim || stays(aim)) return;
         work.edit(removed(work.lists, aim), `remove:${Date.now()}`);
@@ -187,6 +194,7 @@ export default function Studio({ model }: ViewProps<'layout.app'>) {
     const go = (to: string) => {
         setAim(null);
         setSignin(to === '/auth/login');
+        wanted.current = { to, from: latest.current.path };
         if (to !== '/auth/login') each((frame) => tell(frame, { kind: 'go', to }));
     };
 
@@ -215,6 +223,13 @@ export default function Studio({ model }: ViewProps<'layout.app'>) {
                 case 'ready':
                     return tell(from as Window, state);
                 case 'page':
+                    // Another page was chosen while this one was still loading: the word for it was lost on the way.
+                    if (wanted.current && message.path === wanted.current.from && message.path !== wanted.current.to && wanted.current.to !== '/auth/login') {
+                        const { to } = wanted.current;
+                        wanted.current = null;
+                        return tell(from as Window, { kind: 'go', to });
+                    }
+                    wanted.current = null;
                     if (message.path !== latest.current.path) setAim(null);
                     // The other screen follows.
                     if (message.path !== latest.current.path && message.path !== '/auth/login') each((frame) => frame !== from && tell(frame, { kind: 'go', to: message.path }));
@@ -292,7 +307,7 @@ export default function Studio({ model }: ViewProps<'layout.app'>) {
     const names = section === 'Type' || section === 'Servers' ? [] : Object.keys(settings).filter((name) => settings[name].tab === section);
     const current = /^\/server\/([^/]+)/.exec(path)?.[1];
     const server = servers.find((one) => one.id === current) ?? servers[0];
-    const pages: [string, [string, string][]][] = [
+    const pages: [string, [string, string][]][] = inShop ? (shopPages().pages ?? []) : [
         [t('Panel'), [['/', t('Servers')], ['/account', t('Account')], ['/auth/login', t('Sign-in page')]]],
         ...(server ? [[server.name, Object.entries(serverPages).map(([to, label]) => [`/server/${server.id}${to && `/${to}`}`, label])] as [string, [string, string][]]] : []),
         [t('Administration'), admin.map((item) => [resolvePanelDestination(item.destination).pathname, item.label] as [string, string]).filter(([to]) => to !== '/panel/roost')],
@@ -448,7 +463,7 @@ export default function Studio({ model }: ViewProps<'layout.app'>) {
             </header>
             <div className='flex min-h-0 flex-1 max-lg:flex-col'>
                 <nav aria-label={t('Parts of the design')} className='roost-studio-nav flex shrink-0 gap-1 border-border bg-sidebar p-1.5 max-lg:overflow-x-auto max-lg:border-y lg:w-20 lg:flex-col lg:overflow-y-auto lg:border-e'>
-                    {sections.map(({ id, label, icon: Icon }) => (
+                    {sections.filter(({ id }) => !inShop || !notInShop.includes(id)).map(({ id, label, icon: Icon }) => (
                         <button key={id} type='button' aria-pressed={section === id} onClick={() => choose(id)} className={cn('roost-press flex min-w-16 shrink-0 cursor-pointer flex-col items-center gap-1 rounded-lg py-2 text-[0.6875rem] transition-[color,background-color,scale]', section === id ? 'bg-popover font-medium text-foreground [&_svg]:text-accent' : 'text-muted-foreground hover:text-foreground')}>
                             <Icon className='size-5' aria-hidden />
                             {label}
@@ -478,6 +493,7 @@ export default function Studio({ model }: ViewProps<'layout.app'>) {
                             </>
                         )}
                         {section === 'Sign-in' && <p className='text-xs text-muted-foreground'>{t('Pull the form or the words to another place on the page.')}</p>}
+                        {section === 'Shop' && <Shop />}
                         {names.map((name) => (
                             <Control key={name} name={name} values={look} change={work.change} />
                         ))}

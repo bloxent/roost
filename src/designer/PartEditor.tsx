@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { ChevronRight, ClipboardCopy, ClipboardPaste, Eye, EyeOff, RotateCcw, Trash2, Undo2, X } from 'lucide-react';
 import { Button, Input, Switch, cn } from '@pterodactyl/sdk';
 import type { Look } from '../look';
-import { LIMIT, details, inks, same, schemes, states, wheres, type Detail, type Rule, type Set } from '../rules';
+import { LIMIT, details, inks, pageOf, same, schemes, states, wheres, type Detail, type Rule, type Set } from '../rules';
+import { shopPages } from '../side';
 import { WORDS } from '../said';
 import { awayOf, aimAt, rulesOf, setOn, without, type Aim } from './aim';
 import type { Menus } from './bridge';
@@ -88,7 +89,7 @@ const first = { part: ['color', 'background', 'fontSize', 'corners'], icon: ['ic
 let clipboard: Set | null = null;
 
 /** The page a change is for, in words. */
-const pageName = (page: string) => (page === 'home' ? t('Server list') : page === 'server' ? t('Console') : page === 'auth/login' ? t('Sign-in page') : page === 'panel' ? t('Admin overview') : page.replace(/^(?:(server|panel)\/)?(.*)$/, (_, area?: string, name?: string) => `${area === 'panel' ? `${t('Admin')}, ` : ''}${t((name ?? '').replace(/-+/g, ' ').replace(/^\w/, (one) => one.toUpperCase()))}`));
+const pageName = (page: string) => shopPages().pages?.flatMap(([, list]) => list).find(([to]) => pageOf(to) === page)?.[1] ?? (page === 'home' ? t('Server list') : page === 'server' ? t('Console') : page === 'auth/login' ? t('Sign-in page') : page === 'panel' ? t('Admin overview') : page.replace(/^(?:(server|panel)\/)?(.*)$/, (_, area?: string, name?: string) => `${area === 'panel' ? `${t('Admin')}, ` : ''}${t((name ?? '').replace(/-+/g, ' ').replace(/^\w/, (one) => one.toUpperCase()))}`));
 
 interface Props extends Pick<Work, 'lists' | 'edit'> {
     aim: Aim | null;

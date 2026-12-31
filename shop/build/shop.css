@@ -1,0 +1,161 @@
+/* The look of the shop is the look of the panel: this file only adds what Paymenter names differently. */
+@import '../../src/theme.css';
+@import './signs.css';
+@source '../Roost/resources';
+@source '../Roost/data/pieces.json';
+@source '../Roost/*.php';
+@source './theirs.txt';
+
+@theme inline {
+    --color-neutral: var(--border);
+    --color-base: var(--foreground);
+    --color-inverted: var(--background);
+    --color-error: var(--destructive);
+    --color-inactive: var(--muted-foreground);
+    --color-info: var(--primary);
+    --color-background-secondary: var(--card);
+}
+@utility text-muted { color: var(--muted-foreground); }
+@utility text-secondary { color: var(--accent); }
+@utility container { width: 100%; max-width: var(--layout-content-width); margin-inline: auto; padding-inline: var(--layout-gutter); }
+@utility card { background: var(--card); color: var(--foreground); border-radius: calc(var(--radius) * 1.4); }
+
+@layer base {
+    [x-cloak] { display: none !important; }
+}
+@layer components {
+    .roost .prose { color: inherit; line-height: 1.6; }
+    .roost .prose :is(p, ul, ol) { margin-block: 0.6em; }
+    .roost .prose ul { list-style: disc; padding-inline-start: 1.3em; }
+    .roost .prose ol { list-style: decimal; padding-inline-start: 1.3em; }
+    .roost .prose a { color: var(--accent); }
+    .roost .bg-primary.text-white { color: var(--primary-foreground); }
+}
+@layer components {
+    .roost-art { display: block; object-fit: cover; }
+    .roost-art.absolute { width: 100%; height: 100%; }
+    roost-world .roost-world { width: 100%; height: 100%; }
+    /* One line of the panel's drop-down menu. */
+    .roost-choice { display: flex; align-items: center; gap: 0.75rem; min-height: 2.5rem; padding: 0.5rem 0.625rem; border-radius: var(--radius); color: var(--foreground); font-size: 0.875rem; font-weight: 500; text-align: start; text-decoration: none; cursor: pointer; transition: background-color var(--roost-move) ease-out; }
+    .roost-choice:hover { background: var(--card); }
+    .roost-choice[aria-current='page'] { color: var(--accent); }
+    .roost-tick { appearance: none; flex: none; width: 1.125rem; height: 1.125rem; margin-top: 0.125rem; border: 2px solid var(--border); border-radius: calc(var(--radius) * 0.4); background: var(--input); cursor: pointer; }
+    .roost-tick:checked { border-color: var(--primary); background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2314141c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E") center / 100%; }
+    .roost-wait { width: 1.1rem; height: 1.1rem; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .roost-note { max-width: 28rem; padding: 0.75rem 1.125rem; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.3); background: var(--popover); color: var(--foreground); font-size: 0.875rem; font-weight: 500; box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.28); cursor: pointer; }
+    .roost-note[data-kind='error'] { background: var(--destructive); color: var(--destructive-foreground); border-color: transparent; }
+    /* The picture reaches the edges of its card. */
+    .roost-price-art { margin: -1.25rem -1.25rem 1.125rem; aspect-ratio: 16 / 9; overflow: hidden; border-radius: calc(var(--box, var(--radius)) - 1px) calc(var(--box, var(--radius)) - 1px) 0 0; }
+    [data-roost-style='roost'] .roost-head > .roost-plate { width: fit-content; }
+    [data-roost-style='roost'] .roost-price-card a[data-ui='button'] { display: block; width: 100%; aspect-ratio: auto; text-align: center; }
+    .page-width > .bx + :is(h1, header, .roost-hello) { margin-top: 1.25rem; }
+    @media (min-width: 64rem) { #roost-menu.roost-rail .roost-item.roost-item { --key: clamp(2.125rem, (100dvh - 19.5rem) / var(--n, 1) - var(--roost-menu-gap, 0.4rem) - var(--edge), var(--roost-menu-key, 3rem)); } }
+    /* Nothing is shown large on a phone, so nothing is marked. */
+    @media (max-width: 63.99rem) { .roost-stage ~ .roost-worlds .roost-tile.roost-tile[data-on='true']:not(:has(> a:focus-visible)) { outline-color: transparent; } }
+    .roost-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: 0.75rem; }
+    .roost-facts.gap-6 { gap: 1.5rem; }
+    .roost-bar { height: 0.375rem; overflow: hidden; border-radius: 0.1875rem; background: color-mix(in oklab, var(--foreground) 15%, transparent); }
+    .roost-bar > div { height: 100%; background: var(--primary); }
+    .roost-plans { display: grid; gap: calc(var(--roost-gap, 1.4rem) * 0.8); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+    .light .roost-if-dark, .dark .roost-if-light { display: none; }
+    .roost-price { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+    .roost-swatch { display: flex; gap: 0.5rem; aspect-ratio: 16 / 8; padding: 0.625rem; }
+    .roost-swatch > span:first-child { width: 14%; border-radius: 0.375rem; }
+    .roost-swatch > span:last-child { display: grid; flex: 1; grid-template: 1fr 1fr / 2fr 1fr; gap: 0.5rem; }
+    .roost-swatch i { border-radius: 0.375rem; }
+    .roost-swatch i:first-child { grid-row: 1 / 3; }
+    /* An extension that brings boxes of its own stands on the page, not in one more box. */
+    section:has(> div > :is(.bx, [wire\:id] > .bx) > .bx-box) { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; --box-fill: var(--card) !important; }
+    /* A notice of an extension comes after the picture of the page, never under it. */
+    .page-width:has(> .bx ~ .roost-head) { display: flex; flex-direction: column; & > .roost-head { order: -1; } & > .bx:has(~ .roost-head) { margin-block: 0 1.25rem !important; } }
+    .bx form.bx-row[style*='end'] button { min-height: 3rem; }
+    .roost-select.w-full { height: 3rem !important; border-width: 2px !important; }
+    .roost-rows { display: grid; gap: 0.625rem; }
+    .roost-line { display: flex; align-items: center; gap: 1rem; padding: 0.9375rem 1.125rem; border-radius: calc(var(--radius) * 1.3); background: var(--card); color: var(--foreground); text-decoration: none; transition: background-color var(--roost-move) ease-out; }
+    .roost-line:hover { background: color-mix(in srgb, var(--foreground) 7%, var(--card)); }
+    .roost-sign { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; padding: 0.25rem 0.625rem; font-size: 0.8125rem; font-weight: 600; }
+    .roost-sign::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: var(--muted-foreground); }
+    .roost-sign[data-tone='running']::before { background: var(--c-running); }
+    .roost-sign[data-tone='waiting']::before { background: var(--c-waiting); }
+    /* One of several ways: the whole piece is the button, and the chosen one has a border. */
+    .roost-choose { display: flex; align-items: center; gap: 0.875rem; min-width: 0; padding: 0.8125rem 1rem; border: 2px solid var(--border); border-radius: var(--radius); background: var(--input); color: var(--foreground); cursor: pointer; transition: border-color var(--roost-move) ease-out, background-color var(--roost-move) ease-out; }
+    .roost-choose:is(.flex-col) { gap: 0.375rem; background: var(--card); }
+    .roost-choose:hover { border-color: color-mix(in srgb, var(--foreground) 40%, var(--border)); }
+    .roost-choose:has(input:checked) { border-color: var(--accent); }
+    .roost-choose:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .roost-range { display: block; width: 100%; height: 1.5rem; margin-inline: 0; appearance: none; background: none; cursor: pointer; }
+    .roost-range::-webkit-slider-runnable-track { height: 0.375rem; border-radius: 0.25rem; background: var(--border); }
+    .roost-range::-moz-range-track { height: 0.375rem; border-radius: 0.25rem; background: var(--border); }
+    .roost-range::-webkit-slider-thumb { appearance: none; width: 1.375rem; height: 1.375rem; margin-top: -0.5rem; border: 0; border-radius: calc(var(--radius) * 0.6); background: var(--primary); }
+    .roost-range::-moz-range-thumb { width: 1.375rem; height: 1.375rem; border: 0; border-radius: calc(var(--radius) * 0.6); background: var(--primary); }
+    .roost-range:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 0.375rem; }
+    .roost-switch { appearance: none; position: relative; display: inline-block; width: 2.5rem; height: 1.5rem; vertical-align: middle; border-radius: calc(var(--radius) * 0.6); background: var(--border); cursor: pointer; transition: background-color var(--roost-move) ease-out; }
+    .roost-switch::before { content: ''; position: absolute; inset-block: 0.1875rem; inset-inline-start: 0.1875rem; width: 1.125rem; border-radius: calc(var(--radius) * 0.45); background: var(--foreground); transition: inset-inline-start var(--roost-move) ease-out; }
+    .roost-switch:checked { background: var(--primary); }
+    .roost-switch:checked::before { inset-inline-start: 1.1875rem; background: var(--primary-foreground); }
+    .roost-switch:disabled { opacity: 0.45; cursor: not-allowed; }
+    .roost-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .roost-mine > .page-width .roost-item { min-height: 2.75rem; padding-inline: 1rem; border: 2px solid var(--border); background: var(--card); color: var(--foreground); }
+    @media (min-width: 64rem) {
+        .roost-mine { display: grid; grid-template-columns: 13rem minmax(0, 1fr); max-width: var(--layout-content-width); margin-inline: auto; }
+        .roost-mine-list { position: sticky; top: 7rem; align-self: start; max-height: calc(100dvh - 8rem); margin-block-start: 1.5rem; margin-inline-start: var(--layout-gutter); overflow-y: auto; }
+        .roost-around .roost-mine-list { margin-inline-start: 0; }
+    }
+    .roost-fits > * { flex: none; }
+    .roost-surplus { order: 9999; }
+    .roost-ware { display: flex; flex-wrap: wrap; align-items: center; gap: 0.875rem 1.125rem; padding: 0.875rem 1.125rem 0.875rem 0.875rem; border-radius: calc(var(--radius) * 1.3); background: var(--card); color: var(--foreground); }
+    .roost-ware:dir(rtl) { padding: 0.875rem 0.875rem 0.875rem 1.125rem; }
+    .roost-ware-art { position: relative; flex: none; width: 5.5rem; height: 4rem; overflow: hidden; border-radius: var(--radius); }
+    .roost-said { width: 100%; max-width: 46rem; padding: 1rem 1.125rem 1.125rem; border-radius: calc(var(--radius) * 1.3); background: var(--card); color: var(--foreground); }
+    .roost-said[data-mine='yes'] { margin-inline-start: auto; background: color-mix(in srgb, var(--foreground) 7%, var(--card)); }
+    .roost-drop { display: block; padding: 0.875rem 1rem; border: 2px dashed var(--border); border-radius: var(--radius); background: var(--input); color: var(--foreground); font-size: 0.875rem; text-align: center; cursor: pointer; }
+    .roost-drop:is(:hover, [data-over='true']) { border-color: var(--accent); }
+    .roost-goes { display: block; height: 0.375rem; margin-top: 0.5rem; overflow: hidden; border-radius: 0.25rem; background: var(--border); }
+    .roost-goes > span { display: block; height: 100%; background: var(--primary); }
+    .roost-empty { padding: 1.5rem 1.125rem; border-radius: calc(var(--radius) * 1.3); background: var(--card); color: var(--muted-foreground); }
+    .roost-more { color: var(--accent); font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+    .roost-more:hover { text-decoration: underline; }
+}
+/* Pages of Paymenter and of extensions that have no view of ours: the same boxes, distances and headlines. */
+@layer utilities {
+    .roost main .container > h1:first-child { margin-bottom: 1.25rem; }
+    .roost main .container > .px-2 { padding-inline: 0; }
+
+    .roost main .container :is(.bg-background-secondary, .bg-primary-800):is(.rounded-lg, .rounded-md) { border-color: transparent; border-radius: calc(var(--radius) * 1.4); background-color: var(--card); }
+    .roost main .container .bg-background-secondary.p-3 { padding: 1.125rem; }
+    .roost main .container :is(.bg-gray-100, .bg-gray-800) { background-color: var(--secondary); color: var(--foreground); }
+    .roost main .container .text-gray-500 { color: var(--muted-foreground); }
+    .roost main .container :is(.text-primary-100, .text-primary-400) { color: var(--muted-foreground); }
+}
+
+/* In no layer: styles set these too. */
+.roost main .container { width: auto; max-width: var(--layout-content-width); margin: 0 max(var(--layout-gutter), (100% - var(--layout-content-width)) / 2); padding: 1.5rem 0; }
+[data-side='shop'] .roost-worlds.roost-worlds.roost-worlds { --roost-tile: 17rem; }
+.roost main .container thead { border: 0; background: var(--secondary); }
+.roost main .container th:first-child { border-start-start-radius: var(--radius); border-end-start-radius: var(--radius); }
+.roost main .container th:last-child { border-start-end-radius: var(--radius); border-end-end-radius: var(--radius); }
+.roost main .container th { letter-spacing: 0; text-transform: none; font-size: 0.875rem; text-align: start; }
+
+/* The field for a message to the support. */
+.EasyMDEContainer { margin-top: 0.375rem; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--input); }
+.EasyMDEContainer .editor-toolbar { display: flex; flex-wrap: wrap; gap: 0.125rem; padding: 0.375rem; border: 0; opacity: 1; }
+.EasyMDEContainer .editor-toolbar button { width: 2.25rem; height: 2.25rem; border: 0; border-radius: calc(var(--radius) * 0.7); color: var(--muted-foreground); }
+.EasyMDEContainer .editor-toolbar button:is(:hover, .active) { background: var(--secondary); color: var(--foreground); }
+.EasyMDEContainer .editor-toolbar button::before { content: ''; display: block; width: 1.125rem; height: 1.125rem; margin: auto; background: currentColor; mask: var(--sign) center / contain no-repeat; }
+.EasyMDEContainer .editor-toolbar i.separator { width: 0.5rem; border: 0; color: transparent; }
+.EasyMDEContainer.EasyMDEContainer .CodeMirror.CodeMirror { min-height: 9rem; padding: 0.375rem 0.75rem; border: 0; background: none; color: var(--foreground); font: inherit; }
+.EasyMDEContainer .CodeMirror-scroll { min-height: 8rem !important; }
+.EasyMDEContainer .CodeMirror-cursor { border-color: var(--foreground); }
+.EasyMDEContainer .CodeMirror-selected { background: color-mix(in srgb, var(--primary) 35%, transparent) !important; }
+.EasyMDEContainer .editor-statusbar { display: none; }
+@media (width < 40rem) { .roost main .container .p-12 { padding: 1.25rem; } .roost main .container th, .roost main .container td { padding: 0.625rem 0.5rem; } }
+
+/* The names Paymenter gives its colours, for extensions that write their own styles. There "muted" is quiet writing, not a surface. */
+:root {
+    --color-primary: var(--primary); --color-secondary: var(--secondary); --color-neutral: var(--border); --color-base: var(--foreground); --color-muted: var(--muted-foreground); --color-inverted: var(--background);
+    --color-background: var(--background); --color-background-secondary: var(--card); --color-success: var(--success); --color-warning: var(--warning); --color-error: var(--destructive); --color-info: var(--primary); --color-inactive: var(--muted-foreground);
+    --bx-go: var(--accent);
+}
+/* The narrow menu has no room for the name of a language: a sign stands for it, and the name is still read out. */
+.roost-tongue { position: relative; display: grid; place-items: center; & > svg { grid-area: 1 / 1; pointer-events: none; z-index: 1; } & > div { grid-area: 1 / 1; }
+    & [aria-haspopup] { width: 2.25rem; height: 2.25rem; padding: 0; & > div { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } & > .roost-turn { display: none; } } }

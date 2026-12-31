@@ -1,0 +1,19 @@
+/* Arena: choose who to play. Slices that lean, one of them open. */
+[data-roost-style='arena'] {
+    --box: 0.25rem;
+    & .roost-about h2, & .roost-slice-name strong { font-family: var(--font-header); text-transform: uppercase; }
+    & .roost-huge { font-size: clamp(2.5rem, 6vw, 5rem); }
+    & .roost-panel { border-inline-start: 0.4rem solid var(--primary); }
+}
+@media (width >= 64rem) {
+    [data-roost-style='arena'] {
+        & .roost-slices { padding-inline: 3rem; gap: 0.6rem; overflow: hidden; }
+        & .roost-slice { transform: skewX(-6deg); }
+        & .roost-slice > * { transform: skewX(6deg); }
+        & .roost-slice > .roost-slice-art { inset: 0 -4rem; width: calc(100% + 8rem); }
+        & .roost-slice > .roost-slice-name { inset-inline: 0.25rem; bottom: 0; padding: 0.9rem 1.4rem 1rem; border-radius: 0; inset-inline: -2rem; padding-inline: 3rem 2.75rem; }
+        & .roost-slice > .roost-about { inset: auto auto 1.5rem 3.25rem; width: min(38rem, 100% - 7rem); }
+    }
+    [dir='rtl'][data-roost-style='arena'] .roost-slice > .roost-about { inset: auto 1.5rem 1.5rem auto; }
+}
+.are-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1rem 0.9rem; & h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1; text-transform: uppercase; } }

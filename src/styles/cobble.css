@@ -1,0 +1,14 @@
+/* Cobble: a world of blocks. Every box is a slot with a light upper and a dark lower edge and steps for corners; the ways are a bar of tools at the bottom. */
+[data-roost-style='cobble'] {
+    --box: 0.25rem;
+    --step: polygon(0 6px, 6px 6px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px));
+    --bevel: inset 0 4px 0 color-mix(in oklab, var(--foreground) 14%, transparent), inset 0 -5px 0 rgb(0 0 0 / 0.28);
+    & :is(.roost-about, .roost-panel, .roost-wear, .roost-slot, .roost-sheet > .roost-picture) { clip-path: var(--step); }
+    & :is(.roost-about, .roost-panel, .roost-wear, .roost-footmenu > *) { box-shadow: var(--bevel); }
+    & .roost-slot { border: 5px solid var(--card); }
+    & li[data-on='true'] > .roost-slot { border-color: var(--primary); outline: none; }
+    & .roost-slots { grid-template-columns: repeat(auto-fill, minmax(min(12.5rem, 45%), 1fr)); gap: 0.75rem; }
+    & .roost-footmenu > * { border-radius: 0.25rem; }
+    & .roost-footmenu .roost-item[data-status='active'] { background: var(--secondary); box-shadow: inset 0 0 0 3px var(--primary); }
+    & :is(h1, h2) { font-size-adjust: none; letter-spacing: 0; }
+}

@@ -1,0 +1,62 @@
+/*
+ * Departures: a board in a station; a server is a ticket. Shop: .dep. Panel: the list of servers is the board, the head of a server the ticket.
+ */
+[data-roost-style='departures'] {
+    --box: 1.5rem;
+    --style-bar: 5.375rem;
+    @media (width >= 64rem) {
+        & #roost-menu { border: 0; }
+        & #roost-menu > .page-width:first-child { height: var(--style-bar); }
+        & #roost-menu > :nth-child(2) { border: 0; }
+    }
+    & .roost-phone-head { border: 0; }
+    & .roost-brand, & #roost-menu a:not(.roost-item) > span.truncate:only-child { font-size: 2rem; font-weight: 700; letter-spacing: -0.015em; }
+    & #roost-menu .roost-item { border-radius: 0.75rem; padding-inline: 1rem; font-size: 1.25rem; }
+    & #roost-menu .roost-item[data-status='active'] { background: var(--c-text); color: var(--c-background); }
+    & [data-ui='button'][data-part='root'] { font-weight: 700; font-size: 1.125rem; }
+
+    /* The ticket: a round bite above and below where it is torn. */
+    & .roost-head {
+        overflow: visible;
+        min-height: 15rem;
+        background: var(--c-surface);
+        border: 0;
+        border-radius: 1.625rem;
+        padding: 1.75rem 2.25rem;
+        --tear: 13.5rem;
+        mask: radial-gradient(circle 0.8125rem at calc(100% - var(--tear)) 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 0.8125rem at calc(100% - var(--tear)) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+        & > :is(.roost-world, .roost-art) { inset: 0 0 0 auto; width: var(--tear); height: 100%; border-inline-start: 6px dotted var(--c-background); }
+        & .roost-plate { background: none; padding: 0; }
+        & h1 { font-size: clamp(3rem, 8vw, 8rem); line-height: 0.9; }
+        & > .relative { padding-inline-end: calc(var(--tear) + 0.5rem); }
+        & .roost-head-state { inset: auto; position: static; & .roost-plate { padding: 0; } }
+    }
+    & [dir='rtl'] .roost-head, &[dir='rtl'] .roost-head { mask-image: radial-gradient(circle 0.8125rem at var(--tear) 0, transparent 98%, #000), radial-gradient(circle 0.8125rem at var(--tear) 100%, transparent 98%, #000); & > :is(.roost-world, .roost-art) { inset: 0 auto 0 0; } }
+    & .roost-price-card { border: 0; border-radius: 1.5rem; }
+    & .roost-price { font-size: 3.25rem; font-weight: 700; & small { font-size: 1.125rem; font-weight: 500; } }
+}
+.dep-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; margin: 0.875rem 0 1.875rem; & h1 { font-size: clamp(3rem, 8.6vw, 7.75rem); line-height: 0.88; } & p { max-width: 22rem; font-size: 1.5rem; line-height: 1.25; } }
+.dep { --board: var(--c-console); --ink: var(--c-consoletext); --lamp: var(--c-waiting); padding: 1.25rem 1.75rem 1.5rem; border-radius: 1.5rem; background: var(--board); color: var(--ink); }
+.light .dep { --lamp: var(--c-background); }
+.dep-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 9rem 8rem; gap: 1.125rem; align-items: center; min-height: 4.875rem; color: inherit; text-decoration: none; font-size: 1.375rem; & > :nth-child(3) { font-weight: 700; font-size: 1.6875rem; } }
+.dep-names { min-height: 2.25rem; font-size: 1.1875rem; color: var(--lamp); & > :nth-child(3) { font-weight: 500; font-size: inherit; } }
+.dep-row > :nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dep-go { display: inline-flex; align-items: center; justify-content: center; height: 2.875rem; border-radius: 0.75rem; background: var(--lamp); color: oklch(from var(--lamp) clamp(0.17, (0.62 - l) * 1000, 1) 0 0); font-weight: 700; font-size: 1.25rem; transition: filter var(--roost-move) ease-out; }
+.dep-row:hover .dep-go { filter: brightness(1.12); }
+.dep-row[data-gone='true'] .dep-go { background: color-mix(in srgb, var(--ink) 16%, var(--board)); color: var(--ink); }
+.dep-room { container-type: inline-size; }
+.dep-flip { display: inline-flex; gap: 0.1875rem; font-size: min(2.125rem, calc((100cqw / var(--n) - 0.1875rem) / 0.77)); perspective: 20rem; & i { display: grid; place-items: center; width: 0.76em; height: 1.3em; border-radius: 0.3125rem; background: linear-gradient(color-mix(in srgb, var(--ink) 11%, var(--board)) 49%, var(--board) 49% 51%, color-mix(in srgb, var(--ink) 15%, var(--board)) 51%); font-style: normal; font-weight: 700; } }
+.dep-plain { justify-self: start; padding: 0.15em 0.5em; border-radius: 0.3125rem; background: color-mix(in srgb, var(--ink) 14%, var(--board)); font-size: 1.875rem; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+    .dep-flip i { animation: dep-fall 0.42s calc(var(--at) * 22ms) var(--roost-ease) backwards; }
+    @keyframes dep-fall { from { transform: rotateX(-88deg); opacity: 0.2; } }
+}
+@media (width < 64rem) {
+    .dep { margin-inline: -0.25rem; padding: 0.5rem 1rem; }
+    .dep-names { display: none; }
+    .dep-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 0.75rem; padding-block: 0.9375rem; min-height: 0; & > :nth-child(2) { grid-row: 2; grid-column: 1 / 3; font-size: 1rem; } & > :nth-child(3) { font-size: 1.5rem; color: var(--lamp); } }
+    .dep-go { display: none; }
+    .dep-flip { font-size: min(1.75rem, calc((100cqw / var(--m) - 2px) / 0.77)); gap: 2px; & [data-spare] { display: none; } }
+    .dep-head p { font-size: 1.125rem; }
+    [data-roost-style='departures'] .roost-head { --tear: 3.25rem; padding: 1.25rem; }
+}

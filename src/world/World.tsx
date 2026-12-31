@@ -1,6 +1,7 @@
 import { memo, useCallback, useState, type CSSProperties } from 'react';
 import type { ViewProps } from '@pterodactyl/sdk/theme';
 import { useContent } from '../content';
+import { artOf, gameOf } from '../art';
 import { pictureOf, useLook } from '../look';
 import { H, world, type Ink, type Scene, type Shape } from './draw';
 import { anyOf, guess } from './pick';
@@ -131,17 +132,18 @@ export const World = memo(function World({ scene, seed, mood = 'day', width = 56
 });
 
 /** The world of a server: what the owner decided, else what its game tells, else the one of the design. */
-export function useWorld(server: Server): { scene: Scene; seed: string; picture: string | null } {
+export function useWorld(server: Server): { scene: Scene; seed: string; picture: string | null; game: number | null } {
     const { worlds } = useContent();
-    const { worldElse } = useLook();
+    const { worldElse, gameArt } = useLook();
     const { name, description, egg_tags: tags, docker_image: image, invocation, uuid } = server.attributes;
     const all = [name, description, tags?.join(' '), image, invocation, uuid, server.attributes.identifier].join(' ').toLowerCase();
     const rule = worlds.find((one) => one.match.trim() && all.includes(one.match.trim().toLowerCase()));
-    return { scene: rule?.scene ?? guess([tags?.join(' '), image, name, invocation]) ?? (worldElse && worldElse !== 'own' ? (worldElse as Scene) : anyOf(uuid)), seed: uuid, picture: rule?.picture || null };
+    return { scene: rule?.scene ?? guess([tags?.join(' '), image, name, invocation]) ?? (worldElse && worldElse !== 'own' ? (worldElse as Scene) : anyOf(uuid)), seed: uuid, picture: rule?.picture || null, game: gameArt && !rule ? gameOf([tags?.join(' '), image, name, invocation]) : null };
 }
 
 export function ServerWorld({ server, state, width, className }: { server: Server; state: string | null; width?: number; className?: string }) {
     const look = useLook();
-    const world = useWorld(server);
-    return <World {...world} picture={pictureOf(look, world.picture)} mood={look.night ? moodOf(state) : 'day'} width={width} className={className} />;
+    const { game, ...world } = useWorld(server);
+    // The poster of a game where the picture stands upright, its large one everywhere else.
+    return <World {...world} picture={pictureOf(look, world.picture) ?? (game ? artOf(game, (width ?? 560) <= 400 ? 'tall' : (width ?? 560) > 900 ? 'hero' : 'wide') : null)} mood={look.night ? moodOf(state) : 'day'} width={width} className={className} />;
 }

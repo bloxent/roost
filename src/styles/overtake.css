@@ -1,0 +1,13 @@
+/* Overtake: every line leans forward, and one row of the flag. */
+[data-roost-style='overtake'] {
+    --box: 0.375rem;
+    --flag: repeating-conic-gradient(var(--foreground) 0 25%, var(--background) 0 50%) 0 0 / 1.1rem 1.1rem;
+    & .roost-lanes::before { content: ''; height: 1.1rem; background: var(--flag); border-radius: 0.2rem; }
+    & .roost-lane .roost-row-link { font-family: var(--font-header); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 1.5rem; }
+    & .roost-lane:hover { background: var(--secondary); }
+    & .roost-wide-picture::after { content: ''; position: absolute; inset: auto 0 0; height: 1.1rem; background: var(--flag); }
+    & .roost-huge { font-size: clamp(2.5rem, 6.5vw, 5.25rem); }
+}
+.ove-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); min-height: 17rem; overflow: hidden; background: var(--primary); color: var(--primary-foreground); border-radius: var(--box); & > div { align-self: center; padding: 2rem; } & h1 { font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 0.95; text-transform: uppercase; } & p { margin-top: 0.9rem; font-weight: 600; color: var(--primary-foreground) !important; } & > span { position: relative; overflow: hidden; clip-path: polygon(6rem 0, 100% 0, 100% 100%, 0 100%); } }
+[dir='rtl'] .ove-top > span { clip-path: polygon(0 0, calc(100% - 6rem) 0, 100% 100%, 0 100%); }
+@media (width < 64rem) { .ove-top { grid-template-columns: minmax(0, 1fr); & > span { height: 10rem; clip-path: none !important; order: -1; } } }

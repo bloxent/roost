@@ -1,0 +1,11 @@
+/* Party: loud colours, thick buttons, and the chosen game jumps out of the row. */
+[data-roost-style='party'] {
+    --box: 1.75rem;
+    & .roost-covers { justify-content: safe center; gap: 1.5rem; padding: 2.75rem 1.75rem 1.5rem; }
+    & .roost-cover { border: 0.4rem solid var(--foreground); border-radius: 1.75rem; transform-origin: 50% 60%; box-shadow: 0 0.6rem 0 rgb(0 0 0 / 0.28); transition: scale 220ms cubic-bezier(0.3, 1.5, 0.5, 1), rotate 220ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+    & .roost-covers > li { flex-basis: clamp(8.5rem, 13vw, 12rem); }
+    & .roost-covers > li:not([data-on='true']) > .roost-cover { scale: 0.94; }
+    & .roost-covers > li[data-on='true'] { z-index: 1; margin-inline: 1rem; & > .roost-cover { scale: 1.14; rotate: -2deg; border-color: var(--primary); outline: none; } & > .roost-thing-name { visibility: hidden; } }
+    & .roost-shelf .roost-about { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.1rem; width: min(52rem, 100%); margin-inline: auto; padding: 1.75rem; background: var(--card); border-radius: var(--box); & h2 { font-size: clamp(2.5rem, 5vw, 4rem); } & .roost-about-name > div, & .roost-where, & .roost-about-keys { justify-content: center; } & .roost-about-facts { width: 100%; } }
+}
+.par-title { text-align: center; padding-top: 1.75rem; & h1 { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; } }

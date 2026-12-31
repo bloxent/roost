@@ -20,6 +20,8 @@ const admin = await browser();
 const { send, run } = admin;
 await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 await admin.signIn(base);
+// The dark colours are the ones that change here, whatever a panel shows to somebody who has not chosen.
+await send('Network.setCookie', { name: 'pterodactyl_scheme', value: 'dark', url: base });
 const until = async (expression, what, times = 60) => {
     for (let i = 0; i < times; i++) {
         if (await run(expression).catch(() => false)) return true;

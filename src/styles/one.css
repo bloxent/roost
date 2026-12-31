@@ -1,0 +1,45 @@
+/*
+ * One design is one piece: every box of a page has the same colour, the same corners and no line, whoever made it, Roost, the panel, the shop or an extension.
+ * A style only says how round (--box). Colour is for the one thing to press and for a state, never for a box.
+ */
+:root:root[data-roost-style]:not([data-roost-style='roost']) {
+    /* What extensions draw themselves asks for these: no line, the colour of a box, and in a box the next step. */
+    --box-line: transparent;
+    --box-fill: var(--card);
+    --box-inner: color-mix(in srgb, var(--card) 90%, var(--foreground));
+    & :is(.roost-tile, .roost-price-card, .roost-line, .roost-none, .roost-cell > *, [data-ui='card'], [data-ui='chart-card'], [data-ui='table'], [data-ui='empty'], [data-ui='stat'][data-variant='tile'], main .bg-card[class*='rounded']):where(:not([data-part]), [data-part='root']) { border-color: transparent; border-radius: var(--box); box-shadow: none; }
+    & :is(.roost-cell > *, [data-ui='card'], [data-ui='chart-card']) { --box-fill: var(--box-inner); }
+    /* A box in a box: one step lighter, a little less round. */
+    & :is([data-ui='card'], .roost-cell > *) [data-ui='card'][data-part='root'] { background: var(--box-inner); border-radius: calc(var(--box) * 0.7); }
+    /* Letters stand close in large names; without this the last one is cut off. */
+    & .roost-head h1.truncate { padding-inline-end: 0.08em; }
+    /* A group of the menu is an entry like the others. */
+    & #roost-menu .roost-folds[data-across] .roost-fold { font: inherit; font-size: var(--menu-size); font-weight: var(--menu-weight, 600); }
+}
+
+[data-roost-style='premiere'] { --menu-size: 1rem; }
+[data-roost-style='parade'] { --menu-size: 1.0625rem; }
+[data-roost-style='mosaic'] { --menu-size: 1rem; }
+[data-roost-style='departures'] { --menu-size: 1.25rem; --menu-weight: 500; }
+[data-roost-style='address'] { --menu-size: 1.125rem; --menu-weight: 500; }
+
+/* The pages behind the console: name, state and keys in one low row, and the page begins at once. Nothing lies on a picture there. */
+@media (width >= 40rem) {
+    :root:is([data-roost-style='parade'], [data-roost-style='mosaic'], [data-roost-style='departures'], [data-roost-style='address']) .roost-head[data-small='true'] {
+        min-height: 0;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem 0.75rem 1.5rem;
+        background: var(--card);
+        mask-image: none;
+        border-radius: var(--box);
+        &::before, &::after { display: none; }
+        & > :is(.roost-world, .roost-art) { display: none; }
+        & .roost-head-state { order: 2; position: static; inset: auto; & .roost-plate { background: none; } }
+        & > .relative { display: contents; }
+        & .roost-plate { padding-inline: 0; background: none; }
+        & h1.roost-plate { order: 1; margin: 0; padding: 0; font-size: 1.75rem; line-height: 1.2; padding-inline-end: 0.1em; }
+        & > .relative > :last-child { order: 3; margin-inline-start: auto; padding: 0; }
+    }
+}

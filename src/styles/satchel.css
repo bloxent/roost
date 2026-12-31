@@ -1,0 +1,5 @@
+/* Satchel: the bag and the sheet of a role-playing game. Small corners, even slots, values in lines. */
+[data-roost-style='satchel'] {
+    --box: 0.375rem;
+    & .roost-meter { border-radius: 0.125rem; }
+}

@@ -1,12 +1,13 @@
 # Roost
 
-A game look for the whole Pterodactyl v2 panel. Every server is a world of its own, every page is made of tiles, and every colour is yours.
+A game look for the whole Pterodactyl v2 panel, and for the Paymenter shop in front of it. Every server is a world of its own, every page is made of tiles, and every colour is yours.
 
 Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The servers, each with a landscape of its own](art/page.webp)
 
-- **Designs.** 30 complete ones, one for almost every kind of server: blocks, factories, farming, wasteland, dinosaurs, vikings, zombies, horror, shooters, castles, racing, space, under water, roleplay, voice, bots, websites and more. Each is built in its own way, not only coloured: menu, server list, server page, letters, sign-in. Search by game or mood, see first what fits the servers you have, press one to try it. Your words, pictures, alerts, links and own blocks stay.
+- **Designs.** 50 complete ones, one for almost every kind of server: blocks, factories, farming, wasteland, dinosaurs, vikings, zombies, horror, shooters, castles, racing, space, under water, roleplay, voice, bots, websites and more. Each is built in its own way, not only coloured: menu, server list, server page, letters, sign-in. Search by game or mood, see first what fits the servers you have, press one to try it. Your words, pictures, alerts, links and own blocks stay.
+- **Shop and panel alike.** The same source makes a half for [Paymenter](https://paymenter.org). Choose a design once and both wear it, the admin area of the shop too.
 - **Arrange.** Move the blocks of the server list and of a server page like the icons on a phone. Pull a corner to change the size, take one away, add your own pictures, texts and buttons. With the keyboard too.
 - **Worlds.** Each server gets a landscape that fits its game: 23 kinds, drawn by Roost itself, different for every server, with a little slow life in the large ones. The sun is up while the server runs, rises while it starts, and it is night when it is off. Choose the world for a name or a game yourself, or use your own picture.
 - **Tiles.** Servers, menu, numbers and tools are tiles you can walk through with the arrow keys. The chosen server is shown large, with start, stop and restart beside it. Rows are there too.
@@ -117,6 +118,51 @@ Hold a block and put it where you like it, or pull its corner.
 <img src="art/arabic.webp" width="66%" alt="The servers in Arabic, from right to left"> <img src="art/phone.webp" width="26%" alt="The servers on a phone">
 
 Seven languages: English, Arabic, German, French, Spanish, Russian, Chinese. Arabic runs from right to left.
+
+<!-- pictures -->
+## The shop in pictures
+
+### Your shop like your panel
+
+Every kind of server in a world of its own, with its price and what it gets. One setting shows the makers' own pictures of your games instead, fetched by your shop; they are not ours, so they are not in these pictures.
+
+![The first page of a shop in the design Roost](shop/art/page.webp)
+
+### Change every page by looking at it
+
+Select something, drag it, change it. No file is edited.
+
+![Loupe, the studio, with the first page of the shop](shop/art/loupe.webp)
+
+### Fifty designs
+
+One press, and shop and panel wear it.
+
+![The list of designs](shop/art/designs.webp)
+
+### Order
+
+Places, sizes and times to choose, with the sum always in sight.
+
+![The page to order a server](shop/art/order.webp)
+
+### What a customer sees first
+
+Servers, bills and tickets.
+
+![The first page of a customer](shop/art/account.webp)
+
+### The admin area too
+
+It takes the colours, letters and corners of your design.
+
+![The admin area of Paymenter in the same design](shop/art/admin.webp)
+
+### In Arabic and on a phone
+
+<img src="shop/art/arabic.webp" width="66%" alt="The same page in Arabic, from right to left"> <img src="shop/art/phone.webp" width="26%" alt="The same page on a phone">
+
+<!-- /pictures -->
 
 ## Install
 

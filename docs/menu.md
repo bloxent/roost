@@ -16,7 +16,7 @@ Write the place as the group of your entry in `extension.json`:
 |---|---|
 | `Game / Overview`, `Game / Settings`, `Game / Players`, `Game / Worlds`, `Game / Saves`, `Game / Mods`, `Game / Plugins`, `Game / Version`, `Game / Server list`, `Game / Network` | a tab of the game |
 | `Game` | a tab of the game, at the end |
-| `Server`, `Files and backups`, `Plans and alerts`, `Network`, `People`, `Help`, `More` | that group in the menu of a server |
+| `Server`, `Backups and databases`, `Plans and alerts`, `Network`, `People`, `Help`, `More` | that group in the menu of a server |
 | `Servers`, `Machines`, `Games`, `People`, `Panel`, `More` | that group in the admin area |
 | any other word | a group of its own with this name |
 

@@ -1,0 +1,5 @@
+/* Orbit: the window is one picture. What there is to know stands in one box, all the others wait below as stills. */
+[data-roost-style='orbit'] {
+    --box: 0.625rem;
+    @media (width >= 64rem) { &[data-side='shop'] .roost-cinema { height: max(38rem, 100dvh); } }
+}

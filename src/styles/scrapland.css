@@ -1,0 +1,13 @@
+/* Scrapland: pictures from edge to edge, stencil letters, rust, and one strip of warning paint. */
+[data-roost-style='scrapland'] {
+    --box: 0.1875rem;
+    --paint: repeating-linear-gradient(-45deg, var(--primary) 0 14px, var(--background) 14px 28px);
+    & :is(h1, h2) { letter-spacing: 0.01em; line-height: 1; }
+    &[dir='rtl'] :is(h1, h2) { line-height: 1.35; }
+    & .roost-brick-foot a { font-family: var(--font-header); font-size: 1.9rem; text-transform: uppercase; font-weight: 600; }
+    & .roost-wide-picture { border-bottom: 0; }
+    & .roost-wide-picture::after, & .scr-top::after { content: ''; position: absolute; inset: auto 0 0; height: 0.6rem; background: var(--paint); }
+    & .roost-huge { font-size: clamp(3rem, 7vw, 5.5rem); }
+}
+@media (width >= 64rem) { [data-roost-style='scrapland'] .roost-wall > :first-child .roost-brick-foot a { font-size: 3.5rem; } }
+.scr-top { position: relative; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 3rem; padding-block: 1.5rem 1.75rem; & h1 { font-size: clamp(3rem, 7.5vw, 6.5rem); line-height: 0.85; text-transform: uppercase; } & p { max-width: 24rem; padding-bottom: 0.4rem; } }

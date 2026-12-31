@@ -1,0 +1,12 @@
+/* Saga: an open book. The names stand on one page, the place itself on the other. */
+[data-roost-style='saga'] {
+    --box: 0.5rem;
+    & :is(.roost-split, .sag-book) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 0; padding: clamp(1rem, 2.5vw, 2.25rem); min-height: max(34rem, 100dvh - 10rem); align-items: stretch; background: var(--card); border-radius: var(--box); }
+    & .roost-split > .roost-split-list, & .sag-left { order: -1; padding-inline-end: clamp(1rem, 2.5vw, 2.25rem); }
+    & .roost-split > .roost-split-large, & .sag-right { padding-inline-start: clamp(1rem, 2.5vw, 2.25rem); border-inline-start: 1px solid var(--primary); position: static; }
+    & .roost-split-large .roost-stage { height: 100%; min-height: 30rem; border-radius: var(--box); }
+    & .roost-pick { border-radius: 0; border-bottom: 1px solid var(--border); min-height: 4.5rem; }
+}
+.sag-left { display: flex; flex-direction: column; & h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.1; } & > p { margin-top: 0.75rem; font-size: 1.1rem; color: var(--muted-foreground); } & ul { margin-top: 1.5rem; } & li + li { border-top: 1px solid var(--border); } & li a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.85rem 0.25rem; color: var(--foreground); text-decoration: none; & strong { font-family: var(--font-header); font-size: 1.2rem; } &:is(:hover, :focus-visible, [data-on='true']) strong { color: var(--accent); } } }
+.sag-right { display: grid; & > section { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 1.25rem; } & .roost-picture { flex: 1; min-height: 16rem; } & h2 { font-size: 2.25rem; } }
+@media (width < 64rem) { [data-roost-style='saga'] .sag-book { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; & .sag-left { padding: 0; } & .sag-right { padding: 0; border: 0; order: -2; } } }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Search } from 'lucide-react';
 import { Button, Input, cn, http } from '@pterodactyl/sdk';
+import { inShop } from '../side';
 import { limits, own, start, type Block, type Boards } from '../board/blocks';
 import { settings, type Values } from '../look';
 import { mix, type Scheme } from '../palette';
@@ -15,7 +16,7 @@ import { t } from '../lang';
 
 const palettes = new Map(designs.map((design) => [design.id, mix(design.recipe)]));
 /** What the owner wrote or chose for the community itself stays when a design changes. */
-const kept = ['signinTitle', 'signinText', 'signinHello', 'signinButton', 'footer', 'logoHeight', 'windows', 'shortcuts'];
+const kept = ['signinTitle', 'signinText', 'signinHello', 'signinButton', 'footer', 'logoHeight', 'windows', 'shortcuts', 'shopTitle', 'shopText'];
 const base = Object.fromEntries(Object.entries(defaults).filter(([key]) => !kept.includes(key) && settings[key].tab !== 'World colours'));
 const full = new Map(designs.map((design) => [design.id, { ...base, ...valuesOf(palettes.get(design.id)!), ...design.settings } as Values]));
 
@@ -49,7 +50,7 @@ interface Found {
 /** The games on this panel, most servers first. Read once, for administrators only; without an answer the list simply starts with the groups. */
 let asked: Promise<Found> | null = null;
 const look = () =>
-    (asked ??= http.get('/api/admin/servers', { params: { include: 'egg', per_page: 100 } }).then(({ data }) => {
+    (asked ??= inShop ? Promise.resolve({ eggs: [], servers: [] }) : http.get('/api/admin/servers', { params: { include: 'egg', per_page: 100 } }).then(({ data }) => {
         const eggs = new Map<string, number>();
         const servers: Sample[] = [];
         for (const { attributes } of data.data as { attributes: { name: string; uuid: string; relationships?: { egg?: { attributes?: { name?: string } } } } }[]) {

@@ -1,0 +1,1 @@
+<p class="text-xs text-muted-foreground">@if ($config->link ?? null)<a href="{{ $config->link }}" class="text-accent underline underline-offset-4">{{ $config->description }}</a>@else{{ $config->description }}@endif</p>

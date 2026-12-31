@@ -1,0 +1,8 @@
+/* Only what Loupe needs beyond the styles of the shop: the classes of its own files and of the panel's pieces in it. */
+@layer theme, base, components, utilities;
+@import '../../src/theme.css';
+@source '../../src/designer';
+@source '../../src/board';
+@source '../../src/world';
+@source '../../src/views/SignInLayout.tsx';
+@source './';

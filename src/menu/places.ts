@@ -8,7 +8,7 @@ export type Slot = (typeof slots)[number];
 /** The groups of the menu of a server and of the admin area, in their order. */
 export const groups = {
     server: { title: w('Server'), icon: 'server' },
-    files: { title: w('Files and backups'), icon: 'folder-archive' },
+    files: { title: w('Backups and databases'), icon: 'folder-archive' },
     plan: { title: w('Plans and alerts'), icon: 'calendar-clock' },
     network: { title: w('Network'), icon: 'network' },
     people: { title: w('People'), icon: 'users-round' },
@@ -50,7 +50,7 @@ const inside = (group: Group): Said => ({ at: { group } });
 /** The panel's own pages by their id. */
 const core: Record<'server' | 'admin', Record<string, Said>> = {
     server: {
-        index: { at: top }, startup: inside('server'), settings: inside('server'), activity: inside('server'), admin: inside('server'), files: inside('files'), databases: inside('files'),
+        index: { at: top }, startup: inside('server'), settings: inside('server'), activity: inside('server'), admin: inside('server'), files: { at: top }, databases: inside('files'),
         backups: inside('files'), schedules: inside('plan'), network: inside('network'), users: inside('people'),
     },
     admin: {
@@ -92,7 +92,7 @@ const hints: Record<'server' | 'admin', readonly (readonly [string, Said])[]> = 
 /** The words an extension may write as `nav.group` in its extension.json, see docs/menu.md: "Game / Mods", "Files and backups". Another word gets a group of its own. */
 const named: Record<string, At> = {
     top, ...Object.fromEntries(Object.entries(groups).flatMap(([id, { title }]) => [id, title.toLowerCase()].map((one) => [one, { group: id as Group }]))),
-    ...Object.fromEntries(slots.map((slot) => [`game / ${slot}`, { tab: slot }])), game: { tab: 'more' }, 'game / plugins': { tab: 'mods' }, 'game / saves': { tab: 'worlds' }, 'game / server list': { tab: 'list' },
+    ...Object.fromEntries(slots.map((slot) => [`game / ${slot}`, { tab: slot }])), 'files and backups': { group: 'files' }, game: { tab: 'more' }, 'game / plugins': { tab: 'mods' }, 'game / saves': { tab: 'worlds' }, 'game / server list': { tab: 'list' },
 };
 const asked = (group: string | null): Said => {
     const wish = group?.trim().toLowerCase().replace(/\s*\/\s*/, ' / ');

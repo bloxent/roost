@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.0
+
+- **Your shop too.** Roost has a half for [Paymenter](https://paymenter.org) now, from the same source: the start page, products, order, cart, bills, services, tickets and account in the look of your panel. Choose a design once, and shop and panel wear it. See *The shop in pictures*
+- The shop begins like your panel does: the chosen game large, under it one tile for each, with processor, memory and disk. The design Roost itself stands first in the list, beside the 50 others
+- Loupe opens in the shop as well: see any page, pull its parts, change words, looks, blocks and links, and save. No file has to be changed
+- The admin area of the shop takes the colours, letters and corners of the design. One setting keeps it as Paymenter made it
+- 20 new designs, 50 in all. Premiere, Parade, Mosaic, Departures and Address are each arranged in their own way; Vista, Shelf, Satchel, Lobby, Inkline, Quickslot and Homestead begin with another idea of a page; Cobble, Scrapland, Arena, Coin-op, Saga, Party, Overtake and Orbit are like the menus of games
+- Every box of a design has one colour, those of other extensions too
+- Files stand in every server menu, and inner pages begin with one low row
+- On a phone two servers stand side by side, tables fit, and the narrow menu has a sign for the language
+- Extensions can ask for the corners of a box with `--box`
+- Arabic counts are written the right way
+
 ## 2.5.0
 
 - Byteprint is called Bloxent now, and its command `byp` is `blx`. Only the name changes: your settings and your data stay as they are

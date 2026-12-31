@@ -1,0 +1,15 @@
+/* Coin-op: the machine in the corner. One screen in a thick case, and everybody's name in the list below it. */
+[data-roost-style='coinop'] {
+    --box: 0.375rem;
+    & :is(.roost-stage, .coi-screen) { border: 0.75rem solid var(--secondary); border-radius: 1rem; box-shadow: 0 0.5rem 0 var(--card); }
+    & :is(h1, h2) { line-height: 1.45; }
+    & h1 { font-size: 1.15rem; }
+    & .roost-named h1 { font-size: 1.35rem; }
+    & table :is(td, th) { padding-block: 0.9rem; }
+    & tbody tr:nth-child(odd) { background: color-mix(in oklab, var(--secondary) 45%, transparent); }
+}
+.coi-screen { position: relative; height: max(20rem, min(27rem, 48dvh)); overflow: hidden; background: var(--card); }
+.coi-insert { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding: 1.5rem 0.25rem; & h1 { font-size: clamp(1.1rem, 2.4vw, 2rem) !important; } }
+.coi-list { display: grid; background: var(--card); border-radius: var(--box); overflow: hidden; & a { display: grid; grid-template-columns: 6.5rem minmax(0, 1.2fr) minmax(0, 1.5fr) auto; align-items: center; gap: 1.5rem; padding: 0.7rem 1.25rem 0.7rem 0.7rem; color: var(--foreground); text-decoration: none; } & li:nth-child(odd) { background: color-mix(in oklab, var(--secondary) 45%, transparent); } & li:has(a:is(:hover, :focus-visible)), & li[data-on='true'] { background: var(--secondary); } & strong { font-size: 1.15rem; } & .roost-picture { height: 3.75rem; } & li[data-on='true'] :is(strong, b) { color: var(--primary); } & b { font-size: 1.15rem; } }
+@media (width < 48rem) { .coi-list a { grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 1rem; & > :nth-child(3) { display: none; } } }
+:root:root[data-roost-style='coinop'][data-roost-style][data-roost-style] .roost-stage { border: 0.75rem solid var(--secondary); border-radius: 1rem; }

@@ -8,6 +8,7 @@ use Pterodactyl\Models\User;
 use Pterodactyl\Services\Extensions\ExtensionRepository;
 use Pterodactyl\Services\Extensions\ExtensionSettingsDefinition;
 use Pterodactyl\Services\Themes\ThemeDocument;
+use Pterodactyl\Services\Themes\ThemeResolver;
 use Pterodactyl\Services\Themes\ThemeSetting;
 use WeakMap;
 
@@ -51,6 +52,14 @@ final class Look
         return new ExtensionSettingsDefinition($this->extensions->settings('roost'), array_values(array_map(fn (ThemeSetting $one) => $one->definition(), self::settings())));
     }
 
+    /** @return array<string, mixed> every setting with the value that counts now */
+    public function values(): array
+    {
+        $stored = $this->definition();
+
+        return array_combine(array_keys(self::settings()), array_map(fn (string $key, ThemeSetting $setting): mixed => $setting->value(rescue(fn (): mixed => $stored->get(ThemeSetting::KEY_PREFIX.$key), report: false)), array_keys(self::settings()), self::settings()));
+    }
+
     /** Gives a page that renders with Roost its values. Views without the theme's document are left alone. */
     public function paint(View $view): void
     {
@@ -84,8 +93,13 @@ final class Look
             }
         }
 
+        // Nobody chose between light and dark yet: the owner's first look.
+        $first = $values['firstLook'] ?? 'dark';
+        $open = ! request()->hasCookie(ThemeResolver::SCHEME_COOKIE) && in_array($first, $theme->schemes, true);
+
         // A theme built on Roost that has a setting of the same name keeps its own.
         return new ThemeDocument(...array_replace(get_object_vars($theme), [
+            'scheme' => $open ? $first : $theme->scheme,
             'settings' => array_replace($values, $theme->settings),
             'tokens' => array_replace($tokens, $theme->tokens),
             'attributes' => array_replace($attributes, $theme->attributes),

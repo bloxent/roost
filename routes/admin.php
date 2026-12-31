@@ -15,6 +15,7 @@ use Roost\Content;
 use Roost\Files;
 use Roost\Look;
 use Roost\Places;
+use Roost\Shop;
 use Roost\Versions;
 
 // /api/admin/extensions/roost. The panel lets only root administrators in.
@@ -27,13 +28,14 @@ Route::put('/content', function (Request $request, ExtensionRepository $extensio
 })->name('content');
 
 // The colours and the layout. Checked with the panel's own rules for each kind of setting; what is not sent stays.
-Route::patch('/look', function (Request $request, Look $look) {
+Route::patch('/look', function (Request $request, Look $look, Shop $shop) {
     $input = $request->validate(['settings' => ['bail', 'present', 'array', 'max:400', new ValidExtensionSettings]])['settings'];
     $definition = $look->definition();
     $values = Validator::make($input, $definition->validationRules())->validate();
     ExtensionSettingValueGuard::assertValues($values);
     $definition->update($values);
     Activity::event('admin:theme.settings')->property(['theme' => 'roost', 'settings' => array_keys($values)])->log();
+    $shop->changed();
 
     return response()->noContent();
 })->name('look');
@@ -43,6 +45,7 @@ $picture = static function (Look $look, ReplacesExtensionSettingFiles $files, st
     $definition = $look->definition();
     $files->replace($definition, $setting, $upload);
     Activity::event($upload ? 'admin:theme.image' : 'admin:theme.image-clear')->property(['theme' => 'roost', 'setting' => $setting])->log();
+    app(Shop::class)->changed();
 
     return ['value' => $definition->get(ThemeSetting::KEY_PREFIX.$setting)];
 };
@@ -87,3 +90,8 @@ Route::put('/places', function (Request $request) {
 
     return ['places' => Places::all()];
 })->name('places.keep');
+
+// The shop that wears the same design.
+Route::get('/shop', fn (Shop $shop) => $shop->about())->name('shop');
+Route::post('/shop', fn (Shop $shop) => $shop->renew())->name('shop.new');
+Route::delete('/shop', fn (Shop $shop) => $shop->leave())->name('shop.leave');

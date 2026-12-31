@@ -1,4 +1,5 @@
 import type { Scene } from '../world/draw';
+import { inShop } from '../side';
 import { t, w } from '../lang';
 
 type Group = 'home' | 'server' | 'inside' | 'else';
@@ -28,7 +29,7 @@ export const kinds = {
 export type Kind = keyof typeof kinds;
 /** A page by its name for rules: "home", "server", "server/files". The first two are made of blocks, any other one is a block itself. */
 export type BoardName = string;
-export const groupOf = (name: BoardName): Group => (name === 'home' || name === 'server' ? name : name.startsWith('server/') ? 'inside' : 'else');
+export const groupOf = (name: BoardName): Group => (inShop ? 'else' : name === 'home' || name === 'server' ? name : name.startsWith('server/') ? 'inside' : 'else');
 /** These can stand on a page more than once: the owner fills them. */
 export const own: readonly Kind[] = ['text', 'picture', 'link', 'number', 'clock', 'divider', 'space'];
 /** What a number or a clock shows, and on which pages it is known. */
@@ -72,7 +73,7 @@ export const start: Boards = {
 /** The blocks of a page right now. */
 export function blocksOf(boards: Boards, name: BoardName): readonly Block[] {
     const blocks = boards[name] ?? [];
-    if (Object.hasOwn(start, name)) return blocks.length ? blocks : start[name];
+    if (!inShop && Object.hasOwn(start, name)) return blocks.length ? blocks : start[name];
     // The page itself is always there, whatever a file says.
     return blocks.some((one) => one.kind === 'page') ? blocks : [...blocks, block('page', 12)];
 }

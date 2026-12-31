@@ -1,0 +1,5 @@
+/* Shelf: the home of a console. Covers in a row, and what is chosen is written large under them. */
+[data-roost-style='shelf'] {
+    --box: 0.75rem;
+    & h1 { letter-spacing: -0.02em; }
+}

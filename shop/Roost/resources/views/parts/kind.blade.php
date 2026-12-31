@@ -1,0 +1,3 @@
+{{-- The mark of a card, or the drawing of one. $kind --}}
+@php $mark = ['visa' => 'visa', 'mastercard' => 'mastercard', 'amex' => 'amex', 'american express' => 'american-express', 'discover' => 'discover', 'paypal' => 'paypal', 'sepa_debit' => 'sepa', 'ideal' => 'ideal', 'bancontact' => 'bancontact', 'sofort' => 'sofort', 'us_bank_account' => 'bank-debit', 'bacs_debit' => 'bank-debit', 'au_becs_debit' => 'bank-debit'][strtolower((string) $kind)] ?? null; @endphp
+@if ($mark) <x-dynamic-component :component="'icons.'.$mark" class="size-9 shrink-0" /> @else {{ \Paymenter\Extensions\Others\Roost\Ui::icon('credit-card', 'size-6 shrink-0 text-muted-foreground') }} @endif

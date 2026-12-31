@@ -136,10 +136,13 @@ export type Spot = `${'t' | 'm' | 'b'}${'l' | 'c' | 'r'}`;
 export const pictureOf = (look: Values, picture: string | null | undefined): string | null => (/^shot:\d\d$/.test(picture ?? '') ? ((look[(picture as string).replace(':', '')] as string | null) ?? null) : picture || null);
 
 export interface Look extends Values {
-    menu: 'rail' | 'tiles' | 'stack' | 'wide' | 'top';
+    style: 'roost' | 'premiere' | 'parade' | 'mosaic' | 'departures' | 'address' | 'vista' | 'shelf' | 'satchel' | 'lobby' | 'inkline' | 'quickslot' | 'homestead' | 'cobble' | 'scrapland' | 'arena' | 'coinop' | 'saga' | 'party' | 'overtake' | 'orbit';
+    gameArt: boolean;
+    firstLook: 'dark' | 'light';
+    menu: 'rail' | 'tiles' | 'stack' | 'wide' | 'top' | 'dock';
     focus: boolean;
     motion: 'calm' | 'lively' | 'none';
-    servers: 'tiles' | 'rows' | 'split' | 'table' | 'list';
+    servers: 'tiles' | 'rows' | 'split' | 'table' | 'list' | 'covers' | 'bag' | 'rooms' | 'column' | 'slices' | 'cinema' | 'wall' | 'lanes';
     meters: 'blocks' | 'bar' | 'ring' | 'line' | 'none';
     amounts: 'used' | 'of' | 'share';
     showAddress: boolean;
@@ -160,7 +163,7 @@ export interface Look extends Values {
     blurAdmin: boolean;
     consoleFont: string;
     card: 'under' | 'poster';
-    head: 'plate' | 'bar' | 'slim';
+    head: 'plate' | 'bar' | 'slim' | 'half' | 'line' | 'beside' | 'sheet' | 'band' | 'middle' | 'wide';
     stage: boolean;
     night: boolean;
     files: 'list' | 'grid';

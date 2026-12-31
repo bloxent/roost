@@ -1,0 +1,41 @@
+/*
+ * Address: it begins with a name. Shop: .adr, where somebody writes the name of what they are about to open and sees it at once. Panel: the name is the page.
+ */
+[data-roost-style='address'] {
+    --box: 1.625rem;
+    --style-bar: 5.5rem;
+    @media (width >= 64rem) {
+        & #roost-menu { border: 0; }
+        & #roost-menu > .page-width:first-child { height: var(--style-bar); }
+        & #roost-menu > :nth-child(2) { border: 0; }
+    }
+    & .roost-phone-head { border: 0; }
+    & .roost-brand, & #roost-menu a:not(.roost-item) > span.truncate:only-child { font-size: 1.5625rem; font-weight: 750; letter-spacing: -0.03em; }
+    & #roost-menu .roost-item { font-size: 1.125rem; }
+    & #roost-menu .roost-item[data-status='active'] { color: var(--c-mark); font-weight: 800; }
+    & [data-ui='button'][data-part='root'] { border-radius: 99rem; font-weight: 700; }
+    & [data-ui='button'][data-part='root']:is([data-size='large'], [data-size='xlarge']) { padding: 1rem 1.75rem; font-size: 1.1875rem; }
+    & :is(.roost-tile, .roost-price-card, .roost-cell > *) { border: 0; border-radius: 1.625rem; }
+    /* No picture behind the name of a server, only the name, as large as it can be. */
+    & .roost-head { min-height: 0; padding: 0.5rem 0 0; overflow: visible; border: 0; background: none; & > :is(.roost-world, .roost-art) { display: none; } & .roost-head-state { inset: auto; position: static; } & .roost-plate { padding: 0; background: none; } & h1 { font-size: clamp(3rem, 7.4vw, 6.5rem); line-height: 0.95; letter-spacing: -0.045em; } & .absolute:has(> [data-state]) { position: static; } & .relative { margin-top: 0; } }
+    & .roost-price { font-size: 2.75rem; font-weight: 750; letter-spacing: -0.045em; & small { font-size: 1rem; font-weight: 500; letter-spacing: 0; } }
+}
+.adr h1 { letter-spacing: -0.035em; margin: 1.125rem 0 1.375rem; font-size: clamp(2.5rem, 3.9vw, 3.375rem); }
+.adr-box { display: flex; align-items: center; gap: 1.25rem; min-height: 14.125rem; padding: 1rem 1.5rem 1rem 2.75rem; border-radius: 1.625rem; background: var(--c-surface); color: var(--c-text); overflow: hidden; &:focus-within { outline: 4px solid var(--c-text); outline-offset: 4px; } }
+.adr-write { display: flex; align-items: baseline; flex: 1; min-width: 0; font-size: var(--big, 8.625rem); font-weight: 750; letter-spacing: -0.045em; line-height: 1.1; }
+.adr-write input { all: unset; box-sizing: content-box; min-width: 0.6em; max-width: 100%; field-sizing: content; caret-color: var(--c-primary); letter-spacing: inherit; }
+.adr-write span { color: var(--c-primary); }
+.adr-write input::placeholder { color: color-mix(in srgb, var(--c-text) 34%, var(--c-surface)); }
+.adr-ends { display: flex; flex-wrap: wrap; gap: 0.625rem; margin: 1rem 0 1.875rem; & button { padding: 0.5625rem 1.25rem; border-radius: 99rem; background: var(--c-raised); color: var(--c-text); font-size: 1.1875rem; font-weight: 700; cursor: pointer; } & button[aria-pressed='true'] { background: var(--c-text); color: var(--c-background); } }
+.adr-low { display: grid; grid-template-columns: minmax(0, 37.5rem) minmax(0, 1fr); gap: 3.25rem; align-items: start; }
+.adr-page { padding: 0.75rem; border-radius: 1.625rem; background: var(--c-surface); color: var(--c-text); & > p { display: flex; align-items: center; gap: 0.625rem; height: 2.375rem; padding-inline: 0.75rem; font-weight: 700; overflow: hidden; } & > div { position: relative; height: 22rem; overflow: hidden; border-radius: 1rem; & > :is(.roost-art, .roost-world) { position: absolute; inset: 0; width: 100%; height: 100%; } & > strong { position: absolute; inset-inline: 1.75rem; bottom: 1.5rem; color: #fff; font-size: clamp(2rem, 4.6vw, 4rem); line-height: 0.95; letter-spacing: -0.04em; overflow-wrap: anywhere; text-shadow: 0 1px 18px rgb(0 0 0 / 0.45); } } }
+.adr-list h2 { font-size: clamp(2rem, 3.9vw, 3.375rem); line-height: 1; margin-bottom: 1rem; text-wrap: balance; }
+.adr-list a { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; color: inherit; text-decoration: none; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 700; letter-spacing: -0.025em; transition: translate var(--roost-move) var(--roost-ease); & span:first-child { flex: 1; } &:hover { translate: 0.5rem 0; } }
+[dir='rtl'] .adr-list a:hover { translate: -0.5rem 0; }
+:is(:lang(ar), :lang(zh)) :is(.adr h1, .adr-list h2, .adr-list a, .roost-head h1) { letter-spacing: 0; line-height: 1.25; }
+@media (width < 64rem) {
+    .adr-box { flex-direction: column; align-items: stretch; min-height: 0; padding: 1.25rem; }
+    .adr-write { flex-wrap: wrap; font-size: 3.4rem; }
+    .adr-low { grid-template-columns: 1fr; gap: 1.75rem; }
+    .adr-page > div { height: 17rem; }
+}

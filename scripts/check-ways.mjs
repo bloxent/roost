@@ -19,7 +19,8 @@ const ids = (list) => list.map((one) => one.id).join(' ');
 let made = layout('server', [...core, ...minecraft].reverse(), { mods: 'Plugins' });
 assert.equal(ids(made.tabs), 'config players worlds market versions server-list proxy game');
 assert.deepEqual(made.tabs.slice(0, 4).map((one) => one.name), ['Settings', 'players', 'worlds', 'Plugins']);
-assert.equal(ids(made.top), 'index schedules network users');
+// Files are used most after the overview, so they stand in the menu itself. The pages came in reverse here.
+assert.equal(ids(made.top), 'files index schedules network users');
 assert.equal(made.folds.map((fold) => fold.id).join(' '), 'server files');
 // Nothing is lost and nothing stands twice.
 const every = [...made.top, ...made.tabs, ...made.folds.flatMap((fold) => fold.items), ...made.away].map((one) => one.id).sort();
@@ -29,11 +30,11 @@ assert.equal(layout('server', [...core, page('players', 'players'), page('rustto
 // A single page of a game is an entry with its own name.
 made = layout('server', [...core, page('config', 'config', { label: 'Config' })]);
 assert.equal(made.tabs.length, 0);
-assert.equal(made.top[1].name, 'Config');
+assert.equal(made.top.find((one) => one.id === 'config').name, 'Config');
 // What the owner arranged wins, in the tabs and in the groups.
-made = layout('server', [...core, ...minecraft], { order: ['worlds', 'players', 'backups', 'files'] });
+made = layout('server', [...core, ...minecraft], { order: ['worlds', 'players', 'databases', 'backups', 'files'] });
 assert.equal(ids(made.tabs).startsWith('worlds players'), true);
-assert.equal(ids(made.folds.find((fold) => fold.id === 'files').items).startsWith('backups files'), true);
+assert.equal(ids(made.folds.find((fold) => fold.id === 'files').items).startsWith('databases backups'), true);
 // Plans is asked first, then the extension itself, then the table, then its words.
 const at = (one, plans) => placeOf('server', one, plans).at;
 assert.deepEqual(at(page('players', 'players'), { at: { group: 'people' } }), { group: 'people' });
@@ -46,7 +47,7 @@ assert.deepEqual(at(page('x', 'constructor', { english: 'Zebra', group: 'constru
 assert.equal(ids(layout('server', [...core, ...minecraft], { plans: { worlds: { at: { search: true } } } }).away), 'worlds');
 // An entry of its own leaves the tabs; one that never was a tab stays in its group. The kind "more" says less than our table.
 made = layout('server', [...core, ...minecraft, page('trash', 'trash')], { plans: { worlds: { at: { entry: true } }, trash: { at: { entry: true } }, motd: { at: { tab: 'more' } } } });
-assert.equal(ids(made.top), 'index worlds schedules network users');
+assert.equal(ids(made.top), 'index files worlds schedules network users');
 assert.equal(ids(made.folds.find((fold) => fold.id === 'files').items).includes('trash'), true);
 assert.equal(made.tabs.find((one) => one.id === 'server-list').slot, 'list');
 assert.equal(layout('server', [...core, ...minecraft], { plans: { worlds: { name: 'Maps', order: 1 } } }).tabs[0].name, 'Maps');

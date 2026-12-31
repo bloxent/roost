@@ -175,6 +175,34 @@
     src: url('./.fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
     unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+@font-face {
+    font-family: 'Bricolage Grotesque';
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('./.fonts/bricolage-grotesque-latin-full-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+    font-family: 'Figtree';
+    font-weight: 300 900;
+    font-display: swap;
+    src: url('./.fonts/figtree-latin-wght-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+    font-family: 'Barlow';
+    font-weight: 400 599;
+    font-display: swap;
+    src: url('./.fonts/barlow-latin-500-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+    font-family: 'Barlow';
+    font-weight: 600 900;
+    font-display: swap;
+    src: url('./.fonts/barlow-latin-700-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 [data-roost-font='rubik'] {
     --font-sans: 'Rubik', 'Rubik', system-ui, sans-serif;
 }
@@ -195,6 +223,15 @@
 }
 [data-roost-font='archivo'] {
     --font-sans: 'Archivo', 'Rubik', system-ui, sans-serif;
+}
+[data-roost-font='bricolage'] {
+    --font-sans: 'Bricolage Grotesque', 'Rubik', system-ui, sans-serif;
+}
+[data-roost-font='figtree'] {
+    --font-sans: 'Figtree', 'Rubik', system-ui, sans-serif;
+}
+[data-roost-font='barlow'] {
+    --font-sans: 'Barlow', 'Rubik', system-ui, sans-serif;
 }
 [data-roost-font='own1'] {
     --font-sans: 'Roost own 01', 'Rubik', system-ui, sans-serif;
@@ -235,6 +272,15 @@
 }
 [data-roost-headline='archivo'] {
     --head: 'Archivo', 'Rubik', system-ui, sans-serif;
+}
+[data-roost-headline='bricolage'] {
+    --head: 'Bricolage Grotesque', 'Rubik', system-ui, sans-serif;
+}
+[data-roost-headline='figtree'] {
+    --head: 'Figtree', 'Rubik', system-ui, sans-serif;
+}
+[data-roost-headline='barlow'] {
+    --head: 'Barlow', 'Rubik', system-ui, sans-serif;
 }
 [data-roost-headline='oxanium'] {
     --head: 'Oxanium', 'Rubik', system-ui, sans-serif;
@@ -295,6 +341,15 @@
 }
 [data-roost-numbers='archivo'] {
     --num: 'Archivo', 'Rubik', system-ui, sans-serif;
+}
+[data-roost-numbers='bricolage'] {
+    --num: 'Bricolage Grotesque', 'Rubik', system-ui, sans-serif;
+}
+[data-roost-numbers='figtree'] {
+    --num: 'Figtree', 'Rubik', system-ui, sans-serif;
+}
+[data-roost-numbers='barlow'] {
+    --num: 'Barlow', 'Rubik', system-ui, sans-serif;
 }
 [data-roost-numbers='outfit'] {
     --num: 'Outfit', 'Rubik', system-ui, sans-serif;

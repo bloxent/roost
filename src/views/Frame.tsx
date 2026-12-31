@@ -51,7 +51,8 @@ export default function Frame(props: ViewProps<'layout.app'>) {
     const find = search.use();
 
     // On phones every menu is a sheet with names, whatever the owner chose for big screens.
-    const top = wide && look.menu === 'top';
+    const dock = wide && look.menu === 'dock';
+    const top = dock || (wide && look.menu === 'top');
     // The preview shows the choice for everybody, not the own one.
     const menu = (!preview && wide && !top && narrow) || look.menu;
     const rail = wide && menu === 'rail';
@@ -169,6 +170,14 @@ export default function Frame(props: ViewProps<'layout.app'>) {
         </DropdownMenu>
     );
     const popup = isPopup();
+    const first = (
+        <nav ref={main} aria-label={t('Main menu')} className={cn('flex min-w-0 flex-1 items-center gap-1', edit && !alone && 'roost-sorting')}>
+            <Slot name='nav.items.before' compact />
+            {alone ? home : links}
+            <Links place='menu' />
+            <Slot name='nav.items.after' compact />
+        </nav>
+    );
 
     return (
         <div className={cn('roost roost-frame min-h-dvh', !top && 'lg:flex')}>
@@ -192,7 +201,7 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                         rest={area.kind === 'dashboard' ? 0 : areaItems(area).length}
                         className={cn(
                             'border-border bg-sidebar',
-                            wide && top && 'sticky top-0 z-20 border-b',
+                            wide && top && 'roost-top sticky top-0 z-20 border-b',
                             wide && !top && 'roost-side sticky top-0 z-20 flex h-dvh shrink-0 flex-col gap-3 border-e py-3.5',
                             wide && !top && (rail ? 'roost-rail w-(--roost-rail) px-2.5' : one ? 'w-30 px-2.5' : 'w-sidebar px-3'),
                             !wide && 'fixed inset-x-0 top-0 bottom-16 z-40 flex-col gap-5 overflow-y-auto p-4',
@@ -204,12 +213,7 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                                 <PanelLink {...soon} destination={{ to: '/' }} className='me-3 flex min-w-0 items-center text-lg font-bold text-foreground no-underline'>
                                     {name}
                                 </PanelLink>
-                                <nav ref={main} aria-label={t('Main menu')} className={cn('flex min-w-0 flex-1 items-center gap-1', edit && !alone && 'roost-sorting')}>
-                                    <Slot name='nav.items.before' compact />
-                                    {alone ? home : links}
-                                    <Links place='menu' />
-                                    <Slot name='nav.items.after' compact />
-                                </nav>
+                                {dock && area.kind === 'dashboard' ? <span className='flex-1' /> : first}
                                 <View name='app.search' />
                                 {tools}
                                 <i aria-hidden className='contents'><Avatar name={user.uuid} image={user.avatar ?? undefined} size={28} /></i>
@@ -255,9 +259,10 @@ export default function Frame(props: ViewProps<'layout.app'>) {
                                 </div>
                             </>
                         )}
+                        {dock && area.kind === 'dashboard' && <div className='roost-footmenu'><div>{first}</div></div>}
                         {top && area.kind !== 'dashboard' && (
-                            <div className='border-t border-border'>
-                                <div className='page-width py-1'>
+                            <div className={dock ? 'roost-footmenu' : 'border-t border-border'}>
+                                <div className={dock ? undefined : 'page-width py-1'}>
                                     {groups && area.kind !== 'account' ? <Folded area={area} menu={groups} places across shape='' /> : <AreaMenu area={area} places across />}
                                 </div>
                             </div>

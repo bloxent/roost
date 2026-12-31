@@ -54,6 +54,7 @@ for (let n = 0; n < 3; n++) {
 
 await press('Windows'), await wait(600);
 await press('Activity', '[role^=menuitem]'), await wait(3500);
+for (let n = 0; n < 40 && !(await run(`Boolean(document.querySelector('[data-window] iframe')?.contentDocument?.body?.innerText.trim())`)); n++) await wait(500); // a busy computer needs longer
 say('a page in a window has nothing around it', await run(`(() => { const inner = document.querySelector('[data-window] iframe')?.contentDocument; return Boolean(inner?.body.innerText.trim()) && !inner.querySelector('.roost-side, .roost-bar, .roost-rail'); })()`));
 const place = () => run(`(() => { const r = document.querySelector('[data-window]').getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()`);
 const [x, y] = await place();

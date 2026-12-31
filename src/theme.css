@@ -3,10 +3,38 @@
 @import './fonts.css';
 @import './type.css';
 @import './colors.css';
+/* The designs with a form of their own, for the panel and the shop alike. */
+@import './styles/premiere.css';
+@import './styles/parade.css';
+@import './styles/mosaic.css';
+@import './styles/departures.css';
+@import './styles/address.css';
+@import './styles/kinds.css';
+@import './styles/vista.css';
+@import './styles/shelf.css';
+@import './styles/satchel.css';
+@import './styles/lobby.css';
+@import './styles/inkline.css';
+@import './styles/quickslot.css';
+@import './styles/homestead.css';
+@import './styles/cobble.css';
+@import './styles/scrapland.css';
+@import './styles/arena.css';
+@import './styles/coinop.css';
+@import './styles/saga.css';
+@import './styles/party.css';
+@import './styles/overtake.css';
+@import './styles/orbit.css';
+@import './styles/one.css';
 
-:root {
+:where(:root) {
+    /* Without weight, so that the chosen font in type.css counts. */
     --font-sans: 'Rubik', system-ui, sans-serif;
+}
+:root {
     --font-header: var(--font-sans);
+    /* How round a box is. Extensions of ours ask for it by this name. */
+    --box: calc(var(--radius) * 1.4);
     --radius: 0.625rem;
     --layout-content-width: 88rem;
     --layout-sidebar-width: 15rem;
@@ -415,6 +443,11 @@ img.roost-world:is([data-mood='dawn'], [data-mood='dusk']) {
             color var(--roost-move) ease-out,
             scale var(--roost-move) var(--roost-ease);
     }
+    /* Beside each other a group is as wide as its name, like the entries. */
+    .roost-folds[data-across] .roost-fold {
+        width: auto;
+        flex: none;
+    }
     .roost-fold > svg {
         flex-shrink: 0;
         width: var(--roost-menu-icon, 1.35rem);
@@ -803,7 +836,10 @@ img.roost-world:is([data-mood='dawn'], [data-mood='dusk']) {
         outline-color: var(--ring);
         outline-offset: calc(var(--frame) + 1px);
     }
-    .roost-tile > a {
+    /* The link cuts the picture to the corners of the tile, whatever a style makes of them. */
+    .roost-tile > :is(a, form) {
+        overflow: hidden;
+        border-radius: inherit;
         outline: none;
     }
     .roost-tile:active:has(> a:active) {
@@ -814,7 +850,6 @@ img.roost-world:is([data-mood='dawn'], [data-mood='dusk']) {
     }
     .roost-tile .roost-scene {
         overflow: hidden;
-        border-radius: calc(var(--radius) * 1.6) calc(var(--radius) * 1.6) 0 0;
     }
     .roost-poster.roost-poster {
         min-height: calc(var(--roost-tile, 17rem) * 1.3);
@@ -1965,4 +2000,10 @@ body[data-roost-studio] > div {
 /* A moment, until the code for it is here. */
 [data-roost-blur='wait'] body {
     opacity: 0;
+}
+
+/* The pages of a server beside each other: on a laptop closer together, so that all of them stay in one row. In no layer, because styles set these too. */
+@media (64rem <= width < 100rem) {
+    .roost-top .roost-folds[data-across] .roost-item.roost-item.roost-item { padding-inline: 0.625rem; gap: 0.4375rem; font-size: 0.9375rem; }
+    .roost-top .roost-folds[data-across] > * { column-gap: 0; }
 }

@@ -1,0 +1,4 @@
+/* Lobby: the room before a match. Who is there comes first, and one bar at the bottom to start. */
+[data-roost-style='lobby'] {
+    --box: 0.625rem;
+}

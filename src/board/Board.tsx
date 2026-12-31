@@ -3,6 +3,7 @@ import { usePanelLocation } from '@pterodactyl/sdk';
 import { useContent } from '../content';
 import { pageOf } from '../rules';
 import { arranger } from '../shell/state';
+import { inShop } from '../side';
 import Own from './Own';
 import { blocksOf, kinds, own, type Block, type BoardName } from './blocks';
 
@@ -67,7 +68,7 @@ export function PageBoard({ children }: { children: ReactNode }) {
     // The same around the page with blocks and without, so what was changed on it stays changed when one is added.
     const inside = <div className='roost-inside contents'>{children}</div>;
     // These two are made of blocks themselves.
-    if (name === 'home' || name === 'server' || (!boards[name]?.length && !edit?.blocks)) return inside;
+    if ((!inShop && (name === 'home' || name === 'server')) || (!boards[name]?.length && !edit?.blocks)) return inside;
     return (
         <div className='roost-around page-width'>
             <Board name={name} page={() => inside} />
