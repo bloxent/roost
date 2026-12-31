@@ -7,6 +7,13 @@ import { readWords, showWords } from '../../src/said';
 const color = (ink: Ink) => (typeof ink === 'number' ? `color-mix(in oklab, var(--near) ${ink}%, var(--sky))` : `var(--${ink})`);
 /** <roost-world words="Valheim server" seed="7" width="560">: the landscape the panel draws for the same words. */
 class RoostWorld extends HTMLElement {
+    static observedAttributes = ['data-done'];
+
+    // When a part of the page is answered anew, the empty element of the server takes the place of the drawn one. It is drawn again before anybody sees it.
+    attributeChangedCallback(_: string, was: string | null, is: string | null) {
+        if (was !== null && is === null) requestAnimationFrame(() => this.isConnected && this.connectedCallback());
+    }
+
     connectedCallback() {
         const { scene, words = '', seed = words, width = '560', mood = 'day' } = this.dataset;
         const wide = Number(width);

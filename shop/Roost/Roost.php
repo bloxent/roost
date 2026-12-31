@@ -17,7 +17,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 #[ExtensionMeta(
     name: 'Roost',
     description: 'One design for your shop and your panel. Choose it once, both wear it.',
-    version: '3.0.1',
+    version: '3.0.2',
     author: 'Bloxent by Zrzur',
     url: 'https://github.com/bloxent/roost',
     icon: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiBmaWxsPSJub25lIj48bWFzayBpZD0iciI+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI4OCIgY3k9Ijg4IiByPSIxMyIgZmlsbD0iIzAwMCIvPjwvbWFzaz48ZyBtYXNrPSJ1cmwoI3IpIj48cGF0aCBkPSJNNjQgMTBDMzMgMTAgMTAgMzQgMTAgNjRTMzMgMTE4IDY0IDExOEM3OCAxMTggNzQgMTA0IDc4IDk0QzgyIDgyIDExOCA5MiAxMTggNjJDMTE4IDMyIDk0IDEwIDY0IDEwWiIgZmlsbD0iIzhFODdFMCIvPjwvZz48Y2lyY2xlIGN4PSIzNyIgY3k9IjUwIiByPSIxMCIgZmlsbD0iI0YyQUI2MiIvPjxjaXJjbGUgY3g9IjY0IiBjeT0iMzQiIHI9IjEwIiBmaWxsPSIjRUFFNkZDIi8+PGNpcmNsZSBjeD0iOTEiIGN5PSI1MCIgcj0iMTAiIGZpbGw9IiM1NzUxOTkiLz48Y2lyY2xlIGN4PSIzNiIgY3k9IjgwIiByPSIxMCIgZmlsbD0iI0ZGRDhBRSIvPjwvc3ZnPg==',

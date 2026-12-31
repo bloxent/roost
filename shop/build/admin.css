@@ -43,7 +43,7 @@ html.fi { --success-ink: var(--success); --danger-ink: var(--destructive); --war
 .fi-input, .fi-select-input, .fi-input-wrp :is(input, select, textarea) { color: var(--foreground); }
 .fi-input-wrp :is(input, textarea)::placeholder { color: var(--muted-foreground); }
 
-.fi-sc-tabs.fi-contained { border-radius: var(--radius-xl); overflow: clip; }
+.fi-sc-tabs.fi-contained { border-radius: var(--radius-xl); overflow: clip; } .fi-tabs.fi-contained { background: transparent; border-color: var(--border); }
 
 /* The way: chosen as in the shop, a filled line. */
 .fi-sidebar-item.fi-active > .fi-sidebar-item-btn { background: var(--primary) !important; }

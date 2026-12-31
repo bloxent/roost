@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.2
+
+- The picture on top of a service in the shop stays when somebody changes between its pages
+- The box of a server keeps its full width after its page is pressed again
+- Our line at the end of a page names the address: Bloxent by zrzur.com
+- Tabs inside a box have the colour of the box in the admin area of the shop
+
 ## 3.0.1
 
 - On a phone the lists of bills and services in the shop fit again: a long name no longer makes the page wider than the screen

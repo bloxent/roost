@@ -27,7 +27,7 @@
                 <div class="mb-5 flex flex-wrap gap-2" role="tablist">@foreach ($views as $view)<button type="button" role="tab" aria-selected="{{ $view['name'] == $currentView ? 'true' : 'false' }}" wire:click="changeView('{{ $view['name'] }}')" {{ Ui::at('Button', ['color' => $view['name'] == $currentView ? 'primary' : 'grey', 'size' => 'small']) }}>{{ $view['label'] }}</button>@endforeach</div>
                 @endif
                 <x-loading target="changeView" />
-                <div wire:loading.remove wire:target="changeView">{!! $extensionView !!}</div>
+                <div class="w-full" wire:loading.remove wire:target="changeView">{!! $extensionView !!}</div>
             </section>
             @endif
             @if ($service->cancellable || $service->upgradable || $changing || count($buttons))
