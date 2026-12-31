@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.1
+
+- On a phone the lists of bills and services in the shop fit again: a long name no longer makes the page wider than the screen
+
 ## 3.0.0
 
 - **Your shop too.** Roost has a half for [Paymenter](https://paymenter.org) now, from the same source: the start page, products, order, cart, bills, services, tickets and account in the look of your panel. Choose a design once, and shop and panel wear it. See *The shop in pictures*
