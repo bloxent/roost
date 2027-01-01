@@ -1137,4 +1137,8 @@ return [
     'space_factories_and_big_worlds_13i1vyt' => 'Космос, фабрики и большие миры',
     'tall_slices_over_the_whole_8lkf2w' => 'Высокие полосы на всю высоту',
     'tall_slices_over_the_whole_kt0n8z' => 'Высокие полосы на всё окно, выбранная раскрывается',
+    'a_path_through_the_lands_1m7hf9d' => 'Тропа через земли, и у каждого сервера своя остановка',
+    'adventure_and_exploring' => 'Приключения и исследования',
+    'stops_along_a_path' => 'Остановки вдоль тропы',
+    'trail' => 'Trail',
 ];

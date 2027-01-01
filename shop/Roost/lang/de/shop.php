@@ -51,6 +51,7 @@ return [
     'party' => 'Wer spielt mit?',
     'overtake' => 'Ab in die Startreihe',
     'orbit' => 'Wähle eine Welt',
+    'trail' => 'Welchen Weg gehst du?',
     'soon' => 'Such dir eins aus, in etwa einer Minute gehört es dir.',
     'lunch' => 'Und vor dem Mittag läuft es',
     'cost' => 'Was darf es kosten?',
@@ -95,5 +96,13 @@ return [
         'credits' => 'Guthaben',
         'cards' => 'Zahlungsarten',
         'notices' => 'Mitteilungen',
+    ],
+    'app' => 'Auf den Startbildschirm',
+    'face' => [
+        'head' => 'Dein Bild',
+        'who' => 'Es steht neben deinen Nachrichten und in deinem Menü.',
+        'choose' => 'Bild wählen',
+        'off' => 'Entfernen',
+        'bad' => 'Dieses Bild ließ sich nicht verwenden. Nimm ein PNG, JPEG oder WebP.',
     ],
 ];

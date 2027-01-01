@@ -95,9 +95,9 @@
     .roost-switch:checked::before { inset-inline-start: 1.1875rem; background: var(--primary-foreground); }
     .roost-switch:disabled { opacity: 0.45; cursor: not-allowed; }
     .roost-switch:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-    .roost-mine > .page-width .roost-item { min-height: 2.75rem; padding-inline: 1rem; border: 2px solid var(--border); background: var(--card); color: var(--foreground); }
+    div.roost-mine > .page-width .roost-item { min-height: 2.75rem; padding-inline: 1rem; border: 2px solid var(--border); background: var(--card); color: var(--foreground); }
     @media (min-width: 64rem) {
-        .roost-mine { display: grid; grid-template-columns: 13rem minmax(0, 1fr); max-width: var(--layout-content-width); margin-inline: auto; }
+        div.roost-mine { display: grid; grid-template-columns: 13rem minmax(0, 1fr); max-width: var(--layout-content-width); margin-inline: auto; }
         .roost-mine-list { position: sticky; top: 7rem; align-self: start; max-height: calc(100dvh - 8rem); margin-block-start: 1.5rem; margin-inline-start: var(--layout-gutter); overflow-y: auto; }
         .roost-around .roost-mine-list { margin-inline-start: 0; }
     }

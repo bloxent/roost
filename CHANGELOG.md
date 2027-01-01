@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.0
+
+- **Trail**, a new design for worlds to explore: a path goes from server to server in the panel, and from game to game in the shop. 51 designs now. The path can be chosen for any other design too, in Loupe, Servers
+- The shop can be put on the home screen of a phone or computer and opens like an app. The bar of a phone takes the colour of the design
+- Everybody in the shop can choose a picture of their own. Without one you decide: Gravatar, or letters drawn by the shop
+- Services in the shop fill their row again in the designs that show them as lanes
+
 ## 3.0.3
 
 - Several shops on one Paymenter can each wear a design of their own. Our extension Partners uses this for the shops of your partners

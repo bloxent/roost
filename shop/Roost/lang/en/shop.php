@@ -51,6 +51,7 @@ return [
     'party' => 'Who wants to play?',
     'overtake' => 'Get on the grid',
     'orbit' => 'Pick a world',
+    'trail' => 'Which way will you go?',
     'soon' => 'Pick one, and it is yours in about a minute.',
     'lunch' => 'And it is running before lunch',
     'cost' => 'What may it cost?',
@@ -95,5 +96,13 @@ return [
         'credits' => 'Credit',
         'cards' => 'Payment methods',
         'notices' => 'Notices',
+    ],
+    'app' => 'Put on the home screen',
+    'face' => [
+        'head' => 'Your picture',
+        'who' => 'It stands beside your messages and in your menu.',
+        'choose' => 'Choose a picture',
+        'off' => 'Remove',
+        'bad' => 'This picture could not be used. Take a PNG, JPEG or WebP.',
     ],
 ];

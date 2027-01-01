@@ -35,6 +35,23 @@ export interface Design {
  */
 const every: readonly Design[] = [
     {
+        id: 'trail',
+        name: 'Trail',
+        kind: w('Adventure and exploring'),
+        line: w('A path through the lands, with a stop for every server'),
+        group: 'show',
+        scene: 'skyland',
+        fits: ['skyland', 'meadow', 'fjord'],
+        words: 'hytale adventure explore zones orbis map path islands',
+        recipe: { base: 250, tint: 0.4, main: 88, frame: 250 },
+        settings: {
+            style: 'trail', menuFace: 'plain', mark: 'text', stage: false, icons: 'regular', signinPlate: false, gameArt: false, night: true, menu: 'rail', servers: 'trail', head: 'beside', corners: 0.75, font: 'nunito', headline: 'bricolage', headWeight: 800, meters: 'bar', depth: 'keys', edge: 4, worldElse: 'skyland', signin: 'side', signinWorld: 'skyland', signinMood: 'dawn', signinForm: 'ml', signinWords: 'tl',
+            darkBackground: '#0e2130', darkSurface: '#183347', darkRaised: '#22455e', darkLine: '#36617e', darkText: '#f7f2e2', darkQuiet: '#b9cbd5', darkPrimary: '#6fe0cf', darkRunning: '#8fdd86', darkWaiting: '#ffc75a', darkDanger: '#ff9c8a', darkChart1: '#6fe0cf', darkChart2: '#ffc75a', darkMenu: '#0e2130', darkMark: '#6fe0cf', darkFrame: '#6fe0cf', darkConsole: '#183347', darkConsoleText: '#f7f2e2',
+            lightBackground: '#cfe6ea', lightSurface: '#fbfaf0', lightRaised: '#e6f0ea', lightLine: '#a9cbd0', lightText: '#10262f', lightQuiet: '#3f5a63', lightPrimary: '#0b5f62', lightRunning: '#1f6a2c', lightWaiting: '#7a5000', lightDanger: '#a8261f', lightChart1: '#0b5f62', lightChart2: '#8a4b00', lightMenu: '#cfe6ea', lightMark: '#0b5f62', lightFrame: '#0b5f62', lightConsole: '#16181d', lightConsoleText: '#f1f3f6',
+        },
+        boards: { home: [], server: [put('console', 8, 36), ...each(['cpu', 'memory', 'disk', 'uptime'], 4, 9), put('graphs', 12)] },
+    },
+    {
         id: 'cobble',
         name: 'Cobble',
         kind: w('Building and block worlds'),

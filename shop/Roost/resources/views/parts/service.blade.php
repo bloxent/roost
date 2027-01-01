@@ -12,6 +12,15 @@
     <span class="roost-thing-name block truncate text-sm">{{ $service->label }}</span>
     <span class="roost-sign mt-1 justify-center text-xs" data-tone="{{ $tone }}">{{ $word }}</span>
 </li>
+@elseif (($as ?? null) === 'trail')
+<li class="roost-stop"><div class="roost-stop-box roost-line-of">
+    <span class="roost-stop-art">@include('roost::parts.art', $picture)</span>
+    <div class="roost-stop-in">
+        <a href="{{ route('services.show', $service) }}" wire:navigate class="roost-row-link block truncate font-bold text-foreground no-underline">{{ $service->label }}</a>
+        <span class="roost-sign text-sm" data-tone="{{ $tone }}">{{ $word }}</span>
+        <p class="text-sm text-muted-foreground"><bdi>{{ $service->formattedPrice }}</bdi>@if ($service->expires_at?->isFuture()) · <bdi>{{ __('roost::shop.renews', ['time' => $service->expires_at->diffForHumans()]) }}</bdi>@endif</p>
+    </div>
+</div></li>
 @elseif ($as ?? null)
 <li class="{{ ['rooms' => 'roost-room', 'column' => 'roost-entry', 'lanes' => 'roost-lane', 'lines' => 'roost-box roost-strip relative flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5'][$as] }} roost-line-of">
     @if ($as === 'rooms') <span class="roost-room-band relative block overflow-hidden">@include('roost::parts.art', $picture)</span>

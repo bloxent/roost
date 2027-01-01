@@ -1111,4 +1111,8 @@ return [
     'space_factories_and_big_worlds_13i1vyt' => 'Espacio, fábricas y mundos grandes',
     'tall_slices_over_the_whole_8lkf2w' => 'Franjas altas en toda la altura',
     'tall_slices_over_the_whole_kt0n8z' => 'Franjas altas en toda la ventana, la elegida se abre',
+    'a_path_through_the_lands_1m7hf9d' => 'Un camino por las tierras, con una parada para cada servidor',
+    'adventure_and_exploring' => 'Aventura y exploración',
+    'stops_along_a_path' => 'Paradas en un camino',
+    'trail' => 'Trail',
 ];

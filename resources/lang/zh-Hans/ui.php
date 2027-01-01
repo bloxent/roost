@@ -1098,4 +1098,8 @@ return [
     'space_factories_and_big_worlds_13i1vyt' => '太空、工厂和大世界',
     'tall_slices_over_the_whole_8lkf2w' => '贯穿全高的长条',
     'tall_slices_over_the_whole_kt0n8z' => '铺满窗口的长条，选中的会展开',
+    'a_path_through_the_lands_1m7hf9d' => '一条穿越大地的小路，每台服务器都是一站',
+    'adventure_and_exploring' => '冒险与探索',
+    'stops_along_a_path' => '小路上的站点',
+    'trail' => 'Trail',
 ];

@@ -1,6 +1,7 @@
 @use('Paymenter\Extensions\Others\Roost\Ui')
 <div class="page-width space-y-5 py-6">
     <x-navigation.breadcrumb />
+    @include('roost::parts.face')
     <form wire:submit="submit" {{ Ui::at('Card', [], 'root', 'space-y-5 p-6') }}>
         <div class="grid gap-5 sm:grid-cols-2">
             <x-form.input name="first_name" type="text" :label="__('general.input.first_name')" :placeholder="__('general.input.first_name_placeholder')" wire:model="first_name" required dirty autocomplete="given-name" />

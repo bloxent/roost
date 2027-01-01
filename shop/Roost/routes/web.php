@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Paymenter\Extensions\Others\Roost\App;
 use Paymenter\Extensions\Others\Roost\GamePictures;
 use Paymenter\Extensions\Others\Roost\Loupe;
 use Paymenter\Extensions\Others\Roost\Owner;
@@ -13,7 +14,12 @@ Route::get('/roost/file/{version}/{name}', [Web::class, 'file'])->where(['versio
 Route::get('/roost/game/{app}/{kind}', fn (int $app, string $kind) => GamePictures::answer($app, $kind))->where(['app' => '\d{1,8}', 'kind' => 'hero|tall|logo|wide'])->middleware('throttle:roost-pictures')->name('roost.game');
 // The panel says that its design changed. The message only makes us ask the panel, at the address we already know.
 Route::post('/roost/changed', [Web::class, 'changed'])->middleware('throttle:roost-panel')->name('roost.changed');
+Route::middleware('web')->group(function (): void {
+    Route::get('/roost/app.webmanifest', [App::class, 'card'])->name('roost.app');
+    Route::get('/roost/app.svg', [App::class, 'drawn'])->name('roost.app.picture');
+});
 Route::middleware(['web', 'auth'])->group(function (): void {
+    Route::post('/roost/face', [Web::class, 'face'])->middleware('throttle:roost-face')->name('roost.face');
     Route::get('/roost/designs', [Web::class, 'designs'])->name('roost.designs');
     Route::post('/roost/designs', [Web::class, 'choose'])->name('roost.choose');
     Route::post('/roost/fetch', [Web::class, 'fetch'])->name('roost.fetch');

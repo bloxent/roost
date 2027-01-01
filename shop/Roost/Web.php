@@ -9,6 +9,19 @@ use Symfony\Component\HttpFoundation\Response;
 
 final class Web
 {
+    /** Somebody's own picture: a PNG, or nothing to take it away. */
+    public function face(Request $request): Response
+    {
+        $picture = $request->input('picture');
+        if ($picture === null) {
+            Faces::drop($request->user());
+        } else {
+            abort_unless(is_string($picture) && Faces::put($request->user(), $picture), 422);
+        }
+
+        return response()->json(['face' => Faces::of($request->user()), 'own' => Faces::own($request->user()) !== null]);
+    }
+
     public function file(string $version, string $name): Response
     {
         // A page from before an update may still ask for the old address; it gets the new file, but does not keep it.

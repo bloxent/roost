@@ -254,3 +254,28 @@ function Lane({ item }: { item: ServerListItem }) {
         </li>
     );
 }
+
+/** A path that goes from server to server. Each of them is a place on it, the next one a little higher or lower. */
+export function Trail({ items }: Items) {
+    return <ul className='roost-trail'>{items.map((item) => <Stop key={item.uuid} item={item} />)}</ul>;
+}
+function Stop({ item }: { item: ServerListItem }) {
+    const word = useStates()(item);
+    const facts = useFacts(item);
+    return (
+        <li data-glide={item.uuid} data-id={item.identifier} data-off={word === 'offline' ? '' : undefined} className='roost-stop'>
+            <Slot name='dashboard.serverRow.before' data={item.server} />
+            <div className='roost-stop-box roost-line-of'>
+                <span className='roost-stop-art'><ServerWorld server={item.server} state={word} width={640} className='absolute inset-0' /></span>
+                <div className='roost-stop-in'>
+                    <PanelLink {...soon} dir='auto' destination={to(item)} className='roost-row-link block truncate font-bold text-foreground no-underline'>{item.name}</PanelLink>
+                    <div className='flex flex-wrap items-center gap-x-4'><State state={word} className='px-0 text-sm' /><Signs item={item} plain /></div>
+                    <Where item={item} />
+                    {facts.length > 0 && <div className='roost-stop-facts'>{facts.map((fact) => <Fact key={fact.id} fact={fact} server={item.uuid} />)}</div>}
+                    <span className='relative flex gap-2'><Power item={item} /><IntoFolder item={item} /></span>
+                </div>
+            </div>
+            <Slot name='dashboard.serverRow.after' data={item.server} />
+        </li>
+    );
+}

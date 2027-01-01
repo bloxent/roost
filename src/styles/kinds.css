@@ -95,7 +95,7 @@
 .roost-mine.roost-covers > li:not([data-on='true']) > .roost-cover { scale: 1; }
 .roost-mine > li > .roost-sign { display: flex; }
 .roost-mine.roost-slots { grid-template-columns: repeat(auto-fill, minmax(min(11rem, 45%), 1fr)); }
-:is(.roost-room, .roost-entry, .roost-about, .roost-named, .roost-lane, .roost-brick-foot, .roost-slice-name) .roost-plate.px-0, .roost-mine .roost-sign { padding-inline: 0; background: none; }
+:is(.roost-room, .roost-entry, .roost-about, .roost-named, .roost-lane, .roost-stop, .roost-brick-foot, .roost-slice-name) .roost-plate.px-0, .roost-mine .roost-sign { padding-inline: 0; background: none; }
 .roost-startbar { border-top: 1px solid var(--border); }
 .roost-mine.roost-lines { display: grid; gap: 0.6rem; }
 /* In the bar at the bottom every way is as large as the next, whatever the window measures. */

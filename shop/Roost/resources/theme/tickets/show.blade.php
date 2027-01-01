@@ -13,7 +13,7 @@
                 @php $mine = $message->user_id === $ticket->user_id; @endphp
                 <li wire:key="message-{{ $message->id }}" class="roost-said" data-mine="{{ $mine ? 'yes' : 'no' }}">
                     <div class="flex items-center gap-3">
-                        <img src="{{ $message->user->avatar }}" alt="" class="size-9 rounded-lg object-cover">
+                        <img src="{{ \Paymenter\Extensions\Others\Roost\Faces::of($message->user) }}" alt="" class="size-9 rounded-lg object-cover">
                         <p class="min-w-0"><bdi class="block truncate font-semibold">{{ $message->user->name }}</bdi><time datetime="{{ $message->created_at->toIso8601String() }}" class="text-sm text-muted-foreground">{{ $message->created_at->diffForHumans() }}</time></p>
                     </div>
                     <div class="prose mt-3 max-w-full break-words">{!! Str::markdown($message->message, ['html_input' => 'escape', 'allow_unsafe_links' => false, 'renderer' => ['soft_break' => '<br>']]) !!}</div>

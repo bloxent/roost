@@ -35,6 +35,9 @@ const paint = () => {
     const dark = kept === 'dark' || (kept !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.classList.toggle('dark', dark);
     document.documentElement.classList.toggle('light', !dark);
+    // The bar of a phone takes the colour of the page.
+    const bar = document.querySelector<HTMLMetaElement>('meta[name=theme-color][data-dark]');
+    if (bar) bar.content = (dark ? bar.dataset.dark : bar.dataset.light) ?? bar.content;
 };
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
 document.addEventListener('livewire:navigated', paint);
@@ -44,6 +47,65 @@ document.addEventListener('click', (event) => {
         localStorage.setItem('theme_mode', JSON.stringify(document.documentElement.classList.contains('dark') ? 'light' : 'dark'));
         paint();
     }
+});
+
+/** Somebody's own picture: cut to a square in the middle and made small here, so that a large photo is never sent and nothing else in the file is. */
+const SIDE = 256;
+const square = async (file: File) => {
+    const picture = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const side = Math.min(picture.width, picture.height), paper = Object.assign(document.createElement('canvas'), { width: SIDE, height: SIDE });
+    const pen = paper.getContext('2d')!;
+    pen.imageSmoothingQuality = 'high';
+    pen.drawImage(picture, (picture.width - side) / 2, (picture.height - side) / 2, side, side, 0, 0, SIDE, SIDE);
+    picture.close();
+    return paper.toDataURL('image/png');
+};
+const face = async (box: HTMLElement, file: File | null) => {
+    const say = box.querySelector<HTMLElement>('[data-say]')!, off = box.querySelector<HTMLElement>('[data-off]')!;
+    say.hidden = true;
+    box.setAttribute('aria-busy', 'true');
+    try {
+        const token = document.querySelector<HTMLMetaElement>('meta[name=csrf-token]')!.content;
+        const answer = await fetch(box.dataset.to!, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': token }, body: JSON.stringify({ picture: file && (await square(file)) }) });
+        if (!answer.ok) throw new Error(String(answer.status));
+        const { face: src, own: has } = (await answer.json()) as { face: string; own: boolean };
+        document.querySelectorAll<HTMLImageElement>('img[data-roost-face]').forEach((one) => (one.src = src));
+        off.hidden = !has;
+    } catch {
+        say.textContent = box.dataset.bad ?? '';
+        say.hidden = false;
+    }
+    box.removeAttribute('aria-busy');
+};
+document.addEventListener('change', ({ target }) => {
+    const field = target as HTMLInputElement, box = field.closest<HTMLElement>('[data-roost-own-face]');
+    if (!box || field.type !== 'file' || !field.files?.[0]) return;
+    void face(box, field.files[0]).finally(() => (field.value = ''));
+});
+document.addEventListener('click', ({ target }) => {
+    const box = (target as Element).closest('[data-off]')?.closest<HTMLElement>('[data-roost-own-face]');
+    if (box) void face(box, null);
+});
+
+/** "On the home screen" stands in the menu of a person while the browser can do it. */
+type Offer = Event & { prompt: () => Promise<{ outcome: string }> };
+let offer: Offer | null = null;
+const install = () => document.querySelectorAll<HTMLElement>('[data-roost-install]').forEach((one) => (one.hidden = !offer));
+addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    offer = event as Offer;
+    install();
+});
+addEventListener('appinstalled', () => {
+    offer = null;
+    install();
+});
+document.addEventListener('livewire:navigated', install);
+document.addEventListener('click', ({ target }) => {
+    if (!offer || !(target as Element).closest('[data-roost-install]')) return;
+    const now = offer;
+    offer = null;
+    void now.prompt().finally(install);
 });
 
 /** The name somebody wrote on the start page (Address) goes into the field of the order that asks for one, while that is still empty. */

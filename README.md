@@ -6,8 +6,10 @@ Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent
 
 ![The servers, each with a landscape of its own](art/page.webp)
 
-- **Designs.** 50 complete ones, one for almost every kind of server: blocks, factories, farming, wasteland, dinosaurs, vikings, zombies, horror, shooters, castles, racing, space, under water, roleplay, voice, bots, websites and more. Each is built in its own way, not only coloured: menu, server list, server page, letters, sign-in. Search by game or mood, see first what fits the servers you have, press one to try it. Your words, pictures, alerts, links and own blocks stay.
+- **Designs.** 51 complete ones, one for almost every kind of server: blocks, factories, farming, wasteland, dinosaurs, vikings, zombies, horror, shooters, castles, racing, space, under water, roleplay, voice, bots, websites and more. Each is built in its own way, not only coloured: menu, server list, server page, letters, sign-in. Search by game or mood, see first what fits the servers you have, press one to try it. Your words, pictures, alerts, links and own blocks stay.
 - **Shop and panel alike.** The same source makes a half for [Paymenter](https://paymenter.org). Choose a design once and both wear it, the admin area of the shop too.
+- **The shop as an app.** People put your shop on the home screen of a phone or computer. It opens in a window of its own, with your picture or your letter as its sign, and ways to services, bills and tickets.
+- **Pictures of people.** In the shop everybody can choose a picture of their own. It is cut and made small in the browser, and drawn anew on your server, so that nothing else in the file is kept. For everybody else you choose: Gravatar, or their letters, drawn by your shop, and then nothing about your customers is sent there.
 - **Arrange.** Move the blocks of the server list and of a server page like the icons on a phone. Pull a corner to change the size, take one away, add your own pictures, texts and buttons. With the keyboard too.
 - **Worlds.** Each server gets a landscape that fits its game: 23 kinds, drawn by Roost itself, different for every server, with a little slow life in the large ones. The sun is up while the server runs, rises while it starts, and it is night when it is off. Choose the world for a name or a game yourself, or use your own picture.
 - **Tiles.** Servers, menu, numbers and tools are tiles you can walk through with the arrow keys. The chosen server is shown large, with start, stop and restart beside it. Rows are there too.
@@ -47,7 +49,7 @@ The landscape fits the game, the numbers are tiles, and start, stop and restart 
 
 ### Loupe: try a whole design
 
-Press one of the 30 designs and it is on your real panel at once. Nobody else sees it until you save.
+Press one of the 51 designs and it is on your real panel at once. Nobody else sees it until you save.
 
 ![Loupe with the designs on the left and the real panel beside them](art/loupe.webp)
 
@@ -134,7 +136,13 @@ Select something, drag it, change it. No file is edited.
 
 ![Loupe, the studio, with the first page of the shop](shop/art/loupe.webp)
 
-### Fifty designs
+### Trail, for worlds to explore
+
+A path goes from stop to stop, in the shop from game to game, in the panel from server to server.
+
+![The first page of a shop in the design Trail: games along a dotted path](shop/art/trail.webp)
+
+### Fifty-one designs
 
 One press, and shop and panel wear it.
 

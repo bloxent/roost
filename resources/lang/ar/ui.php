@@ -1163,4 +1163,8 @@ return [
     'space_factories_and_big_worlds_13i1vyt' => 'الفضاء والمصانع والعوالم الكبيرة',
     'tall_slices_over_the_whole_8lkf2w' => 'شرائح طويلة على كامل الارتفاع',
     'tall_slices_over_the_whole_kt0n8z' => 'شرائح طويلة على كامل النافذة، وتنفتح التي تقف عليها',
+    'a_path_through_the_lands_1m7hf9d' => 'طريق عبر البلاد، ولكل خادم محطة عليه',
+    'adventure_and_exploring' => 'المغامرة والاستكشاف',
+    'stops_along_a_path' => 'محطات على طريق',
+    'trail' => 'Trail',
 ];

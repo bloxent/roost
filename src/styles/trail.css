@@ -1,0 +1,24 @@
+/* Trail: a path through the lands. Every server is a stop on it, the next one a little higher or lower. */
+[data-roost-style='trail'] { --box: 1rem; --stop: 21rem; }
+.tra-head { max-width: 46rem; & h1 { font-size: clamp(2.25rem, 4.6vw, 4rem); line-height: 1.05; text-wrap: balance; } & p { margin-top: 0.75rem; font-size: 1.1rem; color: var(--muted-foreground); } }
+@layer components {
+    .roost-trail { --gap: clamp(2.5rem, 4vw, 4.5rem); --fall: 3.25rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--stop, 19rem)), 1fr)); gap: calc(var(--fall) + 1.5rem) var(--gap); padding-block: 2rem calc(var(--fall) + 1rem); overflow: clip; overflow-clip-margin: 1rem; }
+    .roost-stop { position: relative; }
+    .roost-stop-box { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--card); border-radius: var(--box); overflow: hidden; transition: translate 200ms var(--roost-ease), background-color 160ms; }
+    .roost-stop-box:hover { translate: 0 -4px; background: var(--secondary); }
+    .roost-stop-art { position: relative; display: block; height: 11.5rem; overflow: hidden; }
+    .roost-stop[data-off] .roost-stop-art > * { filter: saturate(0.7); }
+    .roost-stop-in { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1.1rem 1.25rem 1.25rem; & > * { max-width: 100%; } & .roost-row-link { font-family: var(--font-header); font-size: 1.4rem; line-height: 1.25; } & > :last-child { margin-top: auto; padding-top: 0.25rem; } }
+    .roost-stop-facts { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 0.5rem 1rem; }
+    @media (width >= 48rem) {
+        .roost-stop:nth-child(even) { translate: 0 var(--fall); }
+        /* The way to the next stop. Only what lies between two boxes can be seen. */
+        .roost-stop::after { content: ''; position: absolute; z-index: -1; inset-block-start: 5rem; inset-inline-start: 100%; width: var(--gap); height: var(--fall); background: var(--primary); mask: var(--way) center / 100% 100% no-repeat; --way: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round' stroke-dasharray='1 12'%3E%3Cpath d='M2 6C40 6 32 66 70 66'/%3E%3C/svg%3E"); }
+        .roost-stop:nth-child(even)::after { inset-block-start: calc(5rem - var(--fall)); scale: 1 -1; }
+        [dir='rtl'] .roost-stop:nth-child(odd)::after { scale: -1 1; }
+        [dir='rtl'] .roost-stop:nth-child(even)::after { scale: -1 -1; }
+        .roost-stop:last-child::after { display: none; }
+    }
+    @media (width < 48rem) { .roost-trail { padding-block: 1.5rem 1rem; gap: 1.75rem; } .roost-stop-art { height: 9.5rem; } .roost-stop:not(:last-child)::after { content: ''; position: absolute; inset-block-start: 100%; inset-inline-start: 2rem; width: 0.3rem; height: 1.75rem; background: radial-gradient(circle, var(--primary) 0.14rem, transparent 0.16rem) center / 0.3rem 0.58rem repeat-y; } }
+}
+@media (prefers-reduced-motion: reduce) { .roost-stop-box { transition: none; } }

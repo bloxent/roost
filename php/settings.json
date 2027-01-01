@@ -1133,7 +1133,8 @@
       "slices": "Tall slices over the whole height",
       "cinema": "One picture over the whole window, the others below",
       "wall": "A wall of pictures without gaps",
-      "lanes": "Lanes like on a race track"
+      "lanes": "Lanes like on a race track",
+      "trail": "Stops along a path"
     },
     "default": "tiles"
   },
@@ -2161,7 +2162,8 @@
       "saga": "Saga",
       "party": "Party",
       "overtake": "Overtake",
-      "orbit": "Orbit"
+      "orbit": "Orbit",
+      "trail": "Trail"
     }
   },
   "firstLook": {

@@ -1,3 +1,4 @@
+@use('Paymenter\Extensions\Others\Roost\App')
 @use('Paymenter\Extensions\Others\Roost\Design')
 @use('Paymenter\Extensions\Others\Roost\Own')
 @use('Paymenter\Extensions\Others\Roost\Ui')
@@ -23,6 +24,11 @@
     <script type="module" src="{{ Ui::asset('shop.js') }}" data-navigate-once></script>
     @if (config('settings.favicon'))
     <link rel="icon" href="{{ Storage::url(config('settings.favicon')) }}">
+    @endif
+    @if (App::$on)
+    <link rel="manifest" href="{{ route('roost.app') }}" crossorigin="use-credentials">
+    <link rel="apple-touch-icon" href="{{ App::picture()[0] }}">
+    <meta name="theme-color" content="{{ App::colour('Background') }}" data-dark="{{ App::colour('Background', true) }}" data-light="{{ App::colour('Background', false) }}">
     @endif
     @isset($title)
     <meta content="{{ "$name - $title" }}" property="og:title">

@@ -51,6 +51,7 @@ return [
     'party' => 'Qui veut jouer ?',
     'overtake' => 'En place sur la grille',
     'orbit' => 'Choisissez un monde',
+    'trail' => 'Quel chemin allez-vous prendre ?',
     'soon' => 'Choisissez, et c’est à vous en une minute environ.',
     'lunch' => 'Et tout tourne avant midi',
     'cost' => 'Quel est votre budget ?',
@@ -95,5 +96,13 @@ return [
         'credits' => 'Crédit',
         'cards' => 'Moyens de paiement',
         'notices' => 'Notifications',
+    ],
+    'app' => 'Ajouter à l’écran d’accueil',
+    'face' => [
+        'head' => 'Votre photo',
+        'who' => 'Elle s’affiche à côté de vos messages et dans votre menu.',
+        'choose' => 'Choisir une image',
+        'off' => 'Retirer',
+        'bad' => 'Cette image n’a pas pu être utilisée. Prenez un PNG, JPEG ou WebP.',
     ],
 ];
