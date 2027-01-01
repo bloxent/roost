@@ -24,6 +24,11 @@ final class Store
     /** What every page asks for. */
     public function near(string $key): mixed
     {
+        // Another shop on the same Paymenter, for example one of a partner, brings its own pages, words and pictures or none.
+        if (is_array($own = config('roost.own'))) {
+            return $own[$key] ?? null;
+        }
+
         return Cache::rememberForever("roost-store:$key", fn (): array => ['value' => $this->get($key)])['value'] ?? null;
     }
 

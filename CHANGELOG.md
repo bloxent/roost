@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.3
+
+- Several shops on one Paymenter can each wear a design of their own. Our extension Partners uses this for the shops of your partners
+
 ## 3.0.2
 
 - The picture on top of a service in the shop stays when somebody changes between its pages
